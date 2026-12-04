@@ -1,31 +1,40 @@
 # 09 · Decisiones del humano y mediciones pendientes
 
-> Ningún agente las da por tomadas. Cada una lleva una recomendación que el humano puede cambiar.
+> Actualizado el 4 dic con las respuestas del humano. "Tomada" significa que el humano la dijo; lo demás sigue abierto.
 
 ## Decisiones
 
-| # | Pregunta | Opciones | Recomendación | Por qué |
-|---|---|---|---|---|
-| D1 | ¿Qué stack? | A. TS + React + three.js · B. Todo Rust · C. Streamlit · D. Mejorar la página actual | **A**, con D como plan B | Rápido, estático, visual y con plan B ([`05-stack.md`](05-stack.md)) |
-| D2 | ¿Dónde entra Rust? | Nunca · Núcleo en WASM si se mide · Escritorio con Tauri · Todo | **Núcleo en WASM solo si se mide**, más Tauri si se elige D3 | Hoy el cálculo tarda menos de 1 ms en JS |
-| D3 | ¿Ejecutable de escritorio como plan B? | Sí (Tauri 2) · No | **Sí**, si hay tiempo el viernes | El sábado no hay garantía de red ni de navegador |
-| D4 | ¿Orden **por cliente** dentro de cada perfil? | No · Medirlo primero · Sí | **Medirlo primero** (M1) | El orden por perfil está cerca de su techo: 34 % con el 25 %. Por cliente puede ser más alto, pero solo se puede mostrar en local |
-| D5 | ¿Qué agregados se publican en la web? | Ninguno (solo local) · Conteos redondeados · Datos sintéticos con la misma forma · Preguntar a la organización | **Preguntar a la organización**; mientras tanto, solo local | No está claro si 20 agregados son redistribución |
-| D6 | ¿Asistente de IA que explique el plan? | No · Plantilla fija · LLM con candado | **Plantilla fija** (P2) | Sin red el sábado y sin riesgo de cifras inventadas. La jurado de Indra puede valorar la IA: se cuenta como siguiente paso |
-| D7 | ¿Las diapositivas usan capturas del MVP? | Sí · No | **Sí, de la vista 2D** | Una sola fuente visual. El 3D va en vivo, no en la diapositiva |
+| # | Pregunta | Estado | Qué se decidió o se recomienda |
+|---|---|---|---|
+| D1 | ¿Qué stack? | **Tomada** | React 19 + three.js (o algo parecido), con Vite y TypeScript ([`05-stack.md`](05-stack.md)) |
+| D2 | ¿Dónde entra Rust? | Recomendación nueva, **falta el OK** | Un núcleo en Rust compartido por web (WASM), escritorio, terminal y MCP. Se justifica por tener las mismas cifras en todas partes, no por velocidad ([`11-tres-versiones.md`](11-tres-versiones.md)) |
+| D3 | ¿Escritorio? | **Tomada** | Web en Vercel más una versión descargable para Linux y Windows: Tauri 2 y un binario de terminal con servidor MCP para personas y agentes ([`11`](11-tres-versiones.md)) |
+| D4 | ¿Por perfil o por cliente? | **Tomada: por cliente** | "Llamar primero a estos clientes". Si la organización no libera octubre: backtest real en agosto (local) y clientes sintéticos en lo público ([`12-caso-real.md`](12-caso-real.md)) |
+| D5 | ¿Qué datos se publican? | **Se decide después** | Mientras tanto, solo local. Base del caso: octubre de 2025, con el 8.º retiro de AFP y las multas de Indecopi ([`12`](12-caso-real.md)) |
+| D6 | ¿IA? | **Tomada** | IA local ligera solo en la versión descargable (recomendado: Qwen3 0.6B con llama.cpp y candado de cifras). La web, sin IA |
+| D7 | ¿Capturas del MVP en el pitch? | **Tomada, ampliada** | Sí, más una apertura con una llamada simulada al celular. Plan en [`../pitch/README.md`](../pitch/README.md) |
+
+## Decisiones nuevas (abiertas)
+
+| # | Pregunta | Opciones | Recomendación |
+|---|---|---|---|
+| N1 | Nombre del producto y del comando | Lo elige el humano | Corto, en español y sin parecerse a una marca real |
+| N2 | Modelo de IA local | Qwen3 0.6B · Qwen3 1.7B · FunctionGemma 270M | **Qwen3 0.6B**, medido en la laptop de la demo antes de fijarlo |
+| N3 | Alcance si falta tiempo | Recortar en el orden de [`11`](11-tres-versiones.md) | Web y núcleo primero, luego CLI y MCP, luego Tauri, luego IA |
+| N4 | ¿El caso usa el retiro de AFP? | Sí · Solo Indecopi | **Solo si el recuadro 8 del BCRP lo respalda.** Si no, el caso se queda con Indecopi y el resultado de Kaggle |
 
 ## Mediciones que faltan (antes de prometerlas)
 
-| # | Qué medir | Cómo | Para qué decisión |
+| # | Qué medir | Cómo | Para qué |
 |---|---|---|---|
-| M1 | Ganancia por cliente en agosto: con el 25 % de los clientes ordenados por la probabilidad de LightGBM, ¿qué % de los desembolsos se capta? | Caché de la ficha 200 (pliegue sin agosto), igual que §363 de la ficha 500 | D4 |
-| M2 | Fórmula de "clientes no molestados" | Σ por perfil no llamado de clientes × (1 − tasa), con su prueba | D-3 |
-| M3 | Banda total de desembolsos esperados en octubre | Sorteos del posterior (R08) × clientes por perfil | D-2 |
-| M4 | ¿Las reglas del evento admiten código hecho antes del sábado? | Leer la rúbrica y las bases del vie 4 dic | Alcance del viernes |
-| M5 | Tamaño real del bundle y cuadros por segundo del 3D en la laptop de la demo | Primer build | Presupuesto de [`07`](07-buenas-practicas.md) |
+| M1 | **Ganancia por cliente en agosto:** con el 25 % de los clientes ordenados por LightGBM, ¿qué % de los desembolsos se capta? (por perfil: 34.3 %) | Caché de la ficha 200 (pliegue sin agosto), como en la ficha 500 §363 | D4: es la prueba central de "llamar primero a estos clientes" |
+| M2 | Fórmula de "clientes no molestados" | Por cada perfil no llamado: clientes × (1 − tasa), con prueba | KPI del MVP |
+| M3 | Banda total de desembolsos de octubre | Sorteos del posterior (R08) × clientes | KPI con banda |
+| M4 | ¿Las reglas permiten código hecho antes del sábado? | Rúbrica y bases del vie 4 dic | Alcance del viernes |
+| M5 | Bundle, cuadros por segundo del 3D y RAM y velocidad de la IA local en la laptop de la demo | Primer build | Presupuesto de [`07`](07-buenas-practicas.md), N2 |
+| M6 | ¿Liberan los datos de octubre después del cierre? | Preguntar en el canal de la organización | D4 |
 
 ## Lo que ya está decidido (fuera de este documento)
 
 - El modelo está congelado y los finales son 03 + 04 + 05 (R03, R08, `registro.md`).
-- Solo se usan agregados por perfil y nada de datos de clientes en git (ficha 700, AGENTS.md).
-- El pitch lo investiga y arma el humano. Estos `.md` solo sirven de insumo.
+- No se suben datos de clientes a git (ficha 700, AGENTS.md).

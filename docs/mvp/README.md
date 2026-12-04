@@ -1,6 +1,6 @@
 # MVP: investigación y propuesta
 
-> **Estado: propuesta para revisión del humano. Nada de esto está aprobado.** Issue #40 · 3 dic 2026.
+> **Estado: propuesta.** Issue #40 · 3 dic 2026. **4 dic:** el humano tomó D1, D3, D4, D6 y D7; D2 y D5 siguen abiertas ([`09-decisiones.md`](09-decisiones.md)).
 > Las decisiones que le tocan al humano están en [`09-decisiones.md`](09-decisiones.md). Ningún agente las da por tomadas.
 
 ## En corto
@@ -9,7 +9,8 @@
 2. **Nuestro modelo ordena los 20 perfiles casi como el orden perfecto.** En 4 meses de prueba queda a 0.4 puntos o menos del orden perfecto. Su límite está en el nivel del mes y en el azar de octubre, que nadie puede predecir.
 3. **El hueco del mercado:** las suites de decisión (Pega, SAS, Salesforce) cuestan miles de dólares al mes y tardan meses en implementarse. Los notebooks abiertos solo muestran curvas. Ninguno muestra la incertidumbre ni el costo legal de llamar a quien no dio permiso. En Perú, Indecopi multó a BBVA con S/ 1.54 millones y a Scotiabank con S/ 1.12 millones por esas llamadas.
 4. **Nuestra diferencia:** un plan de llamadas que dice cuánto se gana, cuánto podría fallar y a cuántos clientes no se molesta. Funciona sin internet, cuesta cero y es reproducible de punta a punta.
-5. **El stack propuesto es web estática y rápida:** TypeScript con Vite y React, three.js para la vista 3D y Plot para la 2D. Rust compilado a WebAssembly solo entra si una medición lo justifica, y Tauri 2 queda como app de escritorio de respaldo.
+5. **Stack:** React + three.js en la web (Vercel). Además, una versión descargable para Linux y Windows: Tauri 2 y un binario de terminal con servidor MCP para personas y agentes, todo sobre un núcleo de cálculo en Rust ([`11`](11-tres-versiones.md)).
+6. **Caso real:** octubre de 2025, con el 8.º retiro de AFP y la fiscalización de llamadas de Indecopi. Se contrasta con el resultado privado de Kaggle del vie 7:00 pm ([`12`](12-caso-real.md)).
 
 ## Módulos
 
@@ -27,6 +28,9 @@ Cada archivo cabe en una lectura. Abre solo el que necesites.
 | [`08-despliegue.md`](08-despliegue.md) | Sábado sin internet, plan B de escritorio y publicación después del cierre |
 | [`09-decisiones.md`](09-decisiones.md) | Lo que decide el humano y lo que falta medir |
 | [`10-fuentes.md`](10-fuentes.md) | Fuentes externas con fecha de consulta |
+| [`11-tres-versiones.md`](11-tres-versiones.md) | Web, escritorio, terminal y MCP sobre un solo núcleo; funciones únicas para agentes; IA local |
+| [`12-caso-real.md`](12-caso-real.md) | El caso de octubre de 2025, qué se contrasta y la relación con el jurado |
+| [`../pitch/README.md`](../pitch/README.md) | Plan del pitch: apertura con la llamada, guion de 7 minutos, jurado y material visual |
 
 ## Reglas para quien lea o edite
 

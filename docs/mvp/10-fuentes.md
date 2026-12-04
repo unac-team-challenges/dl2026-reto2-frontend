@@ -52,3 +52,25 @@ Consultadas el 3 dic 2026, solo páginas públicas. Las cifras de proveedores so
 - Pluot, WebGPU en Safari desde macOS 26: <https://pypi.org/project/pluot/0.1.7/>
 - leptos-helios (cifras de sus autores): <https://docs.rs/crate/leptos-helios/0.5.0>
 - Versiones: `npm view` y `cargo search`, 3 dic 2026 (ver [`05-stack.md`](05-stack.md))
+
+## Caso real de octubre de 2025 (consulta del 4 dic)
+
+- Infobae, el retiro de AFP 2025 ya es ley (hasta S/ 21 400): <https://www.infobae.com/peru/2025/09/20/preguntas-y-respuestas-sobre-el-retiro-afp-2025-ya-es-oficial-ley-para-disponer-de-hasta-s-21400/>
+- Gestión, fechas del primer y del último desembolso: <https://gestion.pe/economia/retiro-de-afp-2025-estas-serian-las-fechas-del-primer-y-del-ultimo-desembolso-noticia/>
+- El Peruano, primer desembolso en noviembre y fin en febrero de 2026: <https://elperuano.pe/noticia/279092-octavo-retiro-de-las-afp-primer-desembolso-seria-en-noviembre-y-terminaria-en-febrero-2026>
+- El Comercio, cuentas sin saldo y menor impacto del 8.º retiro: <https://elcomercio.pe/economia/sbs-cuentas-sin-saldo-explican-menor-impacto-del-octavo-retiro-de-afp-noticia/>
+- Andina, SBS: retiros para pagar deudas en el retiro anterior: <https://andina.pe/agencia/noticia-sbs-afiliados-retirarian-s-28500-millones-fondos-afp-987458.aspx>
+- BCRP, Reporte de Inflación de marzo de 2026, recuadro 8 (efectos de los 8 retiros; **por leer**): <https://www.bcrp.gob.pe/docs/Publicaciones/Reporte-Inflacion/2026/marzo/reporte-de-inflacion-marzo-2026-recuadro-08.pdf>
+- El Comercio, consumo +7 % a septiembre de 2025: <https://elcomercio.pe/economia/sbs-creditos-de-consumo-tuvo-un-aumento-de-7-a-setiembre-noticia/?outputType=amp>
+- El Peruano, Indecopi usa IA (~7 millones de audios): <https://elperuano.pe/noticia/270464-indecopi-uso-de-ia-para-potenciar-la-fiscalizacion>
+- El Peruano, "¡No es no!": revocación del consentimiento: <https://elperuano.pe/noticia/298682-no-es-no-indecopi-sanciona-las-llamadas-comerciales-sin-permiso-vigente-enterate-aqui>
+- Gestión, sanción a BBVA por insistir tras un pedido de no llamar: <https://gestion.pe/peru/indecopi-ratifica-sancion-a-banco-bbva-peru-por-llamada-publicitaria-sin-consentimiento-noticia/>
+
+## IA local y MCP (consulta del 4 dic)
+
+- Benchmark comunitario de llamadas a herramientas con modelos pequeños: <https://github.com/MikeVeerman/tool-calling-benchmark>
+- Modelos pequeños en CPU (Raspberry Pi, Qwen3 0.6B ~525 MB): <https://cdn-learn.adafruit.com/downloads/pdf/local-llms-on-raspberry-pi.pdf>
+- Prueba de modelos locales sin GPU en Linux: <https://itsfoss.com/testing-local-llms-without-gpu/>
+- MCP con menos tokens: <https://www.morphllm.com/mcp-best-practices> · <https://bump.sh/blog/4-rules-to-build-an-efficient-mcp-server> · <https://dev.to/ryantsuji/cutting-self-built-mcp-server-token-usage-by-90-the-parking-pattern-3e7o>
+- `rmcp` (SDK de MCP en Rust): <https://docs.rs/crate/rmcp/3.10.0>
+- Versiones (`cargo search`, `npm view`, 4 dic): rmcp 3.12.1, ratatui 0.30.2, clap 4.6.10, llama-cpp-2 0.1.161, cargo-dist 0.34.0, @tauri-apps/api 2.13.0
