@@ -31,7 +31,9 @@
 
 ## ¿Y Rust?
 
-**Recomendación: Rust solo donde una medición lo justifique.** Hoy el cálculo es de 20 perfiles por unos 3 500 sorteos. En JavaScript son ~70 000 operaciones: menos de un milisegundo.
+> **Actualizado el 4 dic:** con las versiones de escritorio, terminal y MCP (D3), la recomendación pasa a un **núcleo en Rust compartido por los 4 destinos** ([`11-tres-versiones.md`](11-tres-versiones.md)). Lo de abajo era el razonamiento solo para la web.
+
+**Recomendación anterior (solo web): Rust solo donde una medición lo justifique.** Hoy el cálculo es de 20 perfiles por unos 3 500 sorteos. En JavaScript son ~70 000 operaciones: menos de un milisegundo.
 
 | Dónde podría entrar | Cuándo vale la pena | Herramienta |
 |---|---|---|

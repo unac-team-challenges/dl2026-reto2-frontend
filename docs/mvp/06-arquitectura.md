@@ -1,6 +1,6 @@
 # 06 · Arquitectura
 
-> Propuesta. Depende de D1 (stack) y D4 (orden por cliente) en [`09-decisiones.md`](09-decisiones.md).
+> Propuesta. **4 dic:** si D2 se aprueba, `nucleo/` deja de ser TypeScript y pasa a ser el crate Rust `crates/nucleo`, compilado a WASM para la web y nativo para Tauri, la CLI y el MCP ([`11-tres-versiones.md`](11-tres-versiones.md)). El contrato `datos.json` no cambia.
 
 ## Flujo
 
