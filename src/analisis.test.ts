@@ -85,21 +85,21 @@ describe("por qué de cada perfil", () => {
   const t = tasasDe(d, d.escenarios[d.por_defecto]);
 
   it("P16, el primero: por encima de la media, deuda afuera y turno 1", () => {
-    const [tasa, , deuda, plan] = porQue(d, t, 15, { paso: 1, parte: 1 });
-    expect(tasa).toContain("veces la media");
-    expect(deuda).toContain("otros bancos");
+    const { motivos: [tasa, , deuda], plan } = porQue(d, t, 15, { paso: 1, parte: 1 });
+    expect(tasa.texto).toContain("veces la media");
+    expect(deuda.texto).toContain("otros bancos");
     expect(plan).toContain("es el perfil con más probabilidad");
   });
 
   it("P05, columna del 100 %: por debajo de la media y no se llama", () => {
-    const [tasa, , deuda, plan] = porQue(d, t, 4, { paso: 20, parte: 0 });
-    expect(tasa).toContain("por debajo de la media");
-    expect(deuda).toContain("toda su deuda ya está en este banco");
+    const { motivos: [tasa, , deuda], plan } = porQue(d, t, 4, { paso: 20, parte: 0 });
+    expect(tasa.texto).toContain("por debajo de la media");
+    expect(deuda.texto).toContain("Toda su deuda ya está en este banco");
     expect(plan).toMatch(/^No se llama: es el 20\.º/);
   });
 
-  it("un perfil llamado en parte lo dice con su porcentaje", () => {
-    expect(porQue(d, t, 17, { paso: 6, parte: 0.42 })[3]).toContain("solo al 42 % del perfil");
-    expect(porQue(d, t, 10, { paso: 2, parte: 1 })[3]).toContain("solo un perfil tiene más probabilidad");
+  it("dice cuánto se llama de un perfil en parte y usa el singular con un solo perfil delante", () => {
+    expect(porQue(d, t, 17, { paso: 6, parte: 0.42 }).plan).toContain("solo al 42 % del perfil");
+    expect(porQue(d, t, 10, { paso: 2, parte: 1 }).plan).toContain("solo un perfil tiene más probabilidad");
   });
 });
