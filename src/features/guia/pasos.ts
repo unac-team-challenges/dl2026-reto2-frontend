@@ -38,14 +38,12 @@ const POR_PANTALLA: Record<Vista, Paso[]> = {
   ],
   relieve: [
     { ancla: "relieve", titulo: "La cartera en 3D",
-      texto: "La altura es la probabilidad de cada perfil. Lo que asoma sobre el plano de color es a quién llamar. "
+      texto: "La altura es la probabilidad de cada perfil. Las torres que pasan el plano de corte son a quién llamar. "
         + "Cambia de mes y arrastra para girar." },
   ],
   evidencia: [
     { ancla: "meses", titulo: "Mes a mes",
-      texto: "El orden de los perfiles acertó en todos los meses, aunque el nivel exacto no se puede anticipar." },
-    { ancla: "kaggle", titulo: "Lo que dijo Kaggle",
-      texto: "El resultado real de la competencia frente a lo que predijimos. «Ver detalle» abre el respaldo." },
+      texto: "El orden de los perfiles acertó en todos los meses, aunque el nivel exacto no se puede anticipar." }
   ],
   banco: [
     { ancla: "puntos", titulo: "Cómo lo usaría el banco",
