@@ -10,7 +10,8 @@
     "tauri": "tauri",
     "test": "vitest run",
     "e2e": "playwright test",
-    "lint": "biome check"
+    "lint": "biome check",
+    "api:tipos": "pnpm dlx --package openapi-typescript@7.13.0 --package typescript@5.9.3 openapi-typescript ../backend/servicio/openapi.json -o src/lib/api-tipos.ts"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "5.3.0",
