@@ -73,7 +73,7 @@ export default function App({ d }: { d: Datos }) {
       <Titular kicker={`${area.nombre} · 0${k + 1} ${VISTAS[vista]}`} />
       <div className="vista" id="vista-resumen" role="tabpanel" aria-labelledby="tab-resumen"
         hidden={vista !== "resumen"}>
-        <Resumen d={d} c={c} />
+        <Resumen d={d} c={c} activo={vista === "resumen"} />
       </div>
       <div className="vista" id="vista-decision" role="tabpanel" aria-labelledby="tab-decision"
         hidden={vista !== "decision"}>
