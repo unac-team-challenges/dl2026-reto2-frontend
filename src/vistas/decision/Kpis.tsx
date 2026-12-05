@@ -1,0 +1,26 @@
+import type { Campana } from "../../campana";
+import { fmt, pct } from "../../formato";
+import { useTween } from "../../movimiento";
+
+/** Resultado del plan. Las cifras se deslizan al cambiar un supuesto para que se vea el efecto. */
+export function Kpis({ c }: { c: Campana }) {
+  const captado = useTween(c.captado), llamados = useTween(c.llamados * c.total);
+  const demanda = useTween(c.demanda), molestias = useTween(c.molestias);
+  return (
+    <div className="resultado" aria-live="polite" aria-atomic="true">
+      <p className="grande">{pct(captado)}</p>
+      <p>de los créditos de octubre, llamando a <strong>{fmt(llamados)}</strong> de {fmt(c.total)} clientes.</p>
+      <dl className="kpis">
+        <div>
+          <dt>Créditos de consumo esperados en octubre</dt>
+          <dd>≈ {fmt(demanda)}</dd>
+          <dd className="rango">entre {fmt(c.rango[0])} y {fmt(c.rango[1])} si el mes se parece a mayo–agosto</dd>
+        </div>
+        <div>
+          <dt>Llamadas a quien no quería crédito, por cada crédito colocado</dt>
+          <dd><span className="nuestro">{molestias.toFixed(1)}</span> <span className="azar">frente a {c.molestiasAzar.toFixed(1)} al azar</span></dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
