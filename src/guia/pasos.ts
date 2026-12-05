@@ -1,4 +1,5 @@
 import type { Vista } from "../App";
+import { leerGuiaVista } from "../preferencias";
 
 /** Pasos de la guía. `ancla` = valor de data-guia del elemento que se resalta; sin ancla, tarjeta centrada. */
 export type Paso = { titulo: string; texto: string; ancla?: string };
@@ -67,5 +68,5 @@ const FINAL: Paso[] = [
 export const pasosDe = (v: Vista) => [INICIO, ...POR_PANTALLA[v], ...FINAL];
 
 const CLAVE = "guia-vista";
-export const yaVista = () => { try { return localStorage.getItem(CLAVE) === "1"; } catch { return false; } };
+export const yaVista = leerGuiaVista;
 export const marcarVista = () => { try { localStorage.setItem(CLAVE, "1"); } catch { /* modo privado */ } };
