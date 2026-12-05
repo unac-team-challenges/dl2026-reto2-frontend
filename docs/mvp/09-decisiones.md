@@ -13,7 +13,7 @@
 | D5 | ¿Qué datos se publican? | **Se decide después** | Mientras tanto, solo local. Base del caso: octubre de 2025, con el 8.º retiro de AFP y las multas de Indecopi ([`12`](12-caso-real.md)) |
 | D6 | ¿IA? | **Tomada** | IA local ligera solo en la versión descargable (recomendado: Qwen3 0.6B con llama.cpp y candado de cifras). La web, sin IA |
 | D7 | ¿Capturas del MVP en el pitch? | **Tomada, ampliada** | Sí, más una apertura con una llamada simulada al celular. Plan en [`../pitch/README.md`](../pitch/README.md) |
-| D8 | ¿Qué tasas muestra el MVP? | **Tomada (4 dic, noche)** | Por defecto `envio-06`, el centro del modelo (forma 019, nivel 0.200, γ 1.00). Se fijó antes de ver el privado. `envio-03`, `envio-05` y `envio-11` quedan como escenarios. Contrato en `mvp/exportar.py` (issue #46) |
+| D8 | ¿Qué tasas muestra el MVP? | **Tomada (4 dic, noche)** | Por defecto `envio-06`, el centro del modelo (forma 019, nivel 0.200, γ 1.00). Que el 06 es el centro consta desde el 3 dic, 21:15 (tag `envio-06`); la decisión de mostrarlo por defecto se tomó el 4 dic de noche, **después** de ver el privado. `envio-03`, `envio-05` y `envio-11` quedan como escenarios. Contrato en `mvp/exportar.py` (issue #46) |
 
 ## Decisiones nuevas (abiertas)
 
