@@ -32,7 +32,7 @@ src/
 ├─ app/                      composición: lo único que conoce a todas las features
 │  ├─ main.tsx               arranque, carga de datos, imports de CSS global
 │  ├─ App.tsx                layout y paso de props a las vistas
-│  ├─ router.tsx             TanStack Router
+│  ├─ router.tsx             TanStack Router (una URL por pantalla)
 │  └─ estilos/               tokens.css, base.css, movil.css (globales y transversales)
 │
 ├─ features/                 una carpeta por área funcional; cada una es autosuficiente
@@ -65,7 +65,7 @@ src/
 │  └─ campana.ts             useCampana: une store + datos + nucleo para las features
 │
 └─ config/
-   └─ navegacion.ts          VISTAS y tipo Vista (AREAS y resolverRuta llegan con el router, #43)
+   └─ navegacion.ts          VISTAS, AREAS, tipo Vista y resolverRuta
 ```
 
 Los tests (`*.test.ts`) se quedan al lado del archivo que prueban.
@@ -74,7 +74,7 @@ Los tests (`*.test.ts`) se quedan al lado del archivo que prueban.
 
 | Hoy | Destino |
 |---|---|
-| `main.tsx`, `App.tsx` | `app/` (`router.tsx` entra cuando se fusione #43) |
+| `main.tsx`, `App.tsx` | `app/` |
 | `estilos/tokens.css`, `base.css`, `movil.css` | `app/estilos/` (globales; `movil.css` es transversal y carga al final) |
 | `estilos/cabecera.css` | `components/layout/` |
 | `estilos/decision.css` (matriz) y la parte de `panel.css` de resultado, robustez y escenarios | `features/decision/` |
