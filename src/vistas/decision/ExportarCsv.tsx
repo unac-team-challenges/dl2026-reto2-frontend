@@ -1,8 +1,8 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { useState } from "react";
-import type { Campana } from "../../campana";
-import { armarCsv } from "../../csv";
-import type { Datos } from "../../datos";
+import type { Campana } from "@/hooks/campana";
+import { armarCsv } from "@/lib/csv";
+import type { Datos } from "@/lib/datos";
 
 type Exportado = { ruta: string; sha256: string };
 type Estado = { ocupado?: boolean; ok?: Exportado; error?: string };

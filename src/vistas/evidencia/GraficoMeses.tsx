@@ -1,5 +1,5 @@
-import type { Datos } from "../../datos";
-import { pct } from "../../formato";
+import type { Datos } from "@/lib/datos";
+import { pct } from "@/lib/formato";
 import "./graficos.css";
 
 /** Fig. 1: qué parte de la demanda capta cada lista al llamar a la capacidad elegida, mes por mes. */

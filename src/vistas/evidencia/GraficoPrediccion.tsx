@@ -1,4 +1,4 @@
-import type { Datos } from "../../datos";
+import type { Datos } from "@/lib/datos";
 import "./graficos.css";
 
 const f4 = (v: number) => v.toFixed(4);

@@ -1,6 +1,6 @@
 # 06 · Arquitectura
 
-> Propuesta. **5 dic:** el núcleo sigue en TypeScript (`src/nucleo.ts`); D2 (Rust) quedó reemplazada por N7 en [`09-decisiones.md`](09-decisiones.md). El contrato `datos.json` no cambia.
+> Propuesta. **5 dic:** el núcleo sigue en TypeScript (`src/lib/nucleo.ts`); D2 (Rust) quedó reemplazada por N7 en [`09-decisiones.md`](09-decisiones.md). El contrato `datos.json` no cambia.
 
 ## Flujo
 

@@ -1,5 +1,5 @@
 import { Html } from "@react-three/drei";
-import { pct } from "../../formato";
+import { pct } from "@/lib/formato";
 import type { Paleta } from "./paleta";
 import { ALTO, LADERA, PASO } from "./terreno";
 

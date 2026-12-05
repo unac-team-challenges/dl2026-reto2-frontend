@@ -1,9 +1,9 @@
 import { Fragment, useRef, useState } from "react";
-import { acumulado } from "../../analisis";
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
-import { fmt, pct } from "../../formato";
-import { useFlip } from "../../movimiento";
+import type { Campana } from "@/hooks/campana";
+import { acumulado } from "@/lib/analisis";
+import type { Datos } from "@/lib/datos";
+import { fmt, pct } from "@/lib/formato";
+import { useFlip } from "@/lib/movimiento";
 import type { Foco } from "./Decision";
 import { PorQue } from "./PorQue";
 

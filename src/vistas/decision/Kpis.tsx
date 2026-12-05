@@ -1,6 +1,6 @@
-import type { Campana } from "../../campana";
-import { fmt, pct } from "../../formato";
-import { useTween } from "../../movimiento";
+import type { Campana } from "@/hooks/campana";
+import { fmt, pct } from "@/lib/formato";
+import { useTween } from "@/lib/movimiento";
 
 /** Resultado del plan. Las cifras se deslizan al cambiar un supuesto para que se vea el efecto. */
 export function Kpis({ c }: { c: Campana }) {

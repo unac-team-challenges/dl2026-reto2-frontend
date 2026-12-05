@@ -1,4 +1,4 @@
-import type { Datos } from "./datos";
+import type { Datos } from "@/lib/datos";
 import { Logo } from "./Logo";
 import { BotonTema } from "./Tema";
 

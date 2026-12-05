@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
 import Escena from "./Escena";
 import { usePaleta } from "./paleta";
 import { corteDelPlan } from "./terreno";

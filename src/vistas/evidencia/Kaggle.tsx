@@ -1,4 +1,4 @@
-import type { Datos } from "../../datos";
+import type { Datos } from "@/lib/datos";
 import { Detalle } from "./Detalle";
 import { Figura } from "./Figura";
 

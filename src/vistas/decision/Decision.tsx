@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { flushSync } from "react-dom";
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
-import { reducirMovimiento } from "../../movimiento";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
+import { reducirMovimiento } from "@/lib/movimiento";
 import { Lista } from "./Lista";
 import { Matriz } from "./Matriz";
 import { Panel } from "./Panel";

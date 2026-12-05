@@ -1,6 +1,6 @@
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
-import { cerca } from "../../formato";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
+import { cerca } from "@/lib/formato";
 
 const GRUPOS = [
   [false, "Mejores modelos"],

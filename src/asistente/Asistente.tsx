@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { Campana } from "../campana";
-import type { Datos } from "../datos";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
 import { PREGUNTAS } from "./respuestas";
 
 /** Botón fijo con preguntas sobre la pantalla actual. Las respuestas se recalculan si cambias la capacidad. */

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
-import { pct } from "../../formato";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
+import { pct } from "@/lib/formato";
 import Escena from "./Escena";
 import { Leyenda } from "./Leyenda";
 import { usePaleta } from "./paleta";

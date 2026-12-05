@@ -1,6 +1,6 @@
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
-import { fmt, pct } from "../../formato";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
+import { fmt, pct } from "@/lib/formato";
 import { Ajustes } from "./Ajustes";
 import { Control } from "./Control";
 import { ExportarCsv } from "./ExportarCsv";

@@ -1,8 +1,8 @@
 import { useMemo } from "react";
-import { molestias, molestiasAzar, rangoCreditos, robustez } from "./analisis";
-import type { Datos, Escenario } from "./datos";
-import { useEstado } from "./estado";
-import { plan, tasas } from "./nucleo";
+import { molestias, molestiasAzar, rangoCreditos, robustez } from "@/lib/analisis";
+import type { Datos, Escenario } from "@/lib/datos";
+import { plan, tasas } from "@/lib/nucleo";
+import { useEstado } from "@/stores/estado";
 
 export type Paso = { perfil: number; paso: number; parte: number };
 

@@ -1,8 +1,8 @@
 import { lazy, Suspense } from "react";
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
-import { fmt, pct } from "../../formato";
-import { useTween } from "../../movimiento";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
+import { fmt, pct } from "@/lib/formato";
+import { useTween } from "@/lib/movimiento";
 import { Control } from "../decision/Control";
 import { Curva } from "./Curva";
 

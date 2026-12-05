@@ -1,4 +1,4 @@
-import type { Campana } from "../../campana";
+import type { Campana } from "@/hooks/campana";
 
 // Por debajo de 0.2 puntos de captación, equivocarse de escenario no cambia la decisión en la práctica
 const UMBRAL = 0.002;

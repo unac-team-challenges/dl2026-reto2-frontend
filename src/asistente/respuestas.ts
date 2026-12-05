@@ -1,7 +1,7 @@
-import { captacion } from "../analisis";
-import type { Campana } from "../campana";
-import type { Datos } from "../datos";
-import { fmt, pct } from "../formato";
+import type { Campana } from "@/hooks/campana";
+import { captacion } from "@/lib/analisis";
+import type { Datos } from "@/lib/datos";
+import { fmt, pct } from "@/lib/formato";
 
 export type Pregunta = { texto: string; responder: (d: Datos, c: Campana) => string };
 

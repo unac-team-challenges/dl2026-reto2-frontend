@@ -1,10 +1,10 @@
 import { lazy, Suspense, useLayoutEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import { useCampana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
+import { useEstado } from "@/stores/estado";
 import { Asistente } from "./asistente/Asistente";
 import { Cabecera, Titular } from "./Cabecera";
-import { useCampana } from "./campana";
-import type { Datos } from "./datos";
-import { useEstado } from "./estado";
 import { Guia } from "./guia/Guia";
 import { marcarVista, pasosDe, yaVista } from "./guia/pasos";
 import { Pestanas } from "./Pestanas";

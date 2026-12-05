@@ -4,7 +4,7 @@ import { acumulado, captacion, centroLlamadas, molestias, molestiasAzar, porQue,
 import type { Datos } from "./datos";
 
 // datos.json es local (agregados del reto, fuera de git): `pnpm datos` lo genera
-const d: Datos = JSON.parse(readFileSync(new URL("../public/datos.json", import.meta.url), "utf8"));
+const d: Datos = JSON.parse(readFileSync(new URL("../../public/datos.json", import.meta.url), "utf8"));
 const total = d.clientes.reduce((a, b) => a + b, 0);
 
 describe("molestias por crédito (ficha 500 §363 y niveles de cierre-kaggle.md)", () => {

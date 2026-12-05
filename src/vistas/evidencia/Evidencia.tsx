@@ -1,5 +1,5 @@
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
 import { Kaggle } from "./Kaggle";
 import { Meses } from "./Meses";
 import { Prediccion } from "./Prediccion";

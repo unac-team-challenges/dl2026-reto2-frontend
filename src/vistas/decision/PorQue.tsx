@@ -1,6 +1,6 @@
-import { porQue } from "../../analisis";
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
+import type { Campana } from "@/hooks/campana";
+import { porQue } from "@/lib/analisis";
+import type { Datos } from "@/lib/datos";
 
 /** Detalle desplegable de un perfil: tres motivos separados y la decisión del plan al final. */
 export function PorQue({ d, c, i, id }: { d: Datos; c: Campana; i: number; id: string }) {

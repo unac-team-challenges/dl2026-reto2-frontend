@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { reducirMovimiento } from "../movimiento";
+import { reducirMovimiento } from "@/lib/movimiento";
 import type { Paso } from "./pasos";
 
 type Caja = { top: number; left: number; width: number; height: number };

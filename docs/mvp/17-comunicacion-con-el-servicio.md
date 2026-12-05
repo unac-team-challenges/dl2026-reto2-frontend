@@ -27,7 +27,7 @@ Servicio FastAPI  127.0.0.1:8000  /api/v1
 frontend/public/datos.json       Ollama (127.0.0.1:11434)
 ```
 
-- **Quién calcula qué:** plan, perfiles, escenarios, historia y evidencia **no se piden al servicio**: los calcula `src/nucleo.ts` con `datos.json`. El servicio los calcula por su cuenta, con la misma fórmula, solo para responder en el chat.
+- **Quién calcula qué:** plan, perfiles, escenarios, historia y evidencia **no se piden al servicio**: los calcula `src/lib/nucleo.ts` con `datos.json`. El servicio los calcula por su cuenta, con la misma fórmula, solo para responder en el chat.
 - El servicio escucha solo en `127.0.0.1`. Es para una persona.
 - El contrato es `backend/servicio/openapi.json`, versionado en git. Una prueba del backend falla si la app cambia y el archivo no.
 - Si el servicio o Ollama fallan, la web sigue con `respuestas.ts`. Sin servicio no se pierde ninguna pantalla.
@@ -206,7 +206,7 @@ pnpm build && pnpm preview --host 127.0.0.1        # http://127.0.0.1:4173
 ## Estado actual (5 dic)
 
 - **Backend:** en `develop` están el dominio de cálculo, `/salud` y la carga de datos (parte 3, #18). `POST /chat` está en revisión (partes 4 y 5, PR #24 y #27). `openapi.json` llega en la parte 6. Los ejemplos de arriba se generaron corriendo la rama de esas partes con los datos de prueba del backend y un modelo falso; cuando se fusionen, hay que volver a revisarlos contra el `openapi.json`.
-- **Frontend:** todavía no llama al servicio. `src/datos.ts` hace `fetch("./datos.json")` y `src/asistente/respuestas.ts` responde en local.
+- **Frontend:** todavía no llama al servicio. `src/lib/datos.ts` hace `fetch("./datos.json")` y `src/asistente/respuestas.ts` responde en local.
 
 ## Pendiente en el frontend
 

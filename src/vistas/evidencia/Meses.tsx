@@ -1,6 +1,6 @@
-import { molestias, molestiasAzar } from "../../analisis";
-import type { Datos } from "../../datos";
-import { pct } from "../../formato";
+import { molestias, molestiasAzar } from "@/lib/analisis";
+import type { Datos } from "@/lib/datos";
+import { pct } from "@/lib/formato";
 import { Detalle } from "./Detalle";
 import { Figura } from "./Figura";
 import { GraficoMeses } from "./GraficoMeses";

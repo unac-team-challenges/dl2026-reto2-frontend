@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
-import { color, pct, relativo } from "../../formato";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
+import { color, pct, relativo } from "@/lib/formato";
 import type { Foco } from "./Decision";
 
 type Props = { d: Datos; c: Campana; foco: Foco; i: number; lo: number; hi: number };

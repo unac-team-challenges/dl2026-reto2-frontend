@@ -1,6 +1,6 @@
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
-import { pct } from "../../formato";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
+import { pct } from "@/lib/formato";
 import { Celda } from "./Celda";
 import type { Foco } from "./Decision";
 

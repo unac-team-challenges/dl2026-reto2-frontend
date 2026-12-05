@@ -1,8 +1,8 @@
 import { useMemo } from "react";
-import { captacion } from "../../analisis";
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
-import { pct } from "../../formato";
+import type { Campana } from "@/hooks/campana";
+import { captacion } from "@/lib/analisis";
+import type { Datos } from "@/lib/datos";
+import { pct } from "@/lib/formato";
 
 const N = 40; // puntos de la curva: de 0 % a 100 % de clientes llamados
 const A = 300, H = 200; // lienzo del SVG; se estira al ancho de la tarjeta

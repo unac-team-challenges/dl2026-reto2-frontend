@@ -1,6 +1,6 @@
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
-import { cerca, pct } from "../../formato";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
+import { cerca, pct } from "@/lib/formato";
 import { Control } from "./Control";
 import { Escenarios } from "./Escenarios";
 

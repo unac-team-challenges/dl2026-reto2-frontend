@@ -1,4 +1,4 @@
-import { pct } from "../../formato";
+import { pct } from "@/lib/formato";
 
 /** Cómo leer el relieve: la escala de tono (de la tasa menor a la mayor) y la marca del plan. */
 export function Leyenda({ lo, max }: { lo: number; max: number }) {

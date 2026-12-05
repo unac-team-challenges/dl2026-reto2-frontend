@@ -1,6 +1,6 @@
-import type { Campana } from "../../campana";
-import type { Datos } from "../../datos";
-import { fmt } from "../../formato";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
+import { fmt } from "@/lib/formato";
 
 /** Cómo pasa de demo a uso real: actualización, volumen, integración, uso responsable y piloto. */
 export function Banco({ d, c }: { d: Datos; c: Campana }) {
