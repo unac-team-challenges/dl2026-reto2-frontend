@@ -28,7 +28,7 @@ export function Lista({ d, c, foco }: { d: Datos; c: Campana; foco: Foco }) {
             <tr key={i} data-k={i} id={`fila-${i}`}
               className={`${parte > 0 ? "llamada" : "fuera"}${foco.perfil === i ? " foco" : ""}`}
               onPointerEnter={() => foco.set(i)} onPointerLeave={() => foco.set(null)}>
-              <td>{paso}</td>
+              <td><span className="insignia">{paso}</span></td>
               <td>{d.perfiles[i]}{parte > 0 && parte < 1 ? ` (${pct(parte)} del perfil)` : ""}</td>
               <td className="opc">{filas[Math.floor(i / columnas.length)]}</td>
               <td className="opc">{columnas[i % columnas.length]}</td>

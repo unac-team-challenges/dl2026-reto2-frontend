@@ -1,0 +1,35 @@
+/* Cabecera tipo periódico: marca, edición y tema; titular con su etiqueta; pestañas de texto numeradas. */
+.barra-sup { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+             padding: 16px 0 12px; border-bottom: 1px solid var(--tinta); }
+.marca { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--tinta);
+         font: 600 24px/1 var(--serif); letter-spacing: -.01em; }
+.marca svg { width: 30px; height: 24px; }
+.edicion { text-align: right; }
+.acciones { display: flex; gap: 8px; }
+.tema, .ayuda { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; }
+.ayuda { font-weight: 600; color: var(--suave); }
+.tema svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+            animation: entrar .25s var(--curva); }
+.tema svg[data-icono="claro"] { fill: currentColor; stroke: none; }
+
+.titular { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 14px;
+           padding: 40px 0 32px; }
+.titular > * { grid-column: 1 / -1; }
+.titular h1 { max-width: 24ch; }
+@media (min-width: 960px) {
+  .titular h1 { grid-column: 1 / span 7; grid-row: 2; }
+  .titular .bajada { grid-column: 8 / span 5; grid-row: 2; align-self: end; }
+}
+
+.vistas { position: sticky; top: 0; z-index: 5; display: flex; gap: 32px; height: var(--cab-alto);
+          margin: 0 0 36px; overflow-x: auto; scrollbar-width: none; background: var(--papel);
+          border-bottom: 1px solid var(--linea); }
+.vistas button { flex: none; display: flex; align-items: center; gap: 8px; border: 0; border-bottom: 2px solid transparent;
+                 border-radius: 0; background: none; padding: 2px 0 0; font-size: 15px; white-space: nowrap;
+                 color: var(--suave); transition: color .2s, border-color .25s var(--curva); }
+.vistas button:hover { color: var(--tinta); background: none; }
+.vistas button[aria-selected=true] { color: var(--tinta); border-bottom-color: var(--llamar); }
+.vistas button:focus-visible { outline-offset: -3px; }
+.n-tab { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--suave); }
+.vistas [aria-selected=true] .n-tab { color: var(--tinta); }
+.marca .acento { fill: var(--llamar); }

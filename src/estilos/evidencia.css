@@ -1,7 +1,62 @@
-.evidencia { display: grid; gap: 44px; max-width: 900px; }
-/* Sin esto, la tabla ancha estira la columna del grid y la página entera se desplaza de lado en móvil. */
-.evidencia > * { min-width: 0; }
-.evidencia h2 { font-size: 22px; font-weight: 600; margin: 0 0 8px; }
-.evidencia p { margin: 0 0 12px; max-width: 72ch; }
-.evidencia tr.llamada td { background: var(--llamar-suave); }
-.regla { border-left: 3px solid var(--hondo); padding: 8px 14px; background: var(--blanco); border-radius: 0 8px 8px 0; }
+/* «Cómo lo sabemos» como página editorial: reglas finas, serifa para lo que manda, sin tarjetas.
+   Las clases llevan prefijo ev- para no chocar con las utilidades compartidas de base.css. */
+.evidencia { display: grid; gap: clamp(48px, 7vw, 88px); max-width: 1240px; }
+/* Sin esto, una tabla ancha estira la columna del grid y la página entera se desplaza de lado en móvil. */
+.evidencia > *, .ev-sec > * { min-width: 0; }
+.ev-sec { display: grid; gap: 24px 32px; border-top: 1px solid var(--tinta); padding-top: 16px; }
+@media (min-width: 960px) {
+  .ev-sec { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .ev-texto { grid-column: 1 / span 5; }
+  .ev-lado { grid-column: 6 / -1; }
+  .ev-ancho { grid-column: 1 / -1; }
+}
+
+.ev-etiqueta { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+               color: var(--suave); margin: 0 0 12px; }
+.evidencia h2 { font: 600 clamp(22px, 2.6vw, 30px)/1.15 var(--serif, Georgia, serif); letter-spacing: -.01em;
+                margin: 0 0 16px; max-width: var(--medida, 62ch); }
+.evidencia p { margin: 0 0 14px; max-width: var(--medida, 62ch); }
+.evidencia strong { font-weight: 650; }
+.ev-lead { font: clamp(18px, 1.6vw, 21px)/1.4 var(--serif, Georgia, serif); }
+
+/* Cifras grandes en serifa, con una frase debajo. */
+.ev-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+.ev-cifra { border-top: 1px solid var(--linea); padding-top: 10px; }
+.evidencia .ev-num { font: 600 clamp(32px, 3.4vw, 40px)/1.05 var(--serif, Georgia, serif);
+                     font-variant-numeric: lining-nums tabular-nums; margin: 0 0 6px; letter-spacing: -.01em; }
+.ev-num.llamar { color: var(--llamar); }
+.evidencia .ev-ley { font-size: 13px; color: var(--suave); margin: 0; }
+@media (max-width: 640px) { .ev-cifras { grid-template-columns: 1fr; gap: 16px; } }
+
+/* Figuras y tablas numeradas, con la fuente al pie. */
+.ev-fig { margin: 0; }
+.ev-fig-tit { font-size: 14px; font-weight: 600; margin: 0 0 14px; max-width: var(--medida, 62ch); }
+.ev-fig-n { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-right: 10px; }
+.evidencia .ev-pie { font-size: 13px; color: var(--suave); margin: 12px 0 0; max-width: none; }
+
+/* Tabla editorial: reglas finas, cifras tabulares; el top, en acento. */
+.evidencia .tabla { overflow-x: auto; }
+.evidencia table { font-size: 14px; min-width: 600px; font-variant-numeric: lining-nums tabular-nums; }
+.evidencia th { position: static; background: none; font-size: 12px; font-weight: 600; letter-spacing: .06em;
+                text-transform: uppercase; color: var(--suave); padding: 8px 16px 8px 0;
+                border-bottom: 1px solid var(--tinta); vertical-align: bottom; }
+.evidencia td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--linea-2); vertical-align: baseline; }
+.evidencia th.num, .evidencia td.num { text-align: right; padding: 10px 0 10px 16px; }
+.evidencia th.num { padding-top: 8px; padding-bottom: 8px; }
+.evidencia th.num + th, .evidencia td.num + td { padding-left: 24px; }
+.evidencia tr.llamada td { color: var(--llamar); }
+.evidencia tr.llamada td:first-child { background: linear-gradient(var(--llamar), var(--llamar)) left / 2px 100% no-repeat;
+                                       padding-left: 10px; }
+.evidencia td:first-child { white-space: nowrap; }
+.evidencia code { font-size: 12px; color: var(--suave); }
+.evidencia tr.llamada code { color: inherit; }
+
+/* Regla de la app: el remate de la sección, con filete de acento. */
+.ev-regla { border-top: 2px solid var(--llamar); padding-top: 12px; margin: 28px 0 0;
+            font: 20px/1.35 var(--serif, Georgia, serif); }
+.ev-regla .ev-etiqueta { display: block; color: var(--llamar); font-family: var(--sans, inherit); }
+
+.ev-notas { gap: 20px 32px; }
+@media (min-width: 760px) { .ev-notas { grid-template-columns: 1fr 1fr; } }
+.evidencia .ev-notas p { font-size: 14px; color: var(--suave); margin: 0; }
+.ev-notas strong { color: var(--tinta); }

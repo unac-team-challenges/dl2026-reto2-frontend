@@ -3,7 +3,7 @@ import type { useAnimacion } from "./useAnimacion";
 export const ESTIMADO = "2025-10";
 export const etiquetaMes = (m: string) => (m === ESTIMADO ? "2025-10 estimado" : m);
 
-/** Botones de mes y ▶ para recorrer de mayo a octubre. */
+/** Mes elegido como segmentos de texto con subrayado, y ▶ para recorrer de mayo a octubre. */
 export function SelectorMes({ meses, a }: { meses: string[]; a: ReturnType<typeof useAnimacion> }) {
   return (
     <fieldset className="relieve-meses">
@@ -13,7 +13,7 @@ export function SelectorMes({ meses, a }: { meses: string[]; a: ReturnType<typeo
           {etiquetaMes(m)}
         </button>
       ))}
-      <button type="button" onClick={a.jugar} disabled={a.jugando || a.reducir}
+      <button type="button" className="rel-jugar" onClick={a.jugar} disabled={a.jugando || a.reducir}
         title={a.reducir ? "Animación desactivada: el sistema pide reducir el movimiento" : undefined}>
         ▶ Animar de mayo a octubre
       </button>

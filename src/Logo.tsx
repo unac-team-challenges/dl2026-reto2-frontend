@@ -1,27 +1,20 @@
-// Matriz 4 × 5 de perfiles; en ámbar, los 3 primeros de la lista de llamada (P16, P11, P17). Misma figura que public/logo.svg.
+// Matriz 4 × 5 de perfiles en escala de tinta; con el acento, los 3 primeros de la lista de llamada (P16, P11, P17).
+// Misma figura que public/logo.svg.
+const TONO = [
+  [0.6, 0.43, 0.26, 0.18, 0.18],
+  [0.7, 0.53, 0.36, 0.19, 0.18],
+  [0, 0.63, 0.46, 0.29, 0.18],
+  [0, 0, 0.56, 0.39, 0.22],
+]; // 0 = celda que se llama
+const CELDAS = TONO.flatMap((fila, r) => fila.map((t, k) => ({ x: k * 10, y: r * 10, t })));
+
 export function Logo() {
   return (
     <svg viewBox="-1 -1 50 40" aria-hidden="true">
-      <rect x="0" y="0" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.60" />
-      <rect x="10" y="0" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.43" />
-      <rect x="20" y="0" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.26" />
-      <rect x="30" y="0" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.18" />
-      <rect x="40" y="0" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.18" />
-      <rect x="0" y="10" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.70" />
-      <rect x="10" y="10" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.53" />
-      <rect x="20" y="10" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.36" />
-      <rect x="30" y="10" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.19" />
-      <rect x="40" y="10" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.18" />
-      <rect x="0" y="20" width="8" height="8" rx="1.6" fill="#E0A100" />
-      <rect x="10" y="20" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.63" />
-      <rect x="20" y="20" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.46" />
-      <rect x="30" y="20" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.29" />
-      <rect x="40" y="20" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.18" />
-      <rect x="0" y="30" width="8" height="8" rx="1.6" fill="#E0A100" />
-      <rect x="10" y="30" width="8" height="8" rx="1.6" fill="#E0A100" />
-      <rect x="20" y="30" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.56" />
-      <rect x="30" y="30" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.39" />
-      <rect x="40" y="30" width="8" height="8" rx="1.6" fill="currentColor" fillOpacity="0.22" />
+      {CELDAS.map(({ x, y, t }) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width="8" height="8" rx="0.8"
+          className={t ? undefined : "acento"} fill={t ? "currentColor" : undefined} fillOpacity={t || undefined} />
+      ))}
     </svg>
   );
 }

@@ -1,13 +1,51 @@
-  .relieve { display: grid; gap: 12px; }
-  .relieve-meses { border: 0; padding: 0; margin: 0; display: flex; gap: 6px; flex-wrap: wrap; }
-  .relieve-meses button:disabled { opacity: .5; cursor: default; }
-  .relieve-lienzo { height: clamp(360px, 60vh, 560px); background: var(--blanco); border: 1px solid var(--linea);
-                    border-radius: 10px; touch-action: none; }
-  .relieve-eje { font-size: 12px; color: var(--suave); white-space: nowrap; pointer-events: none; user-select: none; }
-  .relieve-titulo { font-weight: 650; color: var(--tinta); }
-  .relieve-paso { min-width: 22px; height: 22px; border-radius: 11px; background: var(--llamar); color: var(--tinta);
-                  font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
-                  padding: 0 6px; pointer-events: none; user-select: none; }
-  .relieve-nota { font-size: 13px; color: var(--suave); margin: 0; max-width: 72ch; }
-  .relieve-aviso { background: var(--blanco); border: 1px solid var(--linea); border-left: 4px solid var(--llamar);
-                   border-radius: 6px; padding: 12px 16px; margin: 0; }
+/* Relieve 3D como figura editorial: lienzo sobre papel, escala neutra, acento solo en lo que se llama. */
+.relieve { display: grid; gap: 20px 32px; border-top: 1px solid var(--tinta); padding-top: 16px; }
+.relieve > *, .rel-fig > * { min-width: 0; }
+.rel-etiqueta { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+                color: var(--suave); margin: 0; }
+.rel-fig { display: grid; gap: 8px; }
+@media (min-width: 960px) {
+  .relieve { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
+  .rel-etiqueta { grid-column: 1 / -1; }
+  .rel-texto { grid-column: 1 / span 4; grid-row: 2; align-self: start; }
+  .rel-fig { grid-column: 5 / -1; grid-row: 2; }
+}
+
+/* Meses: segmentos de texto sobre una regla; el activo lleva el subrayado del acento. 44 px de alto en todo. */
+.relieve-meses { border: 0; border-bottom: 1px solid var(--linea); padding: 0; margin: 0; min-width: 0;
+                 display: flex; flex-wrap: wrap; gap: 0 4px; }
+.relieve-meses button { min-height: 44px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent;
+                        margin-bottom: -1px; border-radius: 0; background: none; color: var(--suave);
+                        font-size: 14px; font-variant-numeric: tabular-nums; }
+.relieve-meses button:hover { color: var(--tinta); }
+.relieve-meses button[aria-pressed=true] { background: none; color: var(--tinta); font-weight: 600;
+                                           border-bottom-color: var(--llamar); }
+.relieve-meses button:focus-visible { outline: 3px solid var(--llamar); outline-offset: -3px; }
+.relieve-meses .rel-jugar { margin-left: auto; text-decoration: underline; text-underline-offset: 4px; }
+.relieve-meses button:disabled { opacity: .5; cursor: default; }
+
+.relieve-lienzo { height: clamp(360px, 60vh, 560px); background: var(--papel); border-bottom: 1px solid var(--linea);
+                  touch-action: pan-y; }
+.relieve-lienzo canvas { display: block; }
+
+/* Etiquetas del 3D (drei las pone en el DOM, sobre el lienzo). */
+.relieve-eje { font-size: 12px; color: var(--suave); white-space: nowrap; pointer-events: none; user-select: none;
+               font-variant-numeric: lining-nums tabular-nums; }
+.relieve-titulo { font-weight: 600; color: var(--tinta); }
+.relieve-paso { min-width: 22px; height: 22px; border-radius: 11px; background: var(--llamar); color: var(--papel);
+                font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+                padding: 0 6px; pointer-events: none; user-select: none; }
+
+/* Leyenda y nota: cómo leer la figura. */
+.rel-leyenda { margin: 0 0 16px; max-width: 320px; }
+.rel-leyenda p { margin: 0; }
+.rel-ley-t { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave);
+             margin-bottom: 8px !important; }
+.rel-escala { height: 10px; border: 1px solid var(--suave);
+              background: linear-gradient(to right, var(--escala-baja), var(--escala-alta)); }
+.rel-ley-v { display: flex; justify-content: space-between; font: 600 20px/1.2 var(--serif, Georgia, serif);
+             font-variant-numeric: lining-nums tabular-nums; margin-top: 6px !important; }
+.rel-ley-m { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--suave); margin-top: 14px !important; }
+.rel-sw-llamar { width: 14px; height: 6px; background: var(--llamar); flex: none; }
+.relieve-nota { font-size: 13px; color: var(--suave); margin: 0; max-width: var(--medida, 62ch); }
+.relieve-aviso { border-top: 1px solid var(--linea); border-left: 2px solid var(--llamar); padding: 12px 16px; margin: 0; }

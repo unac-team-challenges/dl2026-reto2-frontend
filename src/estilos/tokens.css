@@ -1,0 +1,35 @@
+/* Dirección visual editorial (docs/mvp/16): papel, tinta y un solo acento, el de «llamar».
+   Los nombres de los tokens no cambian: los usan todas las vistas y el 3D. */
+:root {
+  --papel: #F5F0E6; --blanco: #FBF8F1; --tinta: #1A1814; --suave: #5C574D; --tenue: #8B8579;
+  --linea: #D8CFBD; --linea-2: #E6DFD0; --frio: #ECE5D6; --hondo: #1A1814;
+  --llamar: #B93A16; --llamar-suave: #F6DDD0; --alerta: #7A5A00;
+  --escala-baja: #EFE8D8; --escala-alta: #34312A; --sobre-alta: #FBF8F1;
+  --velo: rgb(26 24 20 / .62);
+  --corte: .595; --texto-bajo: #000; --texto-alto: #fff; /* texto de las celdas de la matriz */
+  --serif: "Source Serif 4 Variable", Georgia, serif;
+  --sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --medida: 62ch; --radio: 2px; --rejilla: 1240px; --margen: 32px;
+  --curva: cubic-bezier(.2, .7, .2, 1); --cab-alto: 48px;
+  color-scheme: light;
+}
+/* Oscuro: papel de noche, no negro puro; la escala sube de papel oscuro a tinta clara.
+   Sin elección guardada sigue al sistema (solo CSS); con elección, manda data-tema (public/tema.js). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --papel: #16140F; --blanco: #1E1B15; --tinta: #EFE8D8; --suave: #B0A998; --tenue: #857F70;
+    --linea: #38342B; --linea-2: #2A271F; --frio: #26231B; --hondo: #EFE8D8;
+    --llamar: #FF7A4D; --llamar-suave: #3B2418; --alerta: #E3B341;
+    --escala-baja: #221F18; --escala-alta: #D9CFB8; --sobre-alta: #16140F;
+    --velo: rgb(0 0 0 / .66); --corte: .525; --texto-bajo: #fff; --texto-alto: #000;
+    color-scheme: dark;
+  }
+}
+:root[data-tema="oscuro"] {
+  --papel: #16140F; --blanco: #1E1B15; --tinta: #EFE8D8; --suave: #B0A998; --tenue: #857F70;
+  --linea: #38342B; --linea-2: #2A271F; --frio: #26231B; --hondo: #EFE8D8;
+  --llamar: #FF7A4D; --llamar-suave: #3B2418; --alerta: #E3B341;
+  --escala-baja: #221F18; --escala-alta: #D9CFB8; --sobre-alta: #16140F;
+  --velo: rgb(0 0 0 / .66); --corte: .525; --texto-bajo: #fff; --texto-alto: #000;
+  color-scheme: dark;
+}

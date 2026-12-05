@@ -8,7 +8,7 @@ export function Kpis({ c }: { c: Campana }) {
   const demanda = useTween(c.demanda), creditos = useTween(c.creditos), molestias = useTween(c.molestias);
   return (
     <div className="resultado" aria-live="polite" aria-atomic="true" data-guia="resultado">
-      <p className="grande">{pct(captado)}</p>
+      <p className="grande cifra">{pct(captado)}</p>
       <p>de los créditos de octubre, llamando a <strong>{fmt(llamados)}</strong> de {fmt(c.total)} clientes.</p>
       <dl className="kpis">
         <div>
@@ -19,7 +19,8 @@ export function Kpis({ c }: { c: Campana }) {
         </div>
         <div>
           <dt>Llamadas a quien no quería crédito, por cada crédito colocado</dt>
-          <dd><span className="nuestro">{molestias.toFixed(1)}</span> <span className="azar">frente a {c.molestiasAzar.toFixed(1)} al azar</span></dd>
+          <dd className="nuestro">{molestias.toFixed(1)}</dd>
+          <dd className="rango">frente a {c.molestiasAzar.toFixed(1)} al azar</dd>
         </div>
       </dl>
     </div>

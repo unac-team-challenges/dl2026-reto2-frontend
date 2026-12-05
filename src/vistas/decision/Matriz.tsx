@@ -1,41 +1,35 @@
 import type { Campana } from "../../campana";
 import type { Datos } from "../../datos";
-import { color, pct, relativo } from "../../formato";
+import { pct } from "../../formato";
+import { Celda } from "./Celda";
 import type { Foco } from "./Decision";
 
-/** Matriz 4 × 5: color = tasa, insignia = paso de llamada. Las insignias entran en el orden de llamada. */
+/** Fig. 1: matriz 4 × 5 de perfiles. Tono = tasa, círculo = paso de llamada; la nota del margen señala la columna del 100 %. */
 export function Matriz({ d, c, foco }: { d: Datos; c: Campana; foco: Foco }) {
   const { filas, columnas } = d.matriz;
   const lo = Math.min(...c.t), hi = Math.max(...c.t);
   return (
-    <section className="matriz-caja" aria-labelledby="t-matriz" data-guia="matriz">
-      <h2 id="t-matriz" className="sr">Matriz de perfiles</h2>
+    <section className="matriz-caja figura" aria-labelledby="t-matriz" data-guia="matriz">
+      <p className="etiqueta">Fig. 1</p>
+      <h2 id="t-matriz" className="figura-titulo">Probabilidad de tomar un crédito en octubre, por perfil de cliente</h2>
+      <div className="margen">
+        <p className="anota">Columna del {columnas[columnas.length - 1]}: ya son tus clientes</p>
+        <span className="anota-linea" aria-hidden="true" />
+      </div>
       <div className="matriz">
         <div className="cab esquina">Avance de cuotas ↓</div>
         {columnas.map((col) => <div className="cab" key={col}>{col}</div>)}
         {filas.map((f, r) => [
           <div className="fila" key={f}>{f}</div>,
-          ...columnas.map((_, k) => {
-            const i = r * columnas.length + k, v = c.t[i], s = c.porPerfil.get(i)!, llamada = s.parte > 0;
-            return (
-              <button
-                type="button" key={i}
-                className={`celda${llamada ? " llamada" : ""}${foco.perfil === i ? " foco" : ""}`}
-                style={{ background: color(v, lo, hi), color: relativo(v, lo, hi) > 0.55 ? "var(--sobre-alta)" : "var(--tinta)",
-                  ["--paso" as string]: s.paso }}
-                aria-label={`${d.perfiles[i]}: tasa ${pct(v, 1)}, ${llamada ? `llamar en el paso ${s.paso}` : "no se llama"}. Ver en la lista`}
-                onPointerEnter={() => foco.set(i)} onPointerLeave={() => foco.set(null)}
-                onFocus={() => foco.set(i)} onBlur={() => foco.set(null)} onClick={() => foco.ir(i)}
-              >
-                <span className="id">{d.perfiles[i]}</span>
-                <span className="tasa">{(100 * v).toFixed(1)}<small>%</small></span>
-                {llamada && <span className="orden" key={`${s.paso}`}>{s.paso}</span>}
-              </button>
-            );
-          }),
+          ...columnas.map((col, k) => <Celda key={col} d={d} c={c} foco={foco} i={r * columnas.length + k} lo={lo} hi={hi} />),
         ])}
       </div>
       <div className="ejes"><span>← Casi toda su deuda en otros bancos</span><span>Toda su deuda en este banco →</span></div>
+      <p className="pie-figura">
+        Fuente: Data League 2026 · Reto 2; probabilidad que estima el modelo para octubre. El número en círculo es el
+        orden de llamada.
+        <span className="escala"><span>{pct(lo, 1)}</span><i /><span>{pct(hi, 1)}</span></span>
+      </p>
     </section>
   );
 }
