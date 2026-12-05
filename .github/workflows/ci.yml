@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: frontend
+      # El núcleo en Rust vive en el repo backend (privado): hace falta un token con lectura.
+      - uses: actions/checkout@v7
+        with:
+          repository: unac-team-challenges/dl2026-reto2-backend
+          path: backend
+          token: ${{ secrets.BACKEND_READ_TOKEN }}
+      - uses: pnpm/action-setup@v5
+        with:
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: cargo install wasm-pack --locked
+      - name: Instalar, compilar y probar
+        working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm lint
+          # Sin `pnpm test` en CI: analisis.test.ts lee public/datos.json, que es local y no se versiona (D5).
+          pnpm build

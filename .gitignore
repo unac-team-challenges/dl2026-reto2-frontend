@@ -1,0 +1,14 @@
+node_modules/
+dist/
+# datos.json lleva agregados de la competencia: sale de backend/mvp/exportar.py y no se versiona (D5)
+public/datos.json
+# salida de wasm-pack (pnpm wasm)
+src/nucleo/
+# Tauri
+src-tauri/gen/
+src-tauri/target/
+test-results/
+playwright-report/
+.vscode/
+.idea/
+.DS_Store

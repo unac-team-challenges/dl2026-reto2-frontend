@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "wasm": "wasm-pack build ../../crates/nucleo-web --target web --release --out-dir ../../mvp/app/src/nucleo",
-    "datos": "../../.venv/bin/python ../exportar.py",
+    "wasm": "wasm-pack build ../backend/crates/nucleo-web --target web --release --out-dir ../../../frontend/src/nucleo",
+    "datos": "../backend/.venv/bin/python ../backend/mvp/exportar.py",
     "dev": "vite",
     "build": "pnpm wasm && tsc && vite build",
     "preview": "vite preview",
