@@ -5,6 +5,7 @@ import { Pestanas } from "@/components/layout/Pestanas";
 import { AREAS, VISTAS, type Vista } from "@/config/navegacion";
 import { Asistente } from "@/features/asistente/Asistente";
 import { Banco } from "@/features/banco/Banco";
+import { Chat } from "@/features/chat/Chat";
 import { Decision } from "@/features/decision/Decision";
 import { Evidencia } from "@/features/evidencia/Evidencia";
 import { Guia } from "@/features/guia/Guia";
@@ -97,6 +98,7 @@ export default function App({ d }: { d: Datos }) {
       </main>
       </div>
       <Asistente d={d} c={c} vista={vista} />
+      <Chat c={c} />
       {guia && <Guia key={vista} pasos={pasosDe(vista)} cerrar={cerrarGuia} />}
     </div>
   );
