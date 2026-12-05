@@ -2,31 +2,23 @@ import { lazy, Suspense, useLayoutEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { Cabecera, Titular } from "@/components/layout/Cabecera";
 import { Pestanas } from "@/components/layout/Pestanas";
+import { VISTAS, type Vista } from "@/config/navegacion";
+import { Asistente } from "@/features/asistente/Asistente";
+import { Banco } from "@/features/banco/Banco";
+import { Decision } from "@/features/decision/Decision";
+import { Evidencia } from "@/features/evidencia/Evidencia";
+import { Guia } from "@/features/guia/Guia";
+import { marcarVista, pasosDe, yaVista } from "@/features/guia/pasos";
+import { Llamadas } from "@/features/llamadas/Llamadas";
+import { Resumen } from "@/features/resumen/Resumen";
 import { useCampana } from "@/hooks/campana";
 import type { Datos } from "@/lib/datos";
 import { useEstado } from "@/stores/estado";
-import { Asistente } from "./asistente/Asistente";
-import { Guia } from "./guia/Guia";
-import { marcarVista, pasosDe, yaVista } from "./guia/pasos";
-import { Banco } from "./vistas/banco/Banco";
-import { Decision } from "./vistas/decision/Decision";
-import { Evidencia } from "./vistas/evidencia/Evidencia";
-import { Llamadas } from "./vistas/llamadas/Llamadas";
-import { Resumen } from "./vistas/resumen/Resumen";
 
-const cargar3D = () => import("./vistas/relieve/Relieve3D");
+const cargar3D = () => import("@/features/relieve/Relieve3D");
 // three.js pesa: la primera pantalla no lo espera; se precarga al acercarse a la pestaña
 const Relieve3D = lazy(cargar3D);
-
-const VISTAS = {
-  resumen: "Resumen",
-  decision: "Decidir",
-  llamadas: "Centro de llamadas",
-  relieve: "Explorar en 3D",
-  evidencia: "Cómo lo sabemos",
-  banco: "Llevarlo al banco",
-} as const;
-export type Vista = keyof typeof VISTAS;
+const FiguraRelieve = lazy(() => import("@/features/relieve/FiguraRelieve"));
 
 /** Título corto de cada pantalla; el titular largo con la idea central solo va en Resumen. */
 const TITULOS: Record<Vista, string> = {
@@ -86,7 +78,7 @@ export default function App({ d }: { d: Datos }) {
       <Titular kicker={`${area.nombre} · 0${k + 1} ${VISTAS[vista]}`} titulo={TITULOS[vista]} portada={vista === "resumen"} />
       <div className="vista" id="vista-resumen" role="tabpanel" aria-labelledby="tab-resumen"
         hidden={vista !== "resumen"}>
-        <Resumen d={d} c={c} activo={vista === "resumen"} />
+        <Resumen d={d} c={c} figura={<FiguraRelieve d={d} c={c} activo={vista === "resumen"} />} />
       </div>
       <div className="vista" id="vista-decision" role="tabpanel" aria-labelledby="tab-decision"
         hidden={vista !== "decision"}>

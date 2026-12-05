@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { type ReactNode, Suspense } from "react";
 import { Control } from "@/components/campana/Control";
 import type { Campana } from "@/hooks/campana";
 import type { Datos } from "@/lib/datos";
@@ -7,10 +7,9 @@ import { useTween } from "@/lib/movimiento";
 import { Curva } from "./Curva";
 
 // three.js pesa: las cifras se pintan primero y la figura 3D entra detrás
-const FiguraRelieve = lazy(() => import("../relieve/FiguraRelieve"));
 
 /** Resumen: las tres cifras, la curva frente al azar, qué hacer el lunes y el relieve. El titular va en la cabecera. */
-export function Resumen({ d, c, activo }: { d: Datos; c: Campana; activo: boolean }) {
+export function Resumen({ d, c, figura }: { d: Datos; c: Campana; figura: ReactNode }) {
   const azar = c.capacidad * c.demanda; // al azar, cada llamada acierta con la tasa media
   const creditos = useTween(c.creditos, 1100, 0), extra = useTween(c.creditos - azar, 1100, 0);
   const llamados = c.pasos.filter((s) => s.parte > 0);
@@ -79,7 +78,7 @@ export function Resumen({ d, c, activo }: { d: Datos; c: Campana; activo: boolea
         <p className="etiqueta">Fig. 2</p>
         <h2 id="t-fig-relieve">Lo que asoma sobre el plano es a quién llamar</h2>
         <Suspense fallback={<p className="cargando">Cargando la figura 3D…</p>}>
-          <FiguraRelieve d={d} c={c} activo={activo} />
+          {figura}
         </Suspense>
         <p className="pie-figura">
           Altura = probabilidad en octubre. Arrastra para girar.

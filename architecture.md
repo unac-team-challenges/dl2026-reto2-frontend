@@ -65,7 +65,7 @@ src/
 │  └─ campana.ts             useCampana: une store + datos + nucleo para las features
 │
 └─ config/
-   └─ navegacion.ts          AREAS, VISTAS, resolverRuta
+   └─ navegacion.ts          VISTAS y tipo Vista (AREAS y resolverRuta llegan con el router, #43)
 ```
 
 Los tests (`*.test.ts`) se quedan al lado del archivo que prueban.
@@ -93,7 +93,8 @@ Los tests (`*.test.ts`) se quedan al lado del archivo que prueban.
 
 - `vistas/llamadas` importa `../decision/{Control,ExportarCsv,Lista}`, y `vistas/resumen` importa `../decision/Control`. Son features que dependen de otra feature. Con la estructura nueva, esas tres piezas pasan a `components/campana/`, junto con `PorQue` (la usa `Lista`) y el tipo `Foco` (antes en `Decision.tsx`, que `Lista` importaba hacia arriba).
 - `guia/pasos.ts` importa `Vista` de `navegacion`, y `Guia.tsx` importa de `movimiento`. Con la estructura nueva ambos son imports legítimos desde `config` y `lib`.
-- `vistas/resumen/Resumen.tsx` hace `lazy(() => import("../relieve/FiguraRelieve"))`. Otra dependencia entre features. Decisión pendiente: o `FiguraRelieve` sube a `components/`, o `Resumen` recibe la figura como prop desde `app` (composición). Recomendado: `components/`, porque es la opción más corta y mantiene el `lazy`.
+- `vistas/resumen/Resumen.tsx` hacía `lazy(() => import("../relieve/FiguraRelieve"))`. **Resuelto por composición:** `App` crea la figura (`lazy` incluido) y se la pasa a `Resumen` como prop `figura`. Subirla a `components/` habría obligado a mover toda la escena 3D (Escena, paleta, terreno…), que no se comparte con nadie más.
+- `guia/pasos.ts` importaba el tipo `Vista` desde `App.tsx` (una feature importando de `app`). `VISTAS` y `Vista` pasan a `config/navegacion.ts`.
 
 ## Alias de imports
 

@@ -1,5 +1,5 @@
+import type { Vista } from "@/config/navegacion";
 import { leerGuiaVista } from "@/lib/preferencias";
-import type { Vista } from "../App";
 
 /** Pasos de la guía. `ancla` = valor de data-guia del elemento que se resalta; sin ancla, tarjeta centrada. */
 export type Paso = { titulo: string; texto: string; ancla?: string };
