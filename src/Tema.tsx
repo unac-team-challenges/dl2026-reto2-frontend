@@ -14,7 +14,7 @@ export function BotonTema() {
     return () => sistema.removeEventListener("change", seguir);
   }, []);
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", tema === "oscuro" ? "#16140F" : "#F5F0E6");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", tema === "oscuro" ? "#0B100E" : "#FAFAF7");
   }, [tema]);
   const cambiar = () => {
     const t: Tema = tema === "oscuro" ? "claro" : "oscuro";

@@ -2,6 +2,8 @@
 
 > 5 dic 2026. Decisión del humano: dejar el aspecto de «dashboard» (pizarra oscura, tarjetas y pestañas de píldora) y pasar a una **página editorial de datos**: papel, tinta, un solo color de acento y la matriz como figura anotada. Motivo: el taller de storytelling pide título = conclusión, un acento y el KPI en 3 segundos; y se distingue de lo que presentará otro equipo.
 
+> **Actualización 5 dic 2026:** a pedido del humano se vuelve a la paleta verde del PR #54 (verde banco para la tasa y el modelo, ámbar solo para «llamar», `--llamar-texto` para el ámbar como texto). La estructura editorial (reglas, serifa, figuras) se mantiene; los valores de la tabla de tokens de abajo ya no son los vigentes: manda `src/estilos/tokens.css`.
+
 ## Principios
 
 1. **Papel y tinta.** Fondo cálido, texto casi negro. La escala de datos es **neutra** (de papel a tinta). El **único color** es el acento, y solo marca lo que se debe llamar.
