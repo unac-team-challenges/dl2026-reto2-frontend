@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import type { Campana } from "../../campana";
 import type { Datos } from "../../datos";
 import { fmt, pct } from "../../formato";
@@ -5,8 +6,11 @@ import { useTween } from "../../movimiento";
 import { Control } from "../decision/Control";
 import { Curva } from "./Curva";
 
-/** Resumen: las tres cifras, la curva frente al azar y qué hacer el lunes. El titular va en la cabecera. */
-export function Resumen({ d, c }: { d: Datos; c: Campana }) {
+// three.js pesa: las cifras se pintan primero y la figura 3D entra detrás
+const FiguraRelieve = lazy(() => import("../relieve/FiguraRelieve"));
+
+/** Resumen: las tres cifras, la curva frente al azar, qué hacer el lunes y el relieve. El titular va en la cabecera. */
+export function Resumen({ d, c, activo }: { d: Datos; c: Campana; activo: boolean }) {
   const azar = c.capacidad * c.demanda; // al azar, cada llamada acierta con la tasa media
   const creditos = useTween(c.creditos, 1100, 0), extra = useTween(c.creditos - azar, 1100, 0);
   const llamados = c.pasos.filter((s) => s.parte > 0);
@@ -73,6 +77,17 @@ export function Resumen({ d, c }: { d: Datos; c: Campana }) {
               aquí, la campaña se amplía; si no, se corrige.</p>
           </li>
         </ol>
+      </section>
+      <section className="fig-relieve" aria-labelledby="t-fig-relieve">
+        <p className="etiqueta">Fig. 2</p>
+        <h2 id="t-fig-relieve">Lo que asoma sobre el plano es a quién llamar</h2>
+        <Suspense fallback={<p className="cargando">Cargando la figura 3D…</p>}>
+          <FiguraRelieve d={d} c={c} activo={activo} />
+        </Suspense>
+        <p className="pie-figura">
+          Altura y tono = probabilidad de cada perfil en octubre. El plano de color es el corte del plan: sube o baja con
+          los clientes que puede llamar tu equipo. Arrastra para girar.
+        </p>
       </section>
     </div>
   );

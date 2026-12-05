@@ -33,12 +33,6 @@ export function leerPaleta(): Paleta {
   };
 }
 
-/** Escala neutra de papel a tinta: t entre lo y hi → color CSS. */
-export function tonoNeutro(p: Paleta, t: number, lo: number, hi: number) {
-  const s = Math.max(0, Math.min(1, (t - lo) / (hi - lo || 1)));
-  return `rgb(${p.baja.map((v, k) => Math.round(v + (p.alta[k] - v) * s)).join(",")})`;
-}
-
 /** La paleta vigente; se relee al cambiar el tema (botón o sistema). */
 export function usePaleta() {
   const [p, setP] = useState(leerPaleta);

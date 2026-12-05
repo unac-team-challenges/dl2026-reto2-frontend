@@ -102,6 +102,10 @@ test("3D y evidencia: cargan, se puede ir y volver sin errores", async ({ page }
   await page.goto("/");
   await page.getByRole("tab", { name: "Explorar en 3D" }).click();
   await expect(page.locator(".relieve canvas")).toBeVisible({ timeout: 15_000 });
+  // Un turno por perfil llamado, sobre su cima (drei Html a veces perdía el primero)
+  const pasos = page.locator(".relieve .relieve-paso");
+  await expect(pasos).toHaveCount(6);
+  expect((await pasos.allTextContents()).sort()).toEqual(["1", "2", "3", "4", "5", "6"]);
   await page.getByRole("tab", { name: "Cómo lo sabemos" }).click();
   await expect(page.getByRole("heading", { name: "Lo que predijimos y lo que pasó" })).toBeVisible();
   await page.getByRole("tab", { name: "Explorar en 3D" }).click();
