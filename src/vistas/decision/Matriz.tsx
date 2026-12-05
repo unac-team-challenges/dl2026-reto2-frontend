@@ -8,7 +8,7 @@ export function Matriz({ d, c, foco }: { d: Datos; c: Campana; foco: Foco }) {
   const { filas, columnas } = d.matriz;
   const lo = Math.min(...c.t), hi = Math.max(...c.t);
   return (
-    <section className="matriz-caja" aria-labelledby="t-matriz">
+    <section className="matriz-caja" aria-labelledby="t-matriz" data-guia="matriz">
       <h2 id="t-matriz" className="sr">Matriz de perfiles</h2>
       <div className="matriz">
         <div className="cab esquina">Avance de cuotas ↓</div>
@@ -21,7 +21,7 @@ export function Matriz({ d, c, foco }: { d: Datos; c: Campana; foco: Foco }) {
               <button
                 type="button" key={i}
                 className={`celda${llamada ? " llamada" : ""}${foco.perfil === i ? " foco" : ""}`}
-                style={{ background: color(v, lo, hi), color: relativo(v, lo, hi) > 0.55 ? "#fff" : "var(--tinta)",
+                style={{ background: color(v, lo, hi), color: relativo(v, lo, hi) > 0.55 ? "var(--sobre-alta)" : "var(--tinta)",
                   ["--paso" as string]: s.paso }}
                 aria-label={`${d.perfiles[i]}: tasa ${pct(v, 1)}, ${llamada ? `llamar en el paso ${s.paso}` : "no se llama"}. Ver en la lista`}
                 onPointerEnter={() => foco.set(i)} onPointerLeave={() => foco.set(null)}

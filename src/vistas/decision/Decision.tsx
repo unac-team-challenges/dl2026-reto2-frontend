@@ -15,7 +15,8 @@ export function Decision({ d, c }: { d: Datos; c: Campana }) {
   const ir = (i: number) => {
     const fila = document.getElementById(`fila-${i}`);
     fila?.scrollIntoView({ block: "center", behavior: reducirMovimiento() ? "auto" : "smooth" });
-    fila?.animate([{ backgroundColor: "#FBEFC9" }, { backgroundColor: "transparent" }], { duration: 1200 });
+    const resalte = getComputedStyle(document.documentElement).getPropertyValue("--llamar-suave");
+    fila?.animate([{ backgroundColor: resalte }, { backgroundColor: "transparent" }], { duration: 1200 });
   };
   const foco: Foco = { perfil, set, ir };
   return (

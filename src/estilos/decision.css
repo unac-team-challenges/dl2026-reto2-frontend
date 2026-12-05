@@ -11,7 +11,7 @@
          outline: 3px solid transparent; outline-offset: -3px;
          transition: background-color .45s var(--curva), color .45s, outline-color .25s, transform .2s var(--curva),
                      box-shadow .2s; }
-.celda:hover, .celda.foco { transform: translateY(-2px); box-shadow: 0 6px 14px -8px rgb(15 76 92 / .55); }
+.celda:hover, .celda.foco { transform: translateY(-2px); box-shadow: 0 6px 14px -8px var(--sombra); }
 .celda:focus-visible { outline: 3px solid var(--tinta); }
 .celda .id { font-size: 12px; opacity: .78; }
 .celda .tasa { font-size: clamp(15px, 2.3vw, 27px); font-weight: 650; line-height: 1; white-space: nowrap; }
@@ -34,7 +34,7 @@
 .control output { font-weight: 650; }
 input[type=range] { width: 100%; accent-color: var(--hondo); height: 24px; margin: 0; cursor: pointer; }
 .resultado { border-top: 1px solid var(--linea); padding-top: 14px; }
-.resultado .grande { font-size: 44px; font-weight: 650; line-height: 1; letter-spacing: -0.02em; margin: 0; }
+.resultado .grande { color: var(--hondo); font-size: 44px; font-weight: 650; line-height: 1; letter-spacing: -0.02em; margin: 0; }
 .resultado > p { margin: 6px 0 0; color: var(--suave); font-size: 14px; }
 .resultado strong { color: var(--tinta); }
 .kpis { display: grid; gap: 12px; margin: 16px 0 0; }

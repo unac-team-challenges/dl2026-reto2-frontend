@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Campana } from "../../campana";
 import type { Datos } from "../../datos";
-import { color, pct } from "../../formato";
+import { colorRgb, pct } from "../../formato";
 import { ALTO } from "./Barras";
 import Escena from "./Escena";
 import { ESTIMADO, etiquetaMes, SelectorMes } from "./SelectorMes";
@@ -17,7 +17,7 @@ export default function Relieve3D({ d, c, activo }: { d: Datos; c: Campana; acti
   // Una sola escala para todos los meses: así la altura se compara entre meses.
   const todas = meses.flatMap(tasasDe);
   const lo = Math.min(...todas), max = Math.max(...todas);
-  const tono = (y: number) => color((y / ALTO) * max, lo, max);
+  const tono = (y: number) => colorRgb((y / ALTO) * max, lo, max);
 
   const mes = meses[a.idx], t = tasasDe(mes);
   const top = t.indexOf(Math.max(...t));
@@ -50,7 +50,7 @@ export default function Relieve3D({ d, c, activo }: { d: Datos; c: Campana; acti
       )}
       <p className="relieve-nota">
         Altura y tono = tasa del mes elegido (misma escala para todos los meses). Tapa ámbar y número = perfiles que
-        el plan llama en octubre y su orden. Arrastra para girar y usa la rueda para acercar.
+        el plan llama en octubre y su orden. Arrastra para girar; acerca con la rueda o pellizcando.
       </p>
     </section>
   );
