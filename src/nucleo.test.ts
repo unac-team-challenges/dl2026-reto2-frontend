@@ -48,7 +48,7 @@ describe("plan", () => {
     const t = tasas(FORMA, CLIENTES, 0.2, 1.0);
     const p = plan(t, CLIENTES, 0.2); // 20 clientes: los 10 del perfil 0 y la mitad del perfil 1
     expect(p.perfiles).toEqual([0, 1, 2, 3]);
-    p.partes.forEach((v, i) => expect(v).toBeCloseTo([1, 0.5, 0, 0][i], 12));
+    for (const [i, esperado] of [1, 0.5, 0, 0].entries()) expect(p.partes[i]).toBeCloseTo(esperado, 12);
     expect(p.llamados).toBeCloseTo(0.2, 12);
     // media de la forma 0.65; demanda 20; captado 0.2 / 0.65 · (10 · 2 + 10 · 1) / 20 = 6/13
     expect(p.captado).toBeCloseTo(6 / 13, 12);

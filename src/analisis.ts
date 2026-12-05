@@ -1,32 +1,27 @@
 import type { Datos, Escenario } from "./datos";
-import { plan, tasas } from "./nucleo/nucleo_web";
+import { plan, tasas } from "./nucleo";
 
 /** Tasas de un escenario con el núcleo (las mismas que reproducen el envío a Kaggle). */
 export function tasasDe(d: Datos, e: Escenario): number[] {
-  return Array.from(tasas(new Float64Array(d.formas[e.forma]), new Uint32Array(d.clientes), e.nivel, e.gamma));
+  return tasas(d.formas[e.forma], d.clientes, e.nivel, e.gamma);
 }
 
 /** Fracción de la demanda real (`real`) que capta la lista armada con `lista` a la capacidad dada. */
 export function captacion(lista: number[], real: number[], clientes: number[], capacidad: number): number {
-  const p = plan(new Float64Array(lista), new Uint32Array(clientes), capacidad);
-  const perfiles = Array.from(p.perfiles), partes = Array.from(p.partes);
-  p.free();
+  const { perfiles, partes } = plan(lista, clientes, capacidad);
   const demanda = real.reduce((a, t, i) => a + t * clientes[i], 0);
   return perfiles.reduce((a, i, k) => a + partes[k] * clientes[i] * real[i], 0) / demanda;
 }
 
 /** Huella de la lista: qué perfiles se llaman y en qué parte (el último puede ir en parte). */
 function llamados(t: number[], clientes: number[], capacidad: number): string {
-  const p = plan(new Float64Array(t), new Uint32Array(clientes), capacidad);
-  const partes = Array.from(p.partes);
-  const s = Array.from(p.perfiles)
+  const { perfiles, partes } = plan(t, clientes, capacidad);
+  return perfiles
     .map((i, k) => [i, partes[k]] as const)
     .filter(([, parte]) => parte > 0)
     .sort(([a], [b]) => a - b)
     .map(([i, parte]) => `${i}:${parte.toFixed(3)}`)
     .join();
-  p.free();
-  return s;
 }
 
 export type Prueba = { escenario: string; mismaLista: boolean; costo: number };
