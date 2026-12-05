@@ -7,16 +7,14 @@ import { useTween } from "../../movimiento";
 import { Control } from "../decision/Control";
 import { ExportarCsv } from "../decision/ExportarCsv";
 import { Lista } from "../decision/Lista";
-import { PorQue } from "../decision/PorQue";
 
 const DIAS = 20; // días hábiles de un mes de campaña
 
 /** Centro de llamadas: el plan en llamadas, agentes y llamadas ahorradas frente al azar, junto a la lista. */
 export function Llamadas({ d, c }: { d: Datos; c: Campana }) {
   const [porAgente, setPorAgente] = useState(50);
-  const [perfil, setPerfil] = useState<number | null>(null);
-  const [elegido, setElegido] = useState(c.pasos[0].perfil);
-  const set = (i: number | null) => { setPerfil(i); if (i !== null) setElegido(i); };
+  const [perfil, set] = useState<number | null>(null);
+  const [abierto, abrir] = useState<number | null>(null);
   const llamadas = c.llamados * c.total;
   const r = centroLlamadas(llamadas, c.creditos, c.demanda / c.total, porAgente, DIAS);
   const agentes = useTween(r.agentes), ahorro = useTween(r.ahorro), dias = useTween(r.diasAgente);
@@ -44,9 +42,8 @@ export function Llamadas({ d, c }: { d: Datos; c: Campana }) {
         </dl>
         {!(porAgente > 0) && <p className="aviso" role="note">Escribe cuántas llamadas hace un agente al día.</p>}
         <ExportarCsv d={d} c={c} />
-        <PorQue d={d} c={c} i={elegido} />
       </section>
-      <Lista d={d} c={c} foco={{ perfil, set, ir: () => {} }} sufijo="-centro" />
+      <Lista d={d} c={c} foco={{ perfil, set, ir: () => {}, abierto, abrir }} sufijo="-centro" />
     </div>
   );
 }
