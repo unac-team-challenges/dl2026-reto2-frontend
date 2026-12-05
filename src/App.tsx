@@ -5,7 +5,7 @@ import { Cabecera, Titular } from "./Cabecera";
 import { useCampana } from "./campana";
 import type { Datos } from "./datos";
 import { Guia } from "./guia/Guia";
-import { marcarVista, yaVista } from "./guia/pasos";
+import { marcarVista, pasosDe, yaVista } from "./guia/pasos";
 import { Pestanas } from "./Pestanas";
 import { Banco } from "./vistas/banco/Banco";
 import { Decision } from "./vistas/decision/Decision";
@@ -25,7 +25,7 @@ const VISTAS = {
   evidencia: "Cómo lo sabemos",
   banco: "Llevarlo al banco",
 } as const;
-type Vista = keyof typeof VISTAS;
+export type Vista = keyof typeof VISTAS;
 
 /** Título corto de cada pantalla; el titular largo con la idea central solo va en Resumen. */
 const TITULOS: Record<Vista, string> = {
@@ -116,7 +116,7 @@ export default function App({ d }: { d: Datos }) {
       </main>
       </div>
       <Asistente d={d} c={c} vista={vista} />
-      {guia && <Guia cerrar={() => setGuia(false)} />}
+      {guia && <Guia pasos={pasosDe(vista)} cerrar={() => setGuia(false)} />}
     </div>
   );
 }

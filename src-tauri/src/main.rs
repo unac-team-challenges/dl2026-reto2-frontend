@@ -40,5 +40,5 @@ fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![exportar_lista])
         .run(tauri::generate_context!())
-        .expect("no se pudo abrir la ventana de Campaña");
+        .expect("no se pudo abrir la ventana de DataBank");
 }

@@ -11,7 +11,7 @@ export function Cabecera({ d, ayuda }: Props) {
   return (
     <header className="cabecera">
       <div className="barra-sup">
-        <p className="marca"><Logo /> Campaña</p>
+        <p className="marca"><Logo /> DataBank</p>
         <p className="etiqueta edicion">Octubre 2025 · modelo {modelo}</p>
         <span className="acciones">
           <button type="button" className="ayuda" onClick={ayuda} aria-label="Ver la guía de nuevo"

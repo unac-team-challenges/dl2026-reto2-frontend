@@ -20,7 +20,7 @@ export function Lista({ d, c, foco, sufijo = "" }: { d: Datos; c: Campana; foco:
   useFlip(cuerpo, visibles.map((s) => s.perfil).join());
   const acum = acumulado(c.t, d.clientes, c.pasos.map((s) => s.perfil));
   return (
-    <section className="lista" aria-labelledby={`t-lista${sufijo}`}>
+    <section className="lista" aria-labelledby={`t-lista${sufijo}`} data-guia="lista">
       <h2 id={`t-lista${sufijo}`}>Orden de llamada</h2>
       <div className="tabla"><table>
         <thead><tr>

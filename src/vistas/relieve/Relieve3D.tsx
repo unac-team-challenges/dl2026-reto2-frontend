@@ -35,7 +35,7 @@ export default function Relieve3D({ d, c, activo }: { d: Datos; c: Campana; acti
   return (
     <section className="relieve" aria-labelledby="t-relieve">
       <h2 id="t-relieve" className="sr">Relieve 3D de la matriz de perfiles</h2>
-      <div className="rel-fig">
+      <div className="rel-fig" data-guia="relieve">
         <SelectorMes meses={meses} a={a} />
         <p className="sr" aria-live="polite">
           {`${etiquetaMes(mes)}: el perfil más alto es ${d.perfiles[top]} (avance de cuotas ${filas[Math.floor(top / 5)]}, `

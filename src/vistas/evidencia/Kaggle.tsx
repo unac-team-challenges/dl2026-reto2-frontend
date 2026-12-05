@@ -19,7 +19,7 @@ export function Kaggle({ d }: { d: Datos }) {
   const centro = d.escenarios[d.por_defecto];
   const listaFinales = finales.map(([k]) => num(k)).sort().join(", ").replace(/, (\d+)$/, " y $1");
   return (
-    <section className="ev-sec">
+    <section className="ev-sec" data-guia="kaggle">
       <div className="ev-texto">
         <p className="ev-etiqueta">C · Resultado en Kaggle</p>
         <h2>Lo que dijo Kaggle: el centro del modelo sí clasificaba; los finales que marcamos, no</h2>
