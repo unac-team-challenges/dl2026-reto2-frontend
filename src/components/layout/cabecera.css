@@ -49,3 +49,8 @@
   .vistas button[aria-selected=true] { border-bottom-color: var(--llamar); }
 }
 .marca .acento { fill: var(--llamar); }
+
+.servicio { align-self: center; display: inline-flex; align-items: center; gap: 6px; }
+.servicio::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--suave); }
+.servicio[data-estado="activo"]::before { background: var(--llamar); }
+@media (max-width: 560px) { .servicio { display: none; } }

@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -10,11 +11,14 @@ import "./estilos/movil.css";
 import "@fontsource-variable/ibm-plex-sans";
 import "@fontsource-variable/source-serif-4";
 
+const consultas = new QueryClient();
 const raiz = createRoot(document.getElementById("raiz")!);
 cargarDatos()
   .then((datos) => {
     useEstado.getState().iniciar(datos.escenarios[datos.por_defecto]);
-    raiz.render(<StrictMode><RouterProvider router={crearRouter(datos)} /></StrictMode>);
+    raiz.render(<StrictMode>
+        <QueryClientProvider client={consultas}><RouterProvider router={crearRouter(datos)} /></QueryClientProvider>
+      </StrictMode>);
   })
   .catch((e) =>
     raiz.render(

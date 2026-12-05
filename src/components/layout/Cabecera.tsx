@@ -1,3 +1,4 @@
+import { useServicio } from "@/hooks/servicio";
 import type { Datos } from "@/lib/datos";
 import { Logo } from "./Logo";
 import { BotonTema } from "./Tema";
@@ -9,12 +10,17 @@ type Props = { d: Datos; ayuda: () => void };
 export function Cabecera({ d, ayuda }: Props) {
   // «envio-06» → «06»: el modelo que la herramienta toma como centro
   const modelo = d.por_defecto.replace("envio-", "");
+  const servicio = useServicio();
   return (
     <header className="cabecera">
       <div className="barra-sup">
         <p className="marca"><Logo /> DataBank</p>
         <p className="etiqueta edicion">Octubre 2025 · modelo {modelo}</p>
         <span className="acciones">
+          <span className="etiqueta servicio" data-estado={servicio} role="status"
+            title="Servicio local de consultas. Sin él, la web sigue con sus cifras.">
+            Servicio {servicio}
+          </span>
           <button type="button" className="ayuda" onClick={ayuda} aria-label="Ver la guía de nuevo"
             title="Ver la guía de nuevo">?</button>
           <BotonTema />
