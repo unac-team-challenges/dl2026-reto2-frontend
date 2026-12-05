@@ -1,0 +1,49 @@
+/* Mapa de bloques (treemap) de la cartera: un solo <svg id="mapa-bloques"> para poder exportarlo.
+   Solo tokens de tokens.css; claro y oscuro salen de ellos. El texto de cada bloque decide claro/oscuro con --s
+   (posición 0–1 en la escala), igual que las celdas de la matriz. */
+.mapa-bloques {
+  display: block; width: 100%; height: auto; max-width: 100%;
+  font-family: var(--sans); font-variant-numeric: tabular-nums; color: var(--tinta);
+}
+.mapa-bloques .mb-fondo { fill: var(--papel); }
+.mapa-bloques .parada-baja { stop-color: var(--escala-baja); }
+.mapa-bloques .parada-alta { stop-color: var(--escala-alta); }
+
+.mb-bloque { cursor: pointer; outline: none; transition: opacity .16s var(--curva); }
+.mb-bloque .mb-rect { stroke: color-mix(in srgb, var(--tinta) 22%, transparent); stroke-width: 1; }
+.mb-bloque.fuera { opacity: .82; }
+.mb-bloque.tenue { opacity: .38; }
+.mb-bloque.foco, .mb-bloque.foco.fuera { opacity: 1; }
+.mb-bloque.foco .mb-rect, .mb-bloque:focus-visible .mb-rect { stroke: var(--tinta); stroke-width: 3; }
+.mb-bloque:focus-visible { opacity: 1; }
+
+/* Borde ámbar de los perfiles que se llaman. */
+.mb-bloque .mb-borde { fill: none; stroke: var(--llamar); stroke-width: 2.5; pointer-events: none; }
+.mb-bloque.foco .mb-borde { stroke-width: 3; }
+
+.mb-bloque text {
+  pointer-events: none; user-select: none; fill: color-mix(in srgb, var(--texto-bajo) calc(clamp(0, (var(--corte) - var(--s)) * 1000, 1) * 100%), var(--texto-alto));
+}
+.mb-bloque .mb-id { font-weight: 600; letter-spacing: .02em; }
+.mb-bloque .mb-tasa { font-weight: 700; }
+.mb-bloque .mb-clientes { font-weight: 400; opacity: .85; }
+
+/* Insignia de turno: círculo ámbar con el número. */
+.mb-bloque .mb-insignia { pointer-events: none; }
+.mb-bloque .mb-insignia circle { fill: var(--llamar); stroke: var(--blanco); stroke-width: 1.5; }
+.mb-bloque .mb-insignia text { fill: var(--sobre-llamar); font-weight: 700; text-anchor: middle; }
+
+/* Leyenda y pie. */
+.mb-leyenda text { fill: var(--suave); font-size: 12px; }
+.mb-leyenda .mb-val { fill: var(--tinta); font-weight: 600; }
+.mb-leyenda .mb-barra { stroke: var(--linea); stroke-width: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-bloque { transition: none; }
+}
+
+/* Selector Bloques / Matriz de Decidir (el grid de .mapa-caja está en decision.css). */
+.selector-mapa { display: inline-flex; border: 1px solid var(--linea-fuerte, var(--linea)); border-radius: 6px; padding: 2px; margin-bottom: 14px; background: var(--blanco); }
+.selector-mapa button { border: 0; background: none; color: var(--suave); font: 500 13px/1 var(--sans); padding: 7px 14px; border-radius: 4px; cursor: pointer; }
+.selector-mapa button[aria-pressed="true"] { background: var(--hondo); color: var(--sobre-alta); }
+.selector-mapa button:focus-visible { outline: 2px solid var(--llamar); outline-offset: 2px; }

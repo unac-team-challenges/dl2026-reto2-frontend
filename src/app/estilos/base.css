@@ -3,52 +3,60 @@ html { scroll-padding-top: calc(var(--cab-alto) + 16px); -webkit-text-size-adjus
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0; background: var(--papel); color: var(--tinta); transition: background-color .3s, color .3s;
-  font: 16px/1.55 var(--sans); font-variant-numeric: tabular-nums;
+  font: 400 var(--t-3)/1.5 var(--sans); font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-.app { max-width: var(--rejilla); margin: 0 auto; padding: 0 var(--margen) 80px; }
+/* Consola: barra lateral fija a la izquierda y, a la derecha, el contenido con su barra superior fija. */
+.app { display: grid; grid-template-columns: var(--lateral-ancho) minmax(0, 1fr); min-height: 100dvh; }
+.contenido { min-width: 0; }
 main { min-width: 0; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.012em; text-wrap: balance;
-             font-variant-numeric: lining-nums tabular-nums; }
-h1 { font-size: clamp(30px, 4.2vw, 52px); line-height: 1.05; letter-spacing: -.022em; margin: 0; }
-h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15; margin: 0 0 8px; }
-h3 { font-size: 18px; line-height: 1.25; margin: 0 0 6px; }
+/* El chat fijo a la derecha nace bajo la barra superior (z 35): no tapa ayuda, tema, servicio ni el slot de acciones. */
+.app .chat { top: var(--cab-alto); }
+input, output, select, textarea { font-variant-numeric: tabular-nums; }
+/* Tipografía de la interfaz: IBM Plex Sans en una escala 12/13/14/16/20/28. La serifa queda para el titular
+   de Resumen y las cifras KPI grandes. */
+h1, h2, h3 { font-family: var(--sans); font-weight: 600; text-wrap: balance; }
+h1 { font-size: var(--t-6); line-height: 1.2; letter-spacing: -.02em; margin: 0; }
+h2 { font-size: var(--t-5); line-height: 1.25; letter-spacing: -.012em; margin: 0 0 8px; }
+h3 { font-size: var(--t-4); line-height: 1.3; letter-spacing: -.006em; margin: 0 0 6px; }
+.titular h1 { font-family: var(--serif); font-weight: 600; letter-spacing: -.018em; font-variant-numeric: lining-nums tabular-nums; }
 p { text-wrap: pretty; }
+strong { font-weight: 600; }
 
-/* Piezas editoriales compartidas por todas las vistas. */
-.etiqueta { font: 600 12px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin: 0; }
-.cifra { font: 600 clamp(44px, 6vw, 72px)/1 var(--serif); letter-spacing: -.025em; margin: 0;
+/* Piezas compartidas por todas las vistas. */
+.etiqueta { font: 600 var(--t-1)/1.3 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--suave); margin: 0; }
+.cifra { font: 600 clamp(36px, 3.6vw, 52px)/1 var(--serif); letter-spacing: -.022em; margin: 0;
          font-variant-numeric: lining-nums tabular-nums; }
 .regla { border-top: 1px solid var(--linea); }
 .figura { margin: 0; }
 .figura > .etiqueta { margin: 0 0 4px; }
-.figura-titulo { font-size: 20px; line-height: 1.25; margin: 0 0 16px; max-width: var(--medida); }
-.pie-figura { font-size: 12.5px; line-height: 1.45; color: var(--suave); margin: 14px 0 0; padding-top: 8px;
+.figura-titulo { font-size: var(--t-5); line-height: 1.25; margin: 0 0 16px; max-width: var(--medida); }
+.pie-figura { font-size: var(--t-1); line-height: 1.45; color: var(--suave); margin: 12px 0 0; padding-top: 8px;
               border-top: 1px solid var(--linea); }
-.bajada { color: var(--suave); font-size: 17px; margin: 0; max-width: var(--medida); }
+.bajada { color: var(--suave); font-size: var(--t-4); line-height: 1.5; margin: 0; max-width: var(--medida); }
 
-button { font: inherit; font-size: 14px; color: var(--tinta); cursor: pointer; border: 1px solid var(--tenue);
-         background: transparent; border-radius: var(--radio); padding: 8px 14px;
+button { font: inherit; font-size: var(--t-3); color: var(--tinta); cursor: pointer; border: 1px solid var(--tenue);
+         background: transparent; border-radius: var(--radio-ui); padding: 7px 12px;
          transition: background-color .2s, border-color .2s, color .2s; }
 button:hover { background: var(--frio); }
 button:active { transform: translateY(1px); }
 button[aria-pressed=true] { background: var(--hondo); border-color: var(--hondo); color: var(--sobre-alta); }
 :focus-visible { outline: 3px solid var(--llamar); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.cargando, .nota { color: var(--suave); font-size: 13px; }
+.cargando, .nota { color: var(--suave); font-size: var(--t-2); }
 .aviso { border-left: 2px solid var(--alerta); padding: 8px 12px; background: color-mix(in srgb, var(--alerta) 10%, var(--papel));
-         font-size: 14px; margin: 12px 0 0; }
+         font-size: var(--t-3); margin: 12px 0 0; }
 
-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
-th { text-align: left; font: 600 11.5px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--suave);
-     padding: 10px 8px; border-bottom: 1px solid var(--tinta); position: sticky; top: var(--cab-alto);
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--t-3); }
+th { text-align: left; font: 600 var(--t-1)/1.3 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--suave);
+     padding: 9px 8px; border-bottom: 1px solid var(--tinta); position: sticky; top: var(--cab-alto);
      background: var(--papel); z-index: 1; }
-td { padding: 10px 8px; border-bottom: 1px solid var(--linea-2); }
+td { padding: 9px 8px; border-bottom: 1px solid var(--linea-2); }
 .num { text-align: right; }
 .barra { height: 6px; background: var(--frio); border-radius: var(--radio); overflow: hidden; min-width: 80px; }
 .barra i { display: block; height: 100%; background: var(--hondo); transform-origin: left;
            transition: transform .45s var(--curva); }
-.notas { font-size: 13px; color: var(--suave); max-width: 80ch; }
+.notas { font-size: var(--t-2); color: var(--suave); max-width: 80ch; }
 .notas p { margin: 0 0 8px; }
 @media (max-width: 760px) { .tabla { overflow-x: auto; } th { position: static; } }
 
@@ -71,3 +79,21 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--linea-2); }
 .ajustes summary::before { content: "›"; transition: transform .2s var(--curva); display: inline-block; }
 .ajustes[open] summary::before { transform: rotate(90deg); }
 .ajustes[open] > :not(summary) { animation: entrar .28s var(--curva) both; }
+
+/* Capa de panel: pasa a la tipografía de la interfaz y a reglas suaves lo que las vistas heredaron del estilo
+   de periódico (serifa en títulos y reglas de tinta). Va con .principal para ganar por especificidad a la CSS de
+   cada feature, que carga después. */
+/* `main.principal`: «.dato.principal» (cifra grande de Resumen) comparte el nombre de clase */
+main.principal { min-width: 0; max-width: var(--contenido-max); margin: 0 auto; padding: 24px var(--margen) 104px; }
+.principal .celda .tasa, .principal .rel-ley-v, .principal .ev-mes-v { font-family: var(--sans); letter-spacing: -.02em; }
+.principal .evidencia h2 { font: 600 var(--t-5)/1.25 var(--sans); letter-spacing: -.012em; margin: 0 0 12px; }
+.principal .ev-lead, .principal .ev-regla { font: 400 var(--t-4)/1.5 var(--sans); }
+.principal .lunes li::before { font: 600 var(--t-5)/1.1 var(--sans); }
+.principal .puntos dt { font: 600 var(--t-4)/1.3 var(--sans); }
+.principal .panel, .principal .ganancia, .principal .lunes, .principal .fig-relieve, .principal .cifras, .principal .lista,
+.principal .puntos, .principal .puntos > div, .principal .ev-sec, .principal .relieve { border-top-color: var(--linea-fuerte); }
+.principal .evidencia th { border-bottom-color: var(--linea-fuerte); }
+/* Menos aire de portada, más de panel. */
+.principal .evidencia { gap: clamp(32px, 4vw, 48px); }
+.principal .lista { margin-top: 40px; }
+.principal .resumen, .principal .tablero, .principal .centro { gap: 28px 24px; }

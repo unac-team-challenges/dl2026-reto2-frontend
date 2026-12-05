@@ -62,7 +62,7 @@ const FINAL: Paso[] = [
   { ancla: "asistente", titulo: "Pregunta",
     texto: "En cada pantalla hay preguntas listas. Las respuestas salen de las cifras de la app, sin internet." },
   { ancla: "areas", titulo: "Tu área",
-    texto: "Arriba eliges tu área del banco; a la izquierda quedan solo sus pantallas. El «?» explica cada una." },
+    texto: "En la barra lateral eliges tu área del banco y debajo quedan solo sus pantallas. El «?» explica cada una." },
 ];
 
 export const pasosDe = (v: Vista) => [INICIO, ...POR_PANTALLA[v], ...FINAL];

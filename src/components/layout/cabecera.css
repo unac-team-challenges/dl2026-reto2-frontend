@@ -1,56 +1,35 @@
-/* Cabecera tipo periódico: marca, edición y tema; titular con su etiqueta; pestañas de texto numeradas. */
-.barra-sup { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
-             padding: 16px 0 12px; border-bottom: 1px solid var(--tinta); }
-.marca { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--tinta);
-         font: 600 24px/1 var(--serif); letter-spacing: -.01em; }
-.marca svg { width: 30px; height: 24px; }
-.edicion { text-align: right; }
-.acciones { display: flex; gap: 8px; }
-.tema, .ayuda { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; }
+/* Barra superior fija del contenido (título de la pantalla, contexto, servicio y acciones) y titular de la portada.
+   La barra lateral vive en lateral.css. */
+.cabecera { position: sticky; top: 0; z-index: 35; height: var(--cab-alto); display: flex; align-items: center; gap: 16px;
+            padding-inline: max(var(--margen), calc((100% - var(--contenido-max)) / 2 + var(--margen)));
+            background: var(--papel); border-bottom: 1px solid var(--linea); }
+.cab-titulo { min-width: 0; display: grid; gap: 2px; }
+.cab-titulo .etiqueta { font-size: 11px; letter-spacing: .08em; }
+.cab-h { margin: 0; font: 600 var(--t-4)/1.25 var(--sans); letter-spacing: -.008em; white-space: nowrap; overflow: hidden;
+         text-overflow: ellipsis; }
+.cab-chips { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex: none; }
+.chip { font: 500 var(--t-1)/1 var(--sans); padding: 5px 10px; border: 1px solid var(--linea); border-radius: 999px;
+        background: var(--blanco); color: var(--suave); white-space: nowrap; flex: none; }
+/* Chip de servicio: punto de estado y texto; en pantallas angostas queda el punto (el texto sigue para lectores). */
+.servicio { display: inline-flex; align-items: center; gap: 6px; }
+.servicio::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--suave); }
+.servicio[data-estado="activo"]::before { background: var(--llamar); }
+.cab-acciones { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+.cab-slot { display: flex; align-items: center; gap: 8px; }
+.cab-slot:empty { display: none; }
+.tema, .ayuda, .cab-menu { width: 36px; height: 36px; padding: 0; display: grid; place-items: center; }
 .ayuda { font-weight: 600; color: var(--suave); }
 .tema svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
             animation: entrar .25s var(--curva); }
 .tema svg[data-icono="claro"] { fill: currentColor; stroke: none; }
+.cab-menu { display: none; margin-left: -6px; border-color: transparent; background: none; }
+.cab-menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
-.titular { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 14px;
-           padding: 40px 0 32px; }
-.titular > * { grid-column: 1 / -1; }
-.titular h1 { max-width: 24ch; }
-@media (min-width: 960px) {
-  .titular h1 { grid-column: 1 / span 7; grid-row: 2; }
-  .titular .bajada { grid-column: 8 / span 5; grid-row: 2; align-self: end; }
+/* Portada: la idea central de Resumen, a tamaño de panel. */
+.titular { display: grid; gap: 6px 32px; padding: 0 0 24px; }
+.titular h1 { margin: 0; max-width: 34ch; }
+.titular .bajada { margin: 0; }
+@media (min-width: 1100px) {
+  .titular { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
 }
-
-/* Áreas del banco arriba (fijas al hacer scroll); debajo, a la izquierda, las pantallas de esa área. */
-.areas, .vistas { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
-.areas { position: sticky; top: 0; z-index: 5; height: var(--cab-alto); background: var(--papel);
-         border-bottom: 1px solid var(--linea); }
-.areas button, .vistas button { flex: none; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 0;
-  background: none; padding: 2px 0 0; font-size: 15px; white-space: nowrap; color: var(--suave);
-  transition: color .2s, border-color .25s var(--curva); }
-.areas button { border-bottom: 2px solid transparent; }
-.areas button:hover, .vistas button:hover { color: var(--tinta); background: none; }
-.areas button[aria-pressed=true] { background: none; color: var(--tinta); font-weight: 600; border-bottom-color: var(--llamar); }
-.areas button:focus-visible, .vistas button:focus-visible { outline-offset: -3px; }
-.cuerpo { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 48px; align-items: start; }
-.vistas { position: sticky; top: calc(var(--cab-alto) + 32px); flex-direction: column; gap: 0; margin-top: 40px;
-          border-top: 1px solid var(--tinta); }
-.vistas button { padding: 12px 0; border-bottom: 1px solid var(--linea-2); border-left: 2px solid transparent;
-                 padding-left: 10px; }
-.vistas button[aria-selected=true] { color: var(--tinta); font-weight: 600; border-left-color: var(--llamar); }
-.n-tab { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--suave); }
-.vistas [aria-selected=true] .n-tab { color: var(--llamar-texto); }
-/* Tablet y móvil: el menú pasa a una fila de texto bajo las áreas. */
-@media (max-width: 960px) {
-  .cuerpo { grid-template-columns: 1fr; }
-  .vistas { position: static; flex-direction: row; gap: 24px; margin: 0; height: var(--cab-alto); border-top: 0;
-            border-bottom: 1px solid var(--linea); }
-  .vistas button { padding: 2px 0 0; border-left: 0; border-bottom: 2px solid transparent; }
-  .vistas button[aria-selected=true] { border-bottom-color: var(--llamar); }
-}
-.marca .acento { fill: var(--llamar); }
-
-.servicio { align-self: center; display: inline-flex; align-items: center; gap: 6px; }
-.servicio::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--suave); }
-.servicio[data-estado="activo"]::before { background: var(--llamar); }
-@media (max-width: 560px) { .servicio { display: none; } }
+@media (max-width: 959px) { .cab-menu { display: grid; } }

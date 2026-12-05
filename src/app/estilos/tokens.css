@@ -10,8 +10,17 @@
   --corte: .77; --texto-bajo: #000; --texto-alto: #fff; /* texto de las celdas de la matriz */
   --serif: "Source Serif 4 Variable", Georgia, serif;
   --sans: "IBM Plex Sans Variable", system-ui, sans-serif;
-  --medida: 62ch; --radio: 2px; --rejilla: 1760px; --margen: 32px;
-  --curva: cubic-bezier(.2, .7, .2, 1); --cab-alto: 48px;
+  --medida: 62ch; --radio: 2px; --margen: 32px;
+  --curva: cubic-bezier(.2, .7, .2, 1); --cab-alto: 56px;
+  /* Consola: barra lateral fija (verde profundo derivado de --hondo; la raya activa es el acento de «llamar») y
+     contenido en rejilla fluida de hasta --contenido-max. */
+  --linea-fuerte: #B9C4BD;
+  --lateral-fondo: #0F2B21; --lateral-borde: rgb(255 255 255 / .09); --lateral-texto: #E3EEE8; --lateral-suave: #A3BDB1;
+  --lateral-hover: rgb(255 255 255 / .06); --lateral-activo: rgb(255 255 255 / .11); --lateral-raya: var(--llamar);
+  --lateral-ancho: 232px; --contenido-max: 1600px;
+  --lateral-sombra: 0 0 0 1px rgb(0 0 0 / .08), 12px 0 32px -12px rgb(10 30 22 / .45);
+  /* Escala tipográfica de la interfaz (12/13/14/16/20/28) y radio de los controles. */
+  --t-1: 12px; --t-2: 13px; --t-3: 14px; --t-4: 16px; --t-5: 20px; --t-6: 28px; --radio-ui: 6px;
   color-scheme: light;
 }
 /* Oscuro: papel de noche, no negro puro; la escala sube de papel oscuro a tinta clara.
@@ -23,6 +32,9 @@
     --llamar: #FBBF24; --llamar-suave: #3A3016; --llamar-texto: #FBBF24; --sobre-llamar: #241703; --alerta: #F08A6B;
     --escala-baja: #1A2621; --escala-alta: #34D399; --sobre-alta: #06231A;
     --velo: rgb(0 0 0 / .66); --corte: .58; --texto-bajo: #fff; --texto-alto: #000;
+    --linea-fuerte: #3A4842;
+    --lateral-fondo: #0F1B16; --lateral-borde: #1F2D26; --lateral-texto: #E6EEEA; --lateral-suave: #9DAAA3;
+    --lateral-hover: rgb(255 255 255 / .045); --lateral-activo: rgb(255 255 255 / .08); --lateral-sombra: none;
     color-scheme: dark;
   }
 }
@@ -32,5 +44,8 @@
     --llamar: #FBBF24; --llamar-suave: #3A3016; --llamar-texto: #FBBF24; --sobre-llamar: #241703; --alerta: #F08A6B;
     --escala-baja: #1A2621; --escala-alta: #34D399; --sobre-alta: #06231A;
     --velo: rgb(0 0 0 / .66); --corte: .58; --texto-bajo: #fff; --texto-alto: #000;
+  --linea-fuerte: #3A4842;
+  --lateral-fondo: #0F1B16; --lateral-borde: #1F2D26; --lateral-texto: #E6EEEA; --lateral-suave: #9DAAA3;
+  --lateral-hover: rgb(255 255 255 / .045); --lateral-activo: rgb(255 255 255 / .08); --lateral-sombra: none;
   color-scheme: dark;
 }

@@ -1,0 +1,51 @@
+/* Barra lateral de la consola: fija, con la marca, las áreas del banco y, bajo la activa, sus pantallas.
+   En <960 px es un cajón que abre el botón de la cabecera. */
+.lateral { position: sticky; top: 0; height: 100dvh; z-index: 30; display: flex; flex-direction: column;
+           background: var(--lateral-fondo); color: var(--lateral-texto); border-right: 1px solid var(--lateral-borde);
+           overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--lateral-borde) transparent; }
+.marca { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0 20px; height: var(--cab-alto); flex: none;
+         color: var(--lateral-texto); font: 600 var(--t-4)/1 var(--sans); letter-spacing: -.005em;
+         border-bottom: 1px solid var(--lateral-borde); }
+.marca svg { width: 28px; height: 22px; flex: none; }
+.marca .acento { fill: var(--lateral-raya); }
+.lateral nav { padding: 12px 0 24px; }
+.lateral .grupo + .grupo { margin-top: 2px; }
+.lateral button { border-radius: 0; border: 0; background: none; box-shadow: none; color: var(--lateral-suave); text-align: left;
+                  transition: background-color .15s, color .15s; }
+.lateral button:hover { background: var(--lateral-hover); color: var(--lateral-texto); }
+.lateral button:active { transform: none; }
+.lateral :focus-visible { outline: 2px solid var(--lateral-raya); outline-offset: -2px; }
+/* Encabezado de grupo: el área del banco, en versalitas sobrias; la activa se abre y deja ver sus pantallas. */
+.lateral .area { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 36px;
+                 padding: 0 16px 0 20px; font: 600 11.5px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.lateral .area[aria-pressed=true] { background: none; color: var(--lateral-texto); }
+.lateral .area[aria-pressed=true]:hover { background: var(--lateral-hover); }
+.chevron { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+           stroke-linejoin: round; opacity: .7; transition: transform .2s var(--curva); }
+.area[aria-pressed=true] .chevron { transform: rotate(90deg); opacity: 1; }
+.vistas { display: flex; flex-direction: column; margin: 2px 0 12px; }
+.lateral .vistas button { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px;
+                          padding: 0 16px 0 20px; font: 500 var(--t-3)/1.25 var(--sans); }
+.icono { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round;
+         stroke-linejoin: round; opacity: .85; }
+/* Pantalla activa: raya del acento de «llamar» a la izquierda y fondo suave. */
+.lateral .vistas button::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0;
+                                  background: var(--lateral-raya); transform: scaleY(0); transition: transform .2s var(--curva); }
+.lateral .vistas button[aria-selected=true] { background: var(--lateral-activo); color: var(--lateral-texto); font-weight: 600; }
+.lateral .vistas button[aria-selected=true]::before { transform: none; }
+.lateral .vistas [aria-selected=true] .icono { opacity: 1; }
+.lateral-velo { display: none; }
+
+/* Tablet y móvil: cajón sobre la barra superior (z 40) y el chat (z 30); el velo, entre ambos. */
+@media (max-width: 959px) {
+  .app { display: block; }
+  .lateral { position: fixed; inset: 0 auto 0 0; z-index: 44; width: min(288px, 86vw); visibility: hidden;
+             transform: translateX(-100%); box-shadow: var(--lateral-sombra);
+             transition: transform .26s var(--curva), visibility 0s .26s; }
+  .lateral.abierto { visibility: visible; transform: none; transition: transform .26s var(--curva), visibility 0s; }
+  .lateral-velo { display: block; position: fixed; inset: 0; z-index: 42; padding: 0; border: 0; border-radius: 0;
+                  background: var(--velo); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .lateral-velo.visible { opacity: 1; pointer-events: auto; }
+  .lateral-velo:hover { background: var(--velo); }
+  html.menu-abierto { overflow: hidden; }
+}
