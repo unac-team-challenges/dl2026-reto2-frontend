@@ -6,33 +6,31 @@ Es el **frontend** de un proyecto en tres repos:
 
 | Repo | Qué contiene |
 |---|---|
-| [dl2026-reto2-backend](https://github.com/unac-team-challenges/dl2026-reto2-backend) | Modelo, envíos, núcleo en Rust y exportador de `datos.json` |
+| [dl2026-reto2-backend](https://github.com/unac-team-challenges/dl2026-reto2-backend) | Modelo, envíos y exportador de `datos.json` |
 | **dl2026-reto2-frontend** (este) | Web React + three.js y app de escritorio Tauri 2 |
 | [dl2026-reto2-infra](https://github.com/unac-team-challenges/dl2026-reto2-infra) | Flujo de trabajo, plantillas, scripts y protección de ramas |
 
-Los tres se clonan **lado a lado** (`backend/`, `frontend/`, `infra/`): esta app compila el núcleo de `../backend/crates`. Para dejarlo listo: `bash infra/scripts/setup.sh`.
+Los tres se clonan **lado a lado** (`backend/`, `frontend/`, `infra/`): `pnpm datos` usa el exportador de `../backend`. Para dejarlo listo: `bash infra/scripts/setup.sh`.
 
 ## Cómo funciona
 
 ```text
 backend/mvp/exportar.py  →  public/datos.json  (contrato único, versionado)
-backend/crates/nucleo-web  →  src/nucleo/  (WASM, lo genera `pnpm wasm`)
                                    ↓
-              Vite + React 19 + TypeScript  →  dist/  (estático)
+              Vite + React 19 + TypeScript (núcleo en src/nucleo.ts)  →  dist/  (estático)
                                    ├─ web (Vercel, pendiente de D5)
                                    └─ Tauri 2 → .deb / AppImage
 ```
 
 - La vista por defecto es 2D: matriz, KPI y lista de llamadas. El 3D (`vistas/relieve`) es una pestaña de exploración.
 - Sin red en tiempo de ejecución: sin CDN, fuentes web ni analítica.
-- Las cifras salen del núcleo en Rust, las mismas que usan la CLI y el servidor MCP del backend.
+- Las cifras salen del núcleo en TypeScript (`src/nucleo.ts`); una prueba las compara con los envíos de Kaggle.
 
 ## Requisitos
 
 - Node 24 y [`pnpm`](https://pnpm.io/)
-- Rust estable y [`wasm-pack`](https://rustwasm.github.io/wasm-pack/)
 - El repo `backend` clonado al lado, con su `.venv` creado (para generar `datos.json`)
-- Para la app de escritorio: [dependencias de sistema de Tauri 2](https://tauri.app/start/prerequisites/)
+- Para la app de escritorio: Rust estable y las [dependencias de sistema de Tauri 2](https://tauri.app/start/prerequisites/) (la web ya no necesita Rust)
 
 ## Empezar
 
@@ -40,7 +38,6 @@ backend/crates/nucleo-web  →  src/nucleo/  (WASM, lo genera `pnpm wasm`)
 git config core.hooksPath .githooks     # bloquea push directo a main y develop
 pnpm install
 pnpm datos                              # genera public/datos.json con el backend (datos locales)
-pnpm wasm                               # compila ../backend/crates/nucleo-web a src/nucleo
 pnpm dev                                # http://127.0.0.1:5173
 ```
 
@@ -51,7 +48,7 @@ pnpm dev                                # http://127.0.0.1:5173
 | Comando | Qué hace |
 |---|---|
 | `pnpm dev` | Servidor de desarrollo |
-| `pnpm build` | `wasm` + `tsc` + `vite build` → `dist/` |
+| `pnpm build` | `tsc` + `vite build` → `dist/` |
 | `pnpm preview` | Sirve `dist/` |
 | `pnpm test` | Vitest (necesita `public/datos.json`) |
 | `pnpm e2e` | Prueba de humo con Playwright sobre `dist/` (puerto 4174; `NAVEGADOR` = ruta a Chrome/Edge si no hay Chromium de Playwright) |
@@ -62,8 +59,8 @@ pnpm dev                                # http://127.0.0.1:5173
 
 ```text
 src/            App.tsx, vistas/ (decision, evidencia, relieve), estado y análisis
-src/nucleo/     WASM generado (no se versiona)
-src-tauri/      app de escritorio; depende de ../backend/crates/nucleo
+src/nucleo.ts   núcleo de cálculo (tasas y plan) en TypeScript
+src-tauri/      app de escritorio (Tauri 2); solo escribe el CSV que arma la web
 e2e/            prueba de humo
 public/         datos.json (local)
 docs/mvp/       propuesta, arquitectura, stack, decisiones y dirección visual

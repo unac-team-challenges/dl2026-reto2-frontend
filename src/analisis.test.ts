@@ -2,14 +2,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { acumulado, captacion, centroLlamadas, molestias, molestiasAzar, rangoCreditos, robustez, tasasDe } from "./analisis";
 import type { Datos } from "./datos";
-import init from "./nucleo/nucleo_web";
 
 // datos.json es local (agregados del reto, fuera de git): `pnpm datos` lo genera
 const d: Datos = JSON.parse(readFileSync(new URL("../public/datos.json", import.meta.url), "utf8"));
 const total = d.clientes.reduce((a, b) => a + b, 0);
-
-// Antes de recolectar las pruebas: los `describe` llaman al núcleo al cargarse
-await init({ module_or_path: readFileSync(new URL("./nucleo/nucleo_web_bg.wasm", import.meta.url)) });
 
 describe("molestias por crédito (ficha 500 §363 y niveles de cierre-kaggle.md)", () => {
   it("mayo al 25 %: el modelo pide 3.0 llamadas sin interés por crédito; el azar, 4.5", () => {

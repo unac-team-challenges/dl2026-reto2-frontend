@@ -1,8 +1,6 @@
 // En Windows, sin consola negra detrás de la ventana en release.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod csv;
-
 use sha2::{Digest, Sha256};
 use std::io::Write;
 use tauri::Manager;
@@ -13,18 +11,9 @@ struct Exportado {
     sha256: String,
 }
 
-/// Calcula el plan con el núcleo nativo y deja el CSV en Descargas; devuelve ruta y SHA-256.
+/// Deja el CSV que armó la web en Descargas; devuelve ruta y SHA-256.
 #[tauri::command]
-fn exportar_lista(
-    app: tauri::AppHandle,
-    perfiles: Vec<String>,
-    forma: Vec<f64>,
-    clientes: Vec<u32>,
-    nivel: f64,
-    gamma: f64,
-    capacidad: f64,
-) -> Result<Exportado, String> {
-    let texto = csv::armar(&perfiles, &forma, &clientes, nivel, gamma, capacidad)?;
+fn exportar_lista(app: tauri::AppHandle, texto: String) -> Result<Exportado, String> {
     let carpeta = app
         .path()
         .download_dir()

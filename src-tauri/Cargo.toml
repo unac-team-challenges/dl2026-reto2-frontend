@@ -9,7 +9,6 @@ description = "Campaña: el MVP web empaquetado como app de escritorio con Tauri
 tauri-build = { version = "2.8.0", features = [] }
 
 [dependencies]
-nucleo = { path = "../../backend/crates/nucleo" }
 # Tauri 2.x fijo: la 3.0 está en alfa
 tauri = { version = "2.13.0", features = [] }
 serde = { version = "1.0.229", features = ["derive"] }

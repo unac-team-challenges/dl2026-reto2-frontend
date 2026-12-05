@@ -1,12 +1,13 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { useState } from "react";
 import type { Campana } from "../../campana";
+import { armarCsv } from "../../csv";
 import type { Datos } from "../../datos";
 
 type Exportado = { ruta: string; sha256: string };
 type Estado = { ocupado?: boolean; ok?: Exportado; error?: string };
 
-/** Exporta la lista de llamadas a Descargas con el núcleo nativo. Solo existe en la app de escritorio. */
+/** Arma el CSV en la web y la app de escritorio lo guarda en Descargas. Solo existe en la app de escritorio. */
 export function ExportarCsv({ d, c }: { d: Datos; c: Campana }) {
   const [estado, setEstado] = useState<Estado>({});
   if (!isTauri()) return null;
@@ -14,13 +15,11 @@ export function ExportarCsv({ d, c }: { d: Datos; c: Campana }) {
   const exportar = async () => {
     setEstado({ ocupado: true });
     try {
-      const ok = await invoke<Exportado>("exportar_lista", {
-        perfiles: d.perfiles, forma: d.formas[c.forma], clientes: d.clientes,
-        nivel: c.nivel, gamma: c.gamma, capacidad: c.capacidad,
-      });
+      const texto = armarCsv(d.perfiles, d.formas[c.forma], d.clientes, c.nivel, c.gamma, c.capacidad);
+      const ok = await invoke<Exportado>("exportar_lista", { texto });
       setEstado({ ok });
     } catch (e) {
-      setEstado({ error: String(e) }); // el comando devuelve el error ya en español
+      setEstado({ error: String(e) }); // armarCsv y el comando devuelven el error ya en español
     }
   };
 
