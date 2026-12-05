@@ -30,6 +30,8 @@ Cada archivo cabe en una lectura. Abre solo el que necesites.
 | [`10-fuentes.md`](10-fuentes.md) | Fuentes externas con fecha de consulta |
 | [`11-tres-versiones.md`](11-tres-versiones.md) | Web, escritorio, terminal y MCP sobre un solo núcleo; funciones únicas para agentes; IA local |
 | [`12-caso-real.md`](12-caso-real.md) | El caso de octubre de 2025, qué se contrasta y la relación con el jurado |
+| [`13-mejoras-semifinal.md`](13-mejoras-semifinal.md) | Mejoras para la semifinal: «a quién» seguro, molestias por crédito, predicho frente a real |
+| [`14-como-correr.md`](14-como-correr.md) | Cómo correr y probar la web, Tauri, la CLI y el MCP |
 | [`../pitch/README.md`](../pitch/README.md) | Plan del pitch: apertura con la llamada, guion de 7 minutos, jurado y material visual |
 
 ## Reglas para quien lea o edite
