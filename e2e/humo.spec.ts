@@ -53,7 +53,7 @@ test("áreas: cada una muestra sus pantallas y el centro de llamadas calcula age
   const e = errores(page);
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Gerencia" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("tab")).toHaveText(["01Resumen", "02Cómo lo sabemos"]);
+  await expect(page.getByRole("tab")).toHaveText(["Resumen", "Cómo lo sabemos"]);
   await page.getByRole("button", { name: "Centro de llamadas" }).click();
   await expect(page.getByRole("tab", { name: "Centro de llamadas" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tab")).toHaveCount(1);
@@ -72,6 +72,9 @@ test("decidir: el centro por defecto, 34 % al 25 % y la lista corta", async ({ p
   await page.goto("/");
   await page.getByRole("button", { name: "Campañas" }).click();
   await expect(page.locator(".resultado .grande")).toHaveText("34 %");
+  // Por defecto el mapa es de bloques: 6 con turno de llamada; la matriz queda a un clic
+  await expect(page.locator("#mapa-bloques .mb-bloque.llamada")).toHaveCount(6);
+  await page.getByRole("button", { name: "Matriz" }).click();
   await expect(page.locator(".celda.llamada")).toHaveCount(6);
   await expect(page.locator(".lista tbody tr")).toHaveCount(6);
   await page.getByRole("button", { name: /Ver también los 14/ }).click();
@@ -86,6 +89,7 @@ test("decidir: el centro por defecto, 34 % al 25 % y la lista corta", async ({ p
 test("decidir: la capacidad cambia el plan y la celda lleva a su fila", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Campañas" }).click();
+  await page.getByRole("button", { name: "Matriz" }).click();
   await page.locator("#capacidad").fill("0.5");
   await expect(page.locator(".celda.llamada").first()).toBeVisible();
   await expect(page.locator(".resultado .grande")).not.toHaveText("34 %");
@@ -177,12 +181,20 @@ test("móvil: la matriz, el panel y el centro de llamadas caben sin scroll horiz
   await expect(page.locator(".dato.principal .cifra")).toHaveText("4,598");
   const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(ancho).toBeLessThanOrEqual(360);
+  // En pantallas angostas la barra lateral es un cajón: se abre con el botón de la cabecera
+  await expect(page.getByRole("button", { name: "Campañas" })).toBeHidden();
+  await page.getByRole("button", { name: "Abrir el menú de áreas" }).click();
   await page.getByRole("button", { name: "Campañas" }).click();
-  await expect(page.locator(".celda.llamada")).toHaveCount(6);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Campañas" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Abrir el menú de áreas" })).toBeFocused();
+  await expect(page.locator(".tablero")).toBeVisible();
   // Tras la transición de entrada: durante ella la vista aún se está moviendo
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await page.getByRole("button", { name: "Abrir el menú de áreas" }).click();
   await page.getByRole("button", { name: "Centro de llamadas" }).click();
+  await expect(page.getByRole("button", { name: "Centro de llamadas" })).toBeHidden();
   await expect(page.locator(".centro .lista tbody tr")).toHaveCount(6);
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
@@ -266,4 +278,29 @@ test("chat: con servicio responde el servicio; sin él, la app y el texto libre 
   await expect(page.locator(".asistente-respuesta")).toHaveText("Llama primero a P16.");
   await expect(page.locator(".asistente-origen")).toContainText("IA local");
   expect(e).toEqual([]);
+});
+
+test("marco: barra lateral con áreas y pantallas, barra superior con título, contexto y slot de acciones", async ({ page }) => {
+  await page.goto("/");
+  const lateral = page.getByRole("navigation", { name: "Áreas del banco" });
+  await expect(lateral.getByRole("button")).toHaveText(["Gerencia", "Campañas", "Centro de llamadas", "Riesgos", "Legal y tecnología"]);
+  await expect(page.getByRole("button", { name: "Abrir el menú de áreas" })).toBeHidden();
+  const cab = page.locator("header.cabecera");
+  await expect(cab).toContainText("Oct 2025");
+  await expect(cab).toContainText("Modelo 06");
+  await expect(cab.locator(".servicio")).toContainText("Servicio activo");
+  await expect(cab.locator(".cab-slot")).toBeAttached();
+  // La barra superior queda fija al desplazar el contenido, y la lateral también
+  await page.evaluate(() => scrollTo(0, 600));
+  expect(Math.abs((await cab.boundingBox())?.y ?? 99)).toBeLessThan(1);
+  expect(Math.abs((await page.locator(".lateral").boundingBox())?.y ?? 99)).toBeLessThan(1);
+  // El chat abierto nace bajo la barra superior: no tapa la ayuda ni el tema
+  await page.getByRole("button", { name: "Abrir chat" }).click();
+  await page.getByRole("button", { name: "Ver la guía de nuevo" }).click({ trial: true });
+  await page.getByRole("button", { name: /^Cambiar a modo/ }).click({ trial: true });
+  await page.getByRole("button", { name: "Cerrar chat" }).click();
+  // Una pantalla no-portada pone su título corto como h1 en la barra superior
+  await page.getByRole("button", { name: "Campañas" }).click();
+  await expect(cab.getByRole("heading", { level: 1 })).toHaveText("A quién llamar y en qué orden");
+  await expect(page.getByRole("tab", { name: "Decidir" })).toHaveAttribute("aria-selected", "true");
 });

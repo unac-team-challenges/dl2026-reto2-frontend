@@ -1,5 +1,4 @@
 import { Control } from "@/components/campana/Control";
-import { ExportarCsv } from "@/components/campana/ExportarCsv";
 import type { Campana } from "@/hooks/campana";
 import type { Datos } from "@/lib/datos";
 import { fmt, pct } from "@/lib/formato";
@@ -20,7 +19,6 @@ export function Panel({ d, c }: { d: Datos; c: Campana }) {
       </div>
       <Kpis c={c} />
       <Robustez c={c} />
-      <ExportarCsv d={d} c={c} />
       <Ajustes d={d} c={c} />
     </section>
   );

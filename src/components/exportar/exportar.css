@@ -1,0 +1,89 @@
+/* Exportar: menú «Exportar ▾» (pantalla) y hoja de impresión del informe (una página limpia). */
+
+/* ——— Menú ——— */
+/* Los tokens de borde y sombra del panel no son globales: se definen aquí. */
+.menu-exp { --exp-borde: var(--tenue); --exp-sombra: 0 1px 2px rgb(0 0 0 / .08), 0 10px 28px -8px rgb(0 0 0 / .28);
+            position: relative; display: inline-block; }
+.menu-exp-boton { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sans); font-weight: 600; }
+.menu-exp-boton[aria-expanded=true] { background: var(--frio); }
+.menu-exp-boton:disabled { cursor: progress; opacity: .6; }
+
+.menu-exp-menu, .menu-exp-avisos { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; }
+.menu-exp-menu[data-arriba], .menu-exp-avisos[data-arriba] { top: auto; bottom: calc(100% + 6px); }
+.menu-exp-menu { width: min(360px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow-y: auto; padding: 4px 0;
+                 background: var(--blanco); color: var(--tinta); font-family: var(--sans);
+                 border: 1px solid var(--exp-borde); border-radius: var(--radio); box-shadow: var(--exp-sombra); }
+.menu-exp .menu-exp-op { display: grid; gap: 2px; width: 100%; text-align: left; border: 0; border-radius: 0;
+                         padding: 10px 14px; background: none; color: var(--tinta); min-height: 44px; }
+.menu-exp .menu-exp-op + .menu-exp-op { border-top: 1px solid var(--linea-2); }
+.menu-exp .menu-exp-op:hover:not([aria-disabled=true]), .menu-exp .menu-exp-op:focus-visible { background: var(--frio); }
+.menu-exp .menu-exp-op:focus-visible { outline: 3px solid var(--llamar); outline-offset: -3px; }
+.menu-exp .menu-exp-op:active { transform: none; }
+.menu-exp-nombre { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 14.5px; }
+.menu-exp-ext { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--suave); }
+.menu-exp-desc { font-size: 12.5px; line-height: 1.4; color: var(--suave); }
+.menu-exp .menu-exp-op[aria-disabled=true] { cursor: not-allowed; }
+.menu-exp .menu-exp-op[aria-disabled=true] .menu-exp-nombre { color: var(--tenue); font-weight: 500; }
+
+/* Confirmación: la región en vivo es el contenedor; la tarjeta solo existe mientras hay aviso. */
+.menu-exp-avisos { width: max-content; max-width: calc(100vw - 16px); }
+.menu-exp-aviso { position: relative; width: min(360px, calc(100vw - 16px)); padding: 10px 36px 10px 32px;
+                  background: var(--blanco); color: var(--tinta); font: 14px/1.45 var(--sans);
+                  border: 1px solid var(--exp-borde); border-radius: var(--radio);
+                  box-shadow: var(--exp-sombra); animation: menu-exp-entra .18s var(--curva) both; }
+/* Estado como punto de color junto al texto (no como borde lateral de la tarjeta). */
+.menu-exp-aviso::before { content: ""; position: absolute; left: 14px; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--hondo); }
+.menu-exp-aviso[data-error]::before { background: var(--alerta); }
+.menu-exp-aviso p { margin: 0; }
+.menu-exp-aviso p + p { margin-top: 4px; }
+.menu-exp-aviso code { font-size: 12.5px; overflow-wrap: anywhere; }
+.menu-exp .menu-exp-cerrar { position: absolute; top: 2px; right: 2px; width: 32px; height: 32px; padding: 0; border: 0;
+                             background: none; font-size: 20px; line-height: 1; color: var(--suave); }
+@keyframes menu-exp-entra { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .menu-exp-aviso { animation: none; } }
+
+/* ——— Informe impreso ——— */
+/* Encabezado solo para impresión: otro módulo lo pone en la página; en pantalla no existe. */
+.solo-imprimir { display: none; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+
+  /* Fondo claro y colores de impresión siempre, aunque la pantalla esté en oscuro (gana a :root[data-tema] y al media dark). */
+  html:root:root:root {
+    --papel: #FFFFFF; --blanco: #FFFFFF; --tinta: #111111; --suave: #444444; --tenue: #555555;
+    --linea: #BBBBBB; --linea-2: #DDDDDD; --frio: #F0F0F0; --hondo: #0C7556;
+    --llamar: #B93A16; --llamar-suave: #F9E5DA; --llamar-texto: #AE350F; --sobre-llamar: #FFFFFF; --alerta: #A23B1D;
+    --escala-baja: #C3EBD6; --escala-alta: #05624A; --sobre-alta: #FFFFFF;
+    --corte: .76; --texto-bajo: #000; --texto-alto: #fff;
+    --margen: 0px; --cab-alto: 0px;
+    color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #FFFFFF !important; color: #111111; }
+  body { font-size: 11px; line-height: 1.4; }
+
+  /* Lo interactivo y lo flotante no van en el papel (chat lateral, asistente, guía, pestañas, menú). */
+  .app > nav, .areas, .vistas, .lateral, .asistente, .chat, .guia, .acciones, .menu-exp, [data-no-imprimir],
+  button:not(.celda), .sr { display: none !important; }
+  .solo-imprimir { display: block; margin: 0 0 8px; padding: 0 0 6px; border-bottom: 1px solid #111111; }
+
+  /* Sin pegajosos, animaciones ni sombras: el papel no scrollea. */
+  .app { max-width: none; padding: 0; }
+  .cuerpo { display: block; }
+  * { animation: none !important; transition: none !important; box-shadow: none !important; }
+  th, .areas, .vistas, .panel, .porque { position: static !important; }
+  [hidden] { display: none !important; }
+  .titular { padding: 0 0 8px; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; }
+  h3 { font-size: 13px; }
+  .cifra { font-size: 28px; }
+
+  /* Nada se parte por la mitad. */
+  figure, .figura, .panel, svg, canvas, img, table, tr, .celda, .pie-figura {
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  h1, h2, h3, .etiqueta { break-after: avoid; page-break-after: avoid; }
+  svg, canvas, img { max-width: 100%; }
+}
