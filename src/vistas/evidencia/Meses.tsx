@@ -27,8 +27,7 @@ export function Meses({ d }: { d: Datos }) {
       <div className="ev-ancho">
         <Detalle>
         <p className="ev-mas">
-          Cada mes se predijo con el modelo entrenado <strong>sin ver ese mes</strong>. Llamando al {pct(cap)} de los
-          clientes, la lista del modelo queda a 0.4 puntos o menos de la lista perfecta, julio incluido. Lo que salta
+          Cada mes se predijo con el modelo entrenado <strong>sin ver ese mes</strong>, julio incluido. Lo que salta
           de un mes a otro es la tasa media: por eso los créditos se dan como rango.
         </p>
         <Figura n={1} tipo="Tabla" titulo="Los mismos cuatro meses, con la molestia por crédito"

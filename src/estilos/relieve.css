@@ -1,14 +1,11 @@
 /* Relieve 3D como figura editorial: lienzo sobre papel, escala neutra, acento solo en lo que se llama. */
 .relieve { display: grid; gap: 20px 32px; border-top: 1px solid var(--tinta); padding-top: 16px; }
 .relieve > *, .rel-fig > * { min-width: 0; }
-.rel-etiqueta { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-                color: var(--suave); margin: 0; }
 .rel-fig { display: grid; gap: 8px; }
 @media (min-width: 960px) {
-  .relieve { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; }
-  .rel-etiqueta { grid-column: 1 / -1; }
-  .rel-texto { grid-column: 1 / span 4; grid-row: 2; align-self: start; }
-  .rel-fig { grid-column: 5 / -1; grid-row: 2; }
+  .relieve { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .rel-texto { grid-column: 1 / span 4; grid-row: 1; align-self: start; }
+  .rel-fig { grid-column: 5 / -1; grid-row: 1; }
 }
 
 /* Meses: segmentos de texto sobre una regla; el activo lleva el subrayado del acento. 44 px de alto en todo. */

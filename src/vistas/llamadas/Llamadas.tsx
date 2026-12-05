@@ -5,6 +5,7 @@ import type { Datos } from "../../datos";
 import { fmt, pct } from "../../formato";
 import { useTween } from "../../movimiento";
 import { Control } from "../decision/Control";
+import { useFoco } from "../decision/Decision";
 import { ExportarCsv } from "../decision/ExportarCsv";
 import { Lista } from "../decision/Lista";
 
@@ -13,8 +14,7 @@ const DIAS = 20; // días hábiles de un mes de campaña
 /** Centro de llamadas: el plan en llamadas, agentes y llamadas ahorradas frente al azar, junto a la lista. */
 export function Llamadas({ d, c }: { d: Datos; c: Campana }) {
   const [porAgente, setPorAgente] = useState(50);
-  const [perfil, set] = useState<number | null>(null);
-  const [abierto, abrir] = useState<number | null>(null);
+  const foco = useFoco("-centro");
   const llamadas = c.llamados * c.total;
   const r = centroLlamadas(llamadas, c.creditos, c.demanda / c.total, porAgente, DIAS);
   const agentes = useTween(r.agentes), ahorro = useTween(r.ahorro), dias = useTween(r.diasAgente);
@@ -43,7 +43,7 @@ export function Llamadas({ d, c }: { d: Datos; c: Campana }) {
         {!(porAgente > 0) && <p className="aviso" role="note">Escribe cuántas llamadas hace un agente al día.</p>}
         <ExportarCsv d={d} c={c} />
       </section>
-      <Lista d={d} c={c} foco={{ perfil, set, ir: () => {}, abierto, abrir }} sufijo="-centro" />
+      <Lista d={d} c={c} foco={foco} sufijo="-centro" />
     </div>
   );
 }

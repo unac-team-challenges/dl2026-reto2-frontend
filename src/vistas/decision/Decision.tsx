@@ -13,19 +13,24 @@ export type Foco = {
   abierto: number | null; abrir: (i: number | null) => void;
 };
 
-/** Vista por defecto (2D): decidir a quién llamar. Es la que va a las diapositivas. */
-export function Decision({ d, c }: { d: Datos; c: Campana }) {
+/** Estado del foco para una lista; `sufijo` es el de sus id de fila (ver Lista). */
+export function useFoco(sufijo = ""): Foco {
   const [perfil, set] = useState<number | null>(null);
   const [abierto, abrir] = useState<number | null>(null);
-  // Clic en una celda: despliega su «por qué» en la lista y lleva hasta ahí
+  // Despliega su «por qué» en la lista y lleva hasta ahí (flushSync: la fila debe existir antes de buscarla)
   const ir = (i: number) => {
     flushSync(() => abrir(i));
-    const fila = document.getElementById(`fila-${i}`);
+    const fila = document.getElementById(`fila-${i}${sufijo}`);
     fila?.scrollIntoView({ block: "center", behavior: reducirMovimiento() ? "auto" : "smooth" });
     const resalte = getComputedStyle(document.documentElement).getPropertyValue("--llamar-suave");
     fila?.animate([{ backgroundColor: resalte }, { backgroundColor: "transparent" }], { duration: 1200 });
   };
-  const foco: Foco = { perfil, set, ir, abierto, abrir };
+  return { perfil, set, ir, abierto, abrir };
+}
+
+/** Vista por defecto (2D): decidir a quién llamar. Es la que va a las diapositivas. */
+export function Decision({ d, c }: { d: Datos; c: Campana }) {
+  const foco = useFoco();
   return (
     <>
       <div className="tablero">

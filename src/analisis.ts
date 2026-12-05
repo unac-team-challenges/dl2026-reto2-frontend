@@ -103,9 +103,10 @@ export function porQue(d: Datos, t: number[], i: number, s: { paso: number; part
   const deuda = k === n - 1 ? "Toda su deuda ya está en este banco: es el grupo que menos crédito pide."
     : k < 2 ? "Más de la mitad de su deuda está en otros bancos: si no lo llamas primero, otro banco puede darle ese crédito."
       : "Reparte su deuda entre este banco y otros.";
+  const delante = s.paso === 1 ? "es el perfil con más probabilidad"
+    : s.paso === 2 ? "solo un perfil tiene más probabilidad" : `solo ${s.paso - 1} perfiles tienen más probabilidad`;
   const plan = s.parte >= 1
-    ? `Se llama en el turno ${s.paso}: ${s.paso === 1 ? "es el perfil con más probabilidad"
-      : s.paso === 2 ? "solo un perfil tiene más probabilidad" : `solo ${s.paso - 1} perfiles tienen más probabilidad`} y tu equipo alcanza a llamarlo.`
+    ? `Se llama en el turno ${s.paso}: ${delante} y tu equipo alcanza a llamarlo.`
     : s.parte > 0
       ? `Se llama en el turno ${s.paso}, pero solo al ${pct(s.parte)} del perfil: ahí se acaba la capacidad de tu equipo.`
       : `No se llama: es el ${s.paso}.º por probabilidad y la capacidad de tu equipo se acaba antes. Si llamas a más clientes, entra.`;

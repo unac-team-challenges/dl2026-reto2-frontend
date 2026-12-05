@@ -64,3 +64,10 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--linea-2); }
     animation-duration: 1ms !important; transition-duration: 1ms !important;
   }
 }
+
+/* Plegable: <details> con flecha que gira (supuestos en Decidir, «Ver detalle» en Cómo lo sabemos) */
+.plegable summary { cursor: pointer; font-size: 14px; color: var(--suave); list-style: none; display: flex; gap: 8px; }
+.plegable summary:hover { color: var(--tinta); }
+.plegable summary::before { content: "›"; transition: transform .2s var(--curva); display: inline-block; }
+.plegable[open] summary::before { transform: rotate(90deg); }
+.plegable[open] > :not(summary) { animation: entrar .28s var(--curva) both; }

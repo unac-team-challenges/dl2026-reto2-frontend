@@ -24,13 +24,12 @@ export function Cabecera({ d, ayuda }: Props) {
 }
 
 /** Titular de la pantalla: una conclusión, con la etiqueta de área y pantalla encima. */
-export function Titular({ kicker, titulo, portada }: { kicker: string; titulo: string; portada: boolean }) {
+export function Titular({ kicker, titulo, bajada }: { kicker: string; titulo: string; bajada?: string }) {
   return (
       <div className="titular">
         <p className="etiqueta">{kicker}</p>
         <h1>{titulo}</h1>
-        {portada && <p className="bajada">20 perfiles de clientes, ordenados por su probabilidad de tomar un crédito
-          de consumo en octubre. Mueve cuántos puede llamar tu equipo y el plan se rehace.</p>}
+        {bajada && <p className="bajada">{bajada}</p>}
       </div>
   );
 }

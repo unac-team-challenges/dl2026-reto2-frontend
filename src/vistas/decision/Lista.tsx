@@ -14,9 +14,8 @@ export function Lista({ d, c, foco, sufijo = "" }: { d: Datos; c: Campana; foco:
   const cuerpo = useRef<HTMLTableSectionElement>(null);
   const { filas, columnas } = d.matriz;
   const fuera = c.pasos.filter((s) => s.parte === 0).length;
-  // Si se abre el «por qué» de un perfil que no se llama, la lista se muestra completa para que se vea su fila
-  const mostrar = todos || (foco.abierto !== null && c.porPerfil.get(foco.abierto)?.parte === 0);
-  const visibles = mostrar ? c.pasos : c.pasos.filter((s) => s.parte > 0);
+  // El perfil con su «por qué» abierto se ve aunque no se llame
+  const visibles = todos ? c.pasos : c.pasos.filter((s) => s.parte > 0 || s.perfil === foco.abierto);
   useFlip(cuerpo, visibles.map((s) => s.perfil).join());
   const acum = acumulado(c.t, d.clientes, c.pasos.map((s) => s.perfil));
   return (
@@ -64,8 +63,8 @@ export function Lista({ d, c, foco, sufijo = "" }: { d: Datos; c: Campana; foco:
         </tbody>
       </table></div>
       {fuera > 0 && (
-        <button type="button" className="mas" aria-expanded={mostrar} onClick={() => { setTodos(!mostrar); if (mostrar) foco.abrir(null); }}>
-          {mostrar ? "Ver solo los que se llaman" : `Ver también los ${fuera} perfiles que no se llaman`}
+        <button type="button" className="mas" aria-expanded={todos} onClick={() => setTodos(!todos)}>
+          {todos ? "Ver solo los que se llaman" : `Ver también los ${fuera} perfiles que no se llaman`}
         </button>
       )}
     </section>

@@ -17,27 +17,22 @@ const cargar3D = () => import("./vistas/relieve/Relieve3D");
 // three.js pesa: la primera pantalla no lo espera; se precarga al acercarse a la pestaña
 const Relieve3D = lazy(cargar3D);
 
+/** Nombre en el menú, título corto y, solo en Resumen, la bajada con la idea central. */
 const VISTAS = {
-  resumen: "Resumen",
-  decision: "Decidir",
-  llamadas: "Centro de llamadas",
-  relieve: "Explorar en 3D",
-  evidencia: "Cómo lo sabemos",
-  banco: "Llevarlo al banco",
-} as const;
+  resumen: {
+    nombre: "Resumen", titulo: "Llama primero a quien ya avanzó sus cuotas y tiene su deuda en otros bancos",
+    bajada: "20 perfiles de clientes, ordenados por su probabilidad de tomar un crédito de consumo en octubre. "
+      + "Mueve cuántos puede llamar tu equipo y el plan se rehace.",
+  },
+  decision: { nombre: "Decidir", titulo: "A quién llamar y en qué orden" },
+  llamadas: { nombre: "Centro de llamadas", titulo: "Cuántos agentes necesitas" },
+  relieve: { nombre: "Explorar en 3D", titulo: "La cartera en 3D, de mayo a octubre" },
+  evidencia: { nombre: "Cómo lo sabemos", titulo: "Cómo sabemos que funciona" },
+  banco: { nombre: "Llevarlo al banco", titulo: "Cómo lo usaría el banco mañana" },
+} satisfies Record<string, { nombre: string; titulo: string; bajada?: string }>;
 type Vista = keyof typeof VISTAS;
 
 /** Cada área del banco ve solo sus pantallas; la primera es la que se abre al elegirla. */
-/** Título corto de cada pantalla; el titular largo con la idea central solo va en Resumen. */
-const TITULOS: Record<Vista, string> = {
-  resumen: "Llama primero a quien ya avanzó sus cuotas y tiene su deuda en otros bancos",
-  decision: "A quién llamar y en qué orden",
-  llamadas: "Cuántos agentes necesitas",
-  relieve: "La cartera en 3D, de mayo a octubre",
-  evidencia: "Cómo sabemos que funciona",
-  banco: "Cómo lo usaría el banco mañana",
-};
-
 const AREAS: { nombre: string; vistas: Vista[] }[] = [
   // Dentro de un área nada se repite: Resumen ya trae el 3D y las cifras; el centro de llamadas ya trae la lista
   { nombre: "Gerencia", vistas: ["resumen", "evidencia"] },
@@ -63,7 +58,7 @@ export default function App({ d }: { d: Datos }) {
   // Primera visita: la guía se abre una vez y queda marcada al abrirse (aunque se cierre la pestaña)
   const [guia, setGuia] = useState(false);
   useLayoutEffect(() => { if (!yaVista()) { marcarVista(); setGuia(true); } }, []);
-  const pestanas = area.vistas.map((v) => [v, VISTAS[v]] as const);
+  const pestanas = area.vistas.map((v) => [v, VISTAS[v].nombre] as const);
   const k = area.vistas.indexOf(vista);
   const ir = (v: Vista) => transicion(() => { setVista(v); if (v === "relieve") setCon3D(true); });
   const elegirArea = (a: (typeof AREAS)[number]) => transicion(() => {
@@ -81,7 +76,7 @@ export default function App({ d }: { d: Datos }) {
       <div className="cuerpo">
       <Pestanas vistas={pestanas} activa={vista} ir={ir} precargar={cargar3D} />
       <main>
-      <Titular kicker={`${area.nombre} · 0${k + 1} ${VISTAS[vista]}`} titulo={TITULOS[vista]} portada={vista === "resumen"} />
+      <Titular kicker={`${area.nombre} · 0${k + 1} ${VISTAS[vista].nombre}`} {...VISTAS[vista]} />
       <div className="vista" id="vista-resumen" role="tabpanel" aria-labelledby="tab-resumen"
         hidden={vista !== "resumen"}>
         <Resumen d={d} c={c} activo={vista === "resumen"} />

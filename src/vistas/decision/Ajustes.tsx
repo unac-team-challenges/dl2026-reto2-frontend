@@ -13,7 +13,7 @@ export function Ajustes({ d, c }: { d: Datos; c: Campana }) {
     .find((e) => e.forma === c.forma && cerca(e.nivel, c.nivel) && cerca(e.gamma, c.gamma));
   const aMano = !elegido;
   return (
-    <details className="ajustes">
+    <details className="ajustes plegable">
       <summary>Cambiar el escenario o los supuestos</summary>
       <Escenarios d={d} c={c} />
       <Control id="nivel" etiqueta="Tasa media de octubre" valor={c.nivel} mostrar={pct(c.nivel, 1)}

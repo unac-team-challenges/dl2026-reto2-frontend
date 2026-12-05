@@ -31,11 +31,6 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bord
 .exportar { margin-top: 16px; }
 
 .ajustes { margin: 16px 0 0; border-top: 1px solid var(--linea); padding-top: 12px; }
-.ajustes summary { cursor: pointer; font-size: 14px; color: var(--suave); list-style: none; display: flex; gap: 8px; }
-.ajustes summary:hover { color: var(--tinta); }
-.ajustes summary::before { content: "›"; transition: transform .2s var(--curva); display: inline-block; }
-.ajustes[open] summary::before { transform: rotate(90deg); }
-.ajustes[open] > :not(summary) { animation: entrar .28s var(--curva) both; }
 .escenarios { border: 0; padding: 0; margin: 12px 0 16px; }
 .escenarios legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 4px; }
 .escenarios .grupo { border: 0; padding: 0; margin: 10px 0 0; }

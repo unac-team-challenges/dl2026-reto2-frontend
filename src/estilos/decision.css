@@ -2,7 +2,7 @@
 .tablero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; align-items: start; }
 .tablero > * { grid-column: 1 / -1; min-width: 0; }
 @media (min-width: 960px) {
-  .tablero > .panel { grid-column: 1 / span 5; grid-row: 1 / span 2; }
+  .tablero > .panel { grid-column: 1 / span 5; grid-row: 1; }
   .tablero > .matriz-caja { grid-column: 6 / span 7; grid-row: 1; }
 }
 
@@ -44,7 +44,6 @@
             background: linear-gradient(90deg, var(--escala-baja), var(--escala-alta)); }
 
 .lista { margin-top: 64px; border-top: 1px solid var(--tinta); padding-top: 14px; }
-.lista > p { color: var(--suave); margin: 0 0 18px; font-size: 15px; max-width: var(--medida); }
 .lista tbody tr { transition: background-color .2s; }
 .lista tr.foco td { background: var(--llamar-suave); }
 .lista tr.fuera td { color: var(--suave); }

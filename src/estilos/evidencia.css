@@ -17,7 +17,6 @@
                 margin: 0 0 16px; max-width: var(--medida, 62ch); }
 .evidencia p { margin: 0 0 14px; max-width: var(--medida, 62ch); }
 .evidencia strong { font-weight: 650; }
-.ev-lead { font: clamp(18px, 1.6vw, 21px)/1.4 var(--serif, Georgia, serif); }
 
 /* Cifras grandes en serifa, con una frase debajo. */
 .ev-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
@@ -64,4 +63,4 @@
 /* «Ver detalle»: el respaldo largo de cada sección, plegado */
 .ev-detalle { margin-top: 8px; }
 .ev-detalle[open] { padding-bottom: 8px; }
-.ev-mas { max-width: var(--medida); color: var(--suave); }
+.ev-mas { color: var(--suave); }
