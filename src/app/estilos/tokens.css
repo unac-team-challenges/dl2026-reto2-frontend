@@ -8,6 +8,8 @@
   --escala-baja: #E8F3EE; --escala-alta: #0B5E45; --sobre-alta: #FFFFFF;
   --velo: rgb(23 33 28 / .62);
   --corte: .77; --texto-bajo: #000; --texto-alto: #fff; /* texto de las celdas de la matriz */
+  /* Plataforma del 3D y capas flotantes (relieve de torres). */
+  --suelo: #D5C9B0; --flota: #FFFFFF; --sombra-baja: 0 1px 0 rgb(23 33 28 / .05), 0 1px 3px rgb(23 33 28 / .10);
   --serif: "Source Serif 4 Variable", Georgia, serif;
   --sans: "IBM Plex Sans Variable", system-ui, sans-serif;
   --medida: 62ch; --radio: 2px; --margen: 32px;
@@ -35,6 +37,7 @@
     --linea-fuerte: #3A4842;
     --lateral-fondo: #0F1B16; --lateral-borde: #1F2D26; --lateral-texto: #E6EEEA; --lateral-suave: #9DAAA3;
     --lateral-hover: rgb(255 255 255 / .045); --lateral-activo: rgb(255 255 255 / .08); --lateral-sombra: none;
+    --suelo: #29342F; --flota: #0B100E; --sombra-baja: none;
     color-scheme: dark;
   }
 }
@@ -47,5 +50,6 @@
   --linea-fuerte: #3A4842;
   --lateral-fondo: #0F1B16; --lateral-borde: #1F2D26; --lateral-texto: #E6EEEA; --lateral-suave: #9DAAA3;
   --lateral-hover: rgb(255 255 255 / .045); --lateral-activo: rgb(255 255 255 / .08); --lateral-sombra: none;
+  --suelo: #29342F; --flota: #0B100E; --sombra-baja: none;
   color-scheme: dark;
 }

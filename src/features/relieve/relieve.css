@@ -24,29 +24,61 @@
 .relieve-meses .rel-jugar { margin-left: auto; text-decoration: underline; text-underline-offset: 4px; }
 .relieve-meses button:disabled { opacity: .5; cursor: default; }
 
-.relieve-lienzo { height: clamp(360px, 60vh, 560px); background: var(--papel); border-bottom: 1px solid var(--linea);
+.relieve-marco { position: relative; }
+.relieve-lienzo { height: clamp(360px, 60vh, 560px); background: var(--flota); box-shadow: var(--sombra-baja); border-bottom: 1px solid var(--linea);
+                  position: relative;
                   touch-action: pan-y; }
 .relieve-lienzo canvas { display: block; }
+/* Qué es cada eje, abajo a la izquierda del lienzo. */
+.rel-ejes-t { position: absolute; left: 0; bottom: 8px; margin: 0; display: grid; gap: 2px; font-size: 13px; font-weight: 600;
+              line-height: 1.3; color: var(--tinta); pointer-events: none; }
 
 /* Etiquetas del 3D (drei las pone en el DOM, sobre el lienzo). */
-.relieve-eje { font-size: 12px; color: var(--suave); white-space: nowrap; pointer-events: none; user-select: none;
+.relieve-eje { font-size: 13px; color: var(--suave); white-space: nowrap; pointer-events: none; user-select: none;
                font-variant-numeric: lining-nums tabular-nums; }
-.relieve-titulo { font-weight: 600; color: var(--tinta); }
+/* Turno de la llamada (círculo). El perfil va en la etiqueta de la torre: seis perfiles vecinos se pisarían. */
 .relieve-paso { min-width: 22px; height: 22px; border-radius: 11px; background: var(--llamar); color: var(--sobre-llamar);
                 font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
-                padding: 0 6px; pointer-events: none; user-select: none; }
+                padding: 0 6px; pointer-events: none; user-select: none; transition: opacity .2s; }
+/* La torre más alta, con su valor */
+.relieve-max { background: var(--papel); color: var(--tinta); border: 1px solid var(--tinta); border-radius: var(--radio);
+               padding: 0 6px; font-size: 11.5px; font-weight: 600; line-height: 18px; white-space: nowrap;
+               pointer-events: none; user-select: none; font-variant-numeric: lining-nums tabular-nums; transition: opacity .2s; }
+/* Entran con la torre (--entra: cuándo le toca subir); si otra torre está activa, se apagan con ella. */
+@keyframes rel-aparecer { from { opacity: 0; } }
+.relieve-paso, .relieve-max { animation: rel-aparecer .4s ease-out var(--entra, 0s) backwards; }
+.relieve-paso.apagado, .relieve-max.apagado { opacity: .3; }
+@media (prefers-reduced-motion: reduce) {
+  .relieve-paso, .relieve-max { animation: none; transition: none; }
+}
+
+/* Etiqueta de la torre elegida o bajo el mouse: perfil, tasa y clientes. */
+.relieve-tip { background: var(--tinta); color: var(--papel); padding: 6px 10px; border-radius: var(--radio);
+               font-size: 12.5px; line-height: 1.3; white-space: nowrap; pointer-events: none; user-select: none;
+               font-variant-numeric: lining-nums tabular-nums; }
+
+/* Etiqueta del corte del plan, en el color de «llamar». */
+.relieve-corte { background: var(--papel); color: var(--llamar-texto); border: 1px solid var(--llamar); padding: 2px 8px;
+                 border-radius: var(--radio); font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none;
+                 user-select: none; font-variant-numeric: lining-nums tabular-nums; }
 
 /* Leyenda y nota: cómo leer la figura. */
 .rel-leyenda { margin: 0 0 16px; max-width: 320px; }
 .rel-leyenda p { margin: 0; }
 .rel-ley-t { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave);
              margin-bottom: 8px !important; }
-.rel-escala { height: 10px; border: 1px solid var(--suave);
+.rel-escala { height: 10px; border: 1px solid var(--linea-fuerte);
               background: linear-gradient(to right, var(--escala-baja), var(--escala-alta)); }
 .rel-ley-v { display: flex; justify-content: space-between; font: 600 20px/1.2 var(--serif, Georgia, serif);
              font-variant-numeric: lining-nums tabular-nums; margin-top: 6px !important; }
-.rel-ley-m { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--suave); margin-top: 14px !important; }
-.rel-sw-llamar { width: 14px; height: 6px; background: var(--llamar); flex: none; }
+.rel-sw-llamar, .rel-sw-verde { width: 14px; height: 8px; flex: none; }
+.rel-sw-llamar { background: var(--llamar); }
+.rel-sw-verde { background: linear-gradient(to right, var(--escala-baja), var(--escala-alta)); border: 1px solid var(--suave); }
+/* Clave de color bajo el lienzo: qué es el coral, qué es el verde, qué es la altura. */
+.rel-clave { margin: 0; padding: 8px 0 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px;
+             font-size: 13px; line-height: 1.3; color: var(--tinta); }
+.rel-clave li { display: flex; align-items: center; gap: 8px; }
+.rel-flecha { width: 14px; flex: none; text-align: center; font-weight: 700; color: var(--suave); }
 .relieve-nota { font-size: 13px; color: var(--suave); margin: 0; max-width: var(--medida, 62ch); }
 .relieve-aviso { border-top: 1px solid var(--linea); border-left: 2px solid var(--llamar); padding: 12px 16px; margin: 0; }
 /* Tablet y móvil (antes en movil.css: este CSS carga aparte con el 3D y debe ir después de sus reglas base). */
