@@ -71,3 +71,14 @@
   .kpis b { display: block; font-size: 20px; color: var(--tinta); }
   .sr { position: absolute; left: -9999px; }
   @media (prefers-reduced-motion: reduce) { .celda { transition: none; } }
+  .vistas { display: flex; gap: 6px; margin: 0 0 24px; border-bottom: 1px solid var(--linea); }
+  .vistas button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none;
+                   padding: 8px 12px; color: var(--suave); }
+  .vistas button[aria-selected=true] { color: var(--tinta); border-bottom-color: var(--hondo); font-weight: 650; }
+  .cargando { color: var(--suave); }
+  .evidencia { display: grid; gap: 32px; max-width: 860px; }
+  .evidencia h2 { font-size: 20px; margin: 0 0 6px; }
+  .evidencia p { margin: 0 0 12px; max-width: 72ch; }
+  .comparar { display: grid; grid-template-columns: 72px 1fr 64px; gap: 8px 12px; align-items: center; max-width: 520px; }
+  .comparar .barra { height: 14px; }
+  .barra i.azar { background: var(--suave); }
