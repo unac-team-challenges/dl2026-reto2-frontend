@@ -22,7 +22,7 @@ backend/mvp/exportar.py  →  public/datos.json  (contrato único, versionado)
                                    └─ Tauri 2 → .deb / AppImage
 ```
 
-- La vista por defecto es 2D: matriz, KPI y lista de llamadas. El 3D (`vistas/relieve`) es una pestaña de exploración.
+- La vista por defecto es 2D: matriz, KPI y lista de llamadas. El 3D (`features/relieve`) es una pestaña de exploración.
 - Sin red en tiempo de ejecución: sin CDN, fuentes web ni analítica.
 - Las cifras salen del núcleo en TypeScript (`src/lib/nucleo.ts`); una prueba las compara con los envíos de Kaggle.
 
@@ -58,11 +58,14 @@ pnpm dev                                # http://127.0.0.1:5173
 ## Estructura
 
 ```text
-src/            App.tsx, vistas/ (decision, evidencia, relieve), guia/, asistente/
+src/app/        arranque, rutas y layout (lo único que conoce a todas las features)
+src/features/   una carpeta por pantalla: decision, resumen, llamadas, banco, evidencia, relieve, guia, asistente
+src/components/ UI compartida entre features (layout, campana)
+src/hooks/      useCampana
 src/lib/        lógica pura (nucleo, analisis, datos, csv, formato) con sus pruebas
 src/stores/     estado global (zustand)
-src/hooks/      useCampana
-architecture.md orden de carpetas y migración por partes
+src/config/     vistas, áreas y rutas
+architecture.md reglas de imports y cómo se hacen cumplir con el lint
 src-tauri/      app de escritorio (Tauri 2); solo escribe el CSV que arma la web
 e2e/            prueba de humo
 public/         datos.json (local)

@@ -1,111 +1,78 @@
 # Arquitectura del frontend
 
-Propuesta de organización de `src/`, adaptada de [bulletproof-react](https://github.com/alan2207/bulletproof-react). Hoy `src/` mezcla en la raíz el cálculo, los datos, el estado, la navegación, componentes de interfaz y el arranque. Este documento fija a dónde va cada cosa y en qué dirección se permiten los imports.
+Organización de `src/`, adaptada de [bulletproof-react](https://github.com/alan2207/bulletproof-react): carpetas por capa y flujo de imports en un solo sentido. Este documento dice dónde va cada cosa y qué se puede importar desde dónde. El lint (`biome.json`) hace cumplir las reglas.
 
 ## Principio: flujo unidireccional
 
-El código solo se importa en un sentido: de lo más general a lo más específico.
+El código solo se importa de lo general a lo específico.
 
 ```text
-   lib  ·  stores  ·  config      (base: no conocen a nadie de arriba)
+   lib  ·  stores  ·  config      base: no importan de nada de arriba
               │
-          components               (UI compartida)
+            hooks                  une store, datos y cálculo para la UI
               │
-           features                (cada una aislada de las demás)
+          components               UI compartida entre features
               │
-             app                   (compone todo: rutas, layout, arranque)
+           features                una por área; aisladas entre sí
+              │
+             app                   compone todo: arranque, rutas, layout
 ```
 
-Reglas, de arriba abajo:
+1. `lib`, `stores` y `config` no importan de `hooks`, `components`, `features` ni `app`.
+2. `hooks` puede importar de `lib`, `stores` y `config`.
+3. `components` puede importar de lo anterior. Nunca de `features` ni `app`.
+4. Una `feature` puede importar de todo lo anterior y de su propia carpeta. **Nunca de otra feature ni de `app`.**
+5. `app` puede importar de todo. Nadie importa de `app`.
 
-1. `lib`, `stores` y `config` no importan de `components`, `features` ni `app`.
-2. `components` puede importar de `lib`, `stores` y `config`. Nunca de `features` ni `app`.
-3. Una `feature` puede importar de `lib`, `stores`, `config` y `components`. **Nunca de otra feature.**
-4. `app` puede importar de todo. Nadie importa de `app`.
+Si dos features necesitan la misma pieza, esa pieza baja a `components` (UI) o a `lib` (lógica). Las features solo se juntan en `app`, por composición: por ejemplo `App` crea la figura 3D y se la pasa a `Resumen` como prop `figura`, así `resumen` no depende de `relieve`.
 
-Si dos features necesitan la misma pieza, esa pieza sube a `components` (UI) o a `lib` (lógica). Las features se juntan en `app`, no entre ellas.
-
-## Estructura propuesta
+## Estructura
 
 ```text
 src/
 ├─ app/                      composición: lo único que conoce a todas las features
-│  ├─ main.tsx               arranque, carga de datos, imports de CSS global
-│  ├─ App.tsx                layout y paso de props a las vistas
-│  ├─ router.tsx             TanStack Router (una URL por pantalla)
-│  └─ estilos/               tokens.css, base.css, movil.css (globales y transversales)
+│  ├─ main.tsx               arranque, carga de datos, CSS global
+│  ├─ App.tsx                layout y paso de props a las pantallas
+│  ├─ router.tsx             TanStack Router, una URL por pantalla
+│  └─ estilos/               tokens.css, base.css, movil.css (globales)
 │
-├─ features/                 una carpeta por área funcional; cada una es autosuficiente
-│  ├─ decision/              Decision, Matriz, Celda, Panel, Kpis, Escenarios, Robustez, PorQue, Ajustes + decision.css, panel.css
-│  ├─ resumen/               Resumen, Curva + resumen.css
+├─ features/                 una carpeta por área; cada una trae su CSS
+│  ├─ decision/              Decision, Matriz, Celda, Panel, Kpis, Escenarios, Robustez, Ajustes
+│  ├─ resumen/               Resumen, Curva
 │  ├─ llamadas/              Llamadas
 │  ├─ banco/                 Banco
-│  ├─ evidencia/             Evidencia, Meses, Prediccion, Kaggle, Detalle, Figura, gráficos + evidencia.css
-│  ├─ relieve/               Relieve, Relieve3D, Escena, terreno, paleta, useAnimacion + relieve.css
-│  ├─ guia/                  Guia, pasos + guia.css
+│  ├─ evidencia/             Evidencia, Meses, Prediccion, Kaggle, Detalle, Figura, gráficos
+│  ├─ relieve/               Relieve3D, FiguraRelieve, Escena, terreno, paleta, useAnimacion
+│  ├─ guia/                  Guia, pasos
 │  └─ asistente/             Asistente, respuestas
 │
-├─ components/               UI compartida entre 2 o más features
-│  ├─ layout/                Cabecera, Pestanas, Logo, Tema + cabecera.css
-│  └─ campana/               Control, Lista, PorQue, ExportarCsv y el tipo Foco (los usan decision, resumen y llamadas)
+├─ components/               UI usada por 2 o más features
+│  ├─ layout/                Cabecera, Pestanas, Logo, Tema
+│  └─ campana/               Control, Lista, PorQue, ExportarCsv y el tipo Foco
 │
-├─ lib/                      lógica pura, sin React ni DOM, con sus tests al lado
+├─ hooks/
+│  └─ campana.ts             useCampana: store + datos + núcleo
+│
+├─ lib/                      lógica pura, sin React ni DOM; tests al lado
 │  ├─ nucleo.ts              tasas(), plan()
 │  ├─ analisis.ts            captacion, molestias, porQue, robustez…
 │  ├─ datos.ts               esquema zod y cargarDatos (contrato datos.json)
-│  ├─ csv.ts
-│  ├─ formato.ts             pct, fmt, color…
-│  ├─ movimiento.ts          useTween, useFlip, reducirMovimiento
-│  └─ preferencias.ts
+│  └─ csv.ts · formato.ts · movimiento.ts · preferencias.ts
 │
 ├─ stores/
 │  └─ estado.ts              zustand: capacidad, escenario, consentimiento
 │
-├─ hooks/
-│  └─ campana.ts             useCampana: une store + datos + nucleo para las features
-│
 └─ config/
-   └─ navegacion.ts          VISTAS, AREAS, tipo Vista y resolverRuta
+   └─ navegacion.ts          VISTAS, AREAS, tipo Vista, resolverRuta
 ```
 
-Los tests (`*.test.ts`) se quedan al lado del archivo que prueban.
+Los tests (`*.test.ts`) viven junto al archivo que prueban.
 
-## Dónde cae cada archivo actual
+## Convenciones
 
-| Hoy | Destino |
-|---|---|
-| `main.tsx`, `App.tsx` | `app/` |
-| `estilos/tokens.css`, `base.css`, `movil.css` | `app/estilos/` (globales; `movil.css` es transversal y carga al final) |
-| `estilos/cabecera.css` | `components/layout/` |
-| `estilos/decision.css` (matriz) y la parte de `panel.css` de resultado, robustez y escenarios | `features/decision/` |
-| `estilos/decision.css` (lista, «por qué») y la parte de `panel.css` de panel, KPIs y controles | `components/campana/` (los usan decision y llamadas) |
-| `estilos/panel.css` (centro de llamadas) | `features/llamadas/` |
-| `estilos/resumen.css` | `features/resumen/`, `features/banco/` y `features/asistente/` |
-| `estilos/evidencia.css`, `graficos.css`, `relieve.css`, `guia.css` | su feature |
-| `.ajustes` (desplegable que usan decision y evidencia) | `app/estilos/base.css` |
-| `vistas/<x>/` | `features/<x>/` |
-| `vistas/decision/{Control,Lista,PorQue,ExportarCsv}.tsx` y el tipo `Foco` | `components/campana/` |
-| `guia/`, `asistente/` | `features/guia/`, `features/asistente/` |
-| `Cabecera`, `Pestanas`, `Logo`, `Tema` | `components/layout/` |
-| `nucleo`, `analisis`, `datos`, `csv`, `formato`, `movimiento`, `preferencias` | `lib/` |
-| `estado.ts` | `stores/` |
-| `campana.ts` | `hooks/` |
-| `navegacion.ts` | `config/` |
-
-## Violaciones actuales que esto corrige
-
-- `vistas/llamadas` importa `../decision/{Control,ExportarCsv,Lista}`, y `vistas/resumen` importa `../decision/Control`. Son features que dependen de otra feature. Con la estructura nueva, esas tres piezas pasan a `components/campana/`, junto con `PorQue` (la usa `Lista`) y el tipo `Foco` (antes en `Decision.tsx`, que `Lista` importaba hacia arriba).
-- `guia/pasos.ts` importa `Vista` de `navegacion`, y `Guia.tsx` importa de `movimiento`. Con la estructura nueva ambos son imports legítimos desde `config` y `lib`.
-- `vistas/resumen/Resumen.tsx` hacía `lazy(() => import("../relieve/FiguraRelieve"))`. **Resuelto por composición:** `App` crea la figura (`lazy` incluido) y se la pasa a `Resumen` como prop `figura`. Subirla a `components/` habría obligado a mover toda la escena 3D (Escena, paleta, terreno…), que no se comparte con nadie más.
-- `guia/pasos.ts` importaba el tipo `Vista` desde `App.tsx` (una feature importando de `app`). `VISTAS` y `Vista` pasan a `config/navegacion.ts`.
-
-## Alias de imports
-
-Hoy hay imports como `../../campana`. Con carpetas más profundas empeoran. Se propone un alias `@/` hacia `src/`:
-
-- `tsconfig.json`: `"baseUrl": "."` y `"paths": { "@/*": ["src/*"] }`.
-- `vite.config.ts` y `vitest.config.ts`: `resolve.alias` con `@` apuntando a `src`.
-- Dentro de una misma feature se siguen usando imports relativos (`./Matriz`). El alias es para cruzar carpetas de primer nivel.
+- **Alias `@/`** apunta a `src/` (`tsconfig.json`, `vite.config.ts`, `vitest.config.ts`). Se usa para cruzar carpetas de primer nivel (`@/lib/formato`). Dentro de una misma feature o componente, imports relativos (`./Matriz`).
+- **CSS junto a quien lo usa.** Cada feature o componente importa su `.css`. En `app/estilos/` solo quedan los globales: `tokens` (variables), `base` (elementos y utilidades comunes, incluido `.ajustes`) y `movil` (reglas responsive transversales).
+- **Dónde poner algo nuevo:** lógica sin React → `lib`. Estado global → `stores`. Una pieza de UI que usan dos features → `components`. Todo lo demás de una pantalla → su `feature`.
 
 ## Cómo se hace cumplir
 
@@ -118,31 +85,26 @@ Hoy hay imports como `../../campana`. Con carpetas más profundas empeoran. Se p
 | `components` | `features`, `app` y rutas `../` |
 | `features/<x>` | `app`, otras `features/<y>` y rutas `../` |
 
-- Dentro de una feature se usan imports relativos de su misma carpeta (`./Matriz`); para cruzar carpetas, el alias `@/`.
-- Al agregar una feature nueva hay que agregar su override en `biome.json` y añadirla a los grupos de las demás (esta versión de Biome no acepta patrones con `!`, así que cada feature lista a las otras).
-- Verificado inyectando una violación en cada capa: Biome las rechaza todas.
+**Al agregar una feature nueva:** agrega su override en `biome.json` y añádela a los grupos de las demás. Esta versión de Biome (2.6.10) no acepta patrones con `!`, así que cada feature lista explícitamente a las otras.
 
-## Riesgos al migrar
+## Orden del CSS (lo que más se rompe)
 
-- **Orden del CSS.** Hoy `main.tsx` importa los CSS en un orden fijo y `movil.css` va al final porque sobrescribe. Si cada feature importa su CSS, el orden cambia. Por eso `main.tsx` importa `tokens` y `base` antes de `App` (así van primero) y `movil.css` después (así va último). Las reglas responsive del 3D viven al final de `relieve.css`, porque ese CSS carga aparte con el chunk del 3D y llegaría después de `movil.css`. Se verificó comparando el CSS compilado antes y después: las mismas 413 reglas, sin conflictos de cascada.
-- **Chunks de `lazy`.** `Relieve3D` y `FiguraRelieve` se cargan aparte. Hay que confirmar con `pnpm build` que three.js sigue fuera del chunk inicial.
-- **Tauri.** `src-tauri` no lee `src/`, solo el `dist/`. No se ve afectado. Alcance actual: solo web.
+- `main.tsx` importa `tokens` y `base` antes del router (así van primero) y `movil.css` después (así va último y sobrescribe).
+- Las reglas responsive del 3D viven al final de `relieve.css`, no en `movil.css`: ese CSS carga aparte con el chunk del 3D y llegaría después de `movil.css`.
+- `Relieve3D` y `FiguraRelieve` se cargan con `lazy`. Tras tocar imports, comprueba con `pnpm build` que three.js sigue fuera del chunk inicial.
 
-## Plan de migración por partes
+## Historial de la migración
 
-Cada parte es un PR contra `develop`, que pasa `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm build` y `pnpm exec playwright test construccion`, más `pnpm test` en local.
+Se hizo en 6 partes (issue #44; PRs #45 y #47): alias y `lib`/`stores`/`hooks` → `components` → `features` y `config` → `app` → CSS por feature → lint de imports. Verificación del CSS: el compilado antes y después tiene las mismas 413 reglas.
 
-1. **Base sin riesgo:** alias `@/` y mover `lib/`, `stores/`, `config/`, `hooks/` (solo `git mv` y arreglar imports).
-2. **Componentes compartidos:** `components/layout/` y `components/campana/`, incluyendo sacar `Control`, `Lista` y `ExportarCsv` de `decision`.
-3. **Features:** `vistas/*`, `guia/`, `asistente/` pasan a `features/*`; resolver `FiguraRelieve`.
-4. **App:** `main`, `App`, `router` pasan a `app/`.
-5. **CSS:** cada CSS junto a su feature o componente; en `app/estilos/` quedan `tokens`, `base` y `movil`.
-6. **Candado:** reglas de lint de dirección de imports (`biome.json`).
+Dependencias entre features que se eliminaron:
 
-Mover primero lo que no depende de nada (parte 1) hace que las partes siguientes sean cambios de ruta, no de lógica.
+- `llamadas` y `resumen` importaban `Control`, `Lista` y `ExportarCsv` de `decision`. Pasaron a `components/campana/`, junto con `PorQue` y el tipo `Foco`.
+- `guia/pasos.ts` importaba el tipo `Vista` desde `App.tsx`. `VISTAS` y `Vista` pasaron a `config/navegacion.ts`.
+- `resumen` cargaba `relieve/FiguraRelieve` con `lazy`. Ahora `App` lo crea y se lo pasa por prop.
 
-## Qué no cambia
+## Lo que no cambia
 
 - El contrato `datos.json` y el exportador de Python.
-- El núcleo sigue siendo TypeScript puro (N7).
-- No se agrega ninguna dependencia nueva salvo, si hace falta, dependency-cruiser.
+- El núcleo sigue en TypeScript puro (N7).
+- `src-tauri` no lee `src/`, solo `dist/`. Alcance actual: solo web.
