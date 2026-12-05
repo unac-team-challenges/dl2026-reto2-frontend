@@ -1,17 +1,18 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { molestias, molestiasAzar, rangoCreditos, robustez } from "./analisis";
 import type { Datos, Escenario } from "./datos";
+import { useEstado } from "./estado";
 import { plan, tasas } from "./nucleo";
 
 export type Paso = { perfil: number; paso: number; parte: number };
 
 /** Estado de la campaña y cálculo con el núcleo en TypeScript. Lo comparten todas las vistas. */
 export function useCampana(d: Datos) {
-  const inicial = d.escenarios[d.por_defecto];
-  const [capacidad, setCapacidad] = useState(0.25);
-  const [forma, setForma] = useState(inicial.forma);
-  const [nivel, setNivel] = useState(inicial.nivel);
-  const [gamma, setGamma] = useState(inicial.gamma);
+  const capacidad = useEstado((e) => e.capacidad);
+  const forma = useEstado((e) => e.forma);
+  const nivel = useEstado((e) => e.nivel);
+  const gamma = useEstado((e) => e.gamma);
+  const { setCapacidad, setNivel, setGamma, elegir: elegirEscenario } = useEstado.getState();
   const clientes = d.clientes;
 
   const t = useMemo(
@@ -26,7 +27,7 @@ export function useCampana(d: Datos) {
     return { pasos, demanda: p.demanda, captado: p.captado, llamados: p.llamados, noMolestados: p.no_molestados };
   }, [t, clientes, capacidad]);
 
-  const elegir = (e: Escenario) => { setForma(e.forma); setNivel(e.nivel); setGamma(e.gamma); };
+  const elegir = (e: Escenario) => elegirEscenario({ forma: e.forma, nivel: e.nivel, gamma: e.gamma });
   const porPerfil = new Map(resultado.pasos.map((s) => [s.perfil, s]));
   const total = d.clientes.reduce((a, b) => a + b, 0);
   const pruebas = useMemo(() => robustez(d, t, capacidad), [d, t, capacidad]);

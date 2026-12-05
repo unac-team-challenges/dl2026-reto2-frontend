@@ -4,6 +4,7 @@ import { Asistente } from "./asistente/Asistente";
 import { Cabecera, Titular } from "./Cabecera";
 import { useCampana } from "./campana";
 import type { Datos } from "./datos";
+import { useEstado } from "./estado";
 import { Guia } from "./guia/Guia";
 import { marcarVista, pasosDe, yaVista } from "./guia/pasos";
 import { Pestanas } from "./Pestanas";
@@ -59,20 +60,21 @@ export default function App({ d }: { d: Datos }) {
   const [area, setArea] = useState(AREAS[0]);
   const [vista, setVista] = useState<Vista>("resumen");
   // El 3D queda montado tras la primera visita: desmontar el Canvas rompe las etiquetas Html de drei
-  const [con3D, setCon3D] = useState(false);
+  const con3D = useEstado((e) => e.con3D);
+  const { marcar3D, abrirGuia, cerrarGuia } = useEstado.getState();
   // Primera visita: la guía se abre una vez y queda marcada al abrirse (aunque se cierre la pestaña)
-  const [guia, setGuia] = useState(false);
-  useLayoutEffect(() => { if (!yaVista()) { marcarVista(); setGuia(true); } }, []);
+  const guia = useEstado((e) => e.guiaAbierta);
+  useLayoutEffect(() => { if (!yaVista()) { marcarVista(); abrirGuia(); } }, [abrirGuia]);
   const pestanas = area.vistas.map((v) => [v, VISTAS[v]] as const);
   const k = area.vistas.indexOf(vista);
-  const ir = (v: Vista) => transicion(() => { setVista(v); if (v === "relieve") setCon3D(true); });
+  const ir = (v: Vista) => transicion(() => { setVista(v); if (v === "relieve") marcar3D(); });
   const elegirArea = (a: (typeof AREAS)[number]) => transicion(() => {
-    setArea(a); setVista(a.vistas[0]); if (a.vistas[0] === "relieve") setCon3D(true);
+    setArea(a); setVista(a.vistas[0]); if (a.vistas[0] === "relieve") marcar3D();
   });
 
   return (
     <div className="app">
-      <Cabecera d={d} ayuda={() => setGuia(true)} />
+      <Cabecera d={d} ayuda={abrirGuia} />
       <nav className="areas" aria-label="Áreas del banco" data-guia="areas">
         {AREAS.map((a) => (
           <button key={a.nombre} type="button" aria-pressed={a === area} onClick={() => elegirArea(a)}>{a.nombre}</button>
@@ -116,7 +118,7 @@ export default function App({ d }: { d: Datos }) {
       </main>
       </div>
       <Asistente d={d} c={c} vista={vista} />
-      {guia && <Guia pasos={pasosDe(vista)} cerrar={() => setGuia(false)} />}
+      {guia && <Guia pasos={pasosDe(vista)} cerrar={cerrarGuia} />}
     </div>
   );
 }
