@@ -18,7 +18,16 @@ export type Datos = {
   historia: Record<string, number[]>;
   /** Contexto del ranking privado: 1.º puesto y corte de clasificación (10.º). */
   kaggle: { privado_primero: number; privado_decimo: number };
-  evidencia: { agosto: { pct_clientes: number; pct_demanda: number } };
+  evidencia: {
+    /** Capacidad de la prueba fuera de muestra (fracción de clientes llamados). */
+    capacidad: number;
+    /** Por mes: nivel oficial y % de la demanda captada por el modelo y por el orden perfecto (ficha 500 §363). */
+    meses: Record<string, { nivel: number; modelo: number; perfecto: number; spearman: number }>;
+    /** Error privado predicho antes de subir, por envío (registro.md). */
+    prediccion: Record<string, number>;
+    /** Regla del 3 dic: banda predicha del privado de la terna 03 + 04 + 05 y su valor real. */
+    regla: { p05: number; mediana: number; p95: number; real: number };
+  };
   procedencia: Record<string, { md5: string; commit: string }>;
 };
 
