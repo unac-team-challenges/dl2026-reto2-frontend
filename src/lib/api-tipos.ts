@@ -70,7 +70,7 @@ export interface components {
             capacidad?: number | null;
             /**
              * Escenario
-             * @description Escenario elegido, p. ej. 06.
+             * @description Escenario elegido. Acepta el número («06») o el id real («envio-06»).
              */
             escenario?: string | null;
         };
@@ -114,11 +114,36 @@ export interface components {
          * @example {
          *       "fuente": "plantilla",
          *       "intencion": "plan",
-         *       "respuesta": "Con una capacidad de 25 % llamas al 25 % de los clientes.",
+         *       "respuesta": "Con una capacidad de 25 % (escenario envio-06) llamas al 25 % de los clientes y se espera captar el 49,1 % de la demanda. Se evita molestar a 521,6 clientes sin interés esperado. Llama primero a: P16 (tasa 41 %, 120 clientes); P07 (tasa 33 %, 80 clientes).",
          *       "resultado": {
          *         "capacidad": 0.25,
+         *         "captado": 0.4909,
          *         "escenario": "envio-06",
-         *         "llamados": 0.25
+         *         "filas": [
+         *           {
+         *             "clientes_a_llamar": 120,
+         *             "parte": 1,
+         *             "paso": 1,
+         *             "perfil": "P16",
+         *             "tasa": 0.41
+         *           },
+         *           {
+         *             "clientes_a_llamar": 80,
+         *             "parte": 0.5,
+         *             "paso": 2,
+         *             "perfil": "P07",
+         *             "tasa": 0.33
+         *           },
+         *           {
+         *             "clientes_a_llamar": 0,
+         *             "parte": 0,
+         *             "paso": 3,
+         *             "perfil": "P03",
+         *             "tasa": 0.1
+         *           }
+         *         ],
+         *         "llamados": 0.25,
+         *         "no_molestados": 521.6
          *       }
          *     }
          */
