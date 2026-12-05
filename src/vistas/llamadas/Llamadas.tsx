@@ -20,7 +20,7 @@ export function Llamadas({ d, c }: { d: Datos; c: Campana }) {
   const agentes = useTween(r.agentes), ahorro = useTween(r.ahorro), dias = useTween(r.diasAgente);
   return (
     <div className="centro">
-      <section className="panel" aria-labelledby="t-centro">
+      <section className="panel" aria-labelledby="t-centro" data-guia="centro-llamadas">
         <h2 id="t-centro">Tu centro de llamadas</h2>
         <Control id="capacidad-llamadas" etiqueta="Clientes que puede llamar tu equipo" valor={c.capacidad}
           mostrar={`${pct(c.capacidad)} (${fmt(llamadas)})`} min={0.05} max={1} paso={0.05} cambiar={c.setCapacidad} />

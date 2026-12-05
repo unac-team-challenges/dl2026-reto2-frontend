@@ -143,6 +143,28 @@ test("guía: aparece en la primera visita, se salta con Esc y no vuelve", async 
   await expect(page.getByRole("dialog")).toBeVisible();
 });
 
+test("ayuda «?»: explica la pantalla activa y resalta lo que se ve", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Centro de llamadas" }).click();
+  await page.getByRole("button", { name: "Ver la guía de nuevo" }).click();
+  const guia = page.getByRole("dialog");
+  await expect(guia).toContainText("1 de 5");
+  // El primer paso es una tarjeta centrada, no la rejilla de 12 columnas de `.centro` (panel.css)
+  const caja = await guia.locator(".guia-tarjeta").boundingBox();
+  expect(caja?.width).toBeGreaterThan(300);
+  expect(Math.abs((caja?.x ?? 0) + (caja?.width ?? 0) / 2 - 720)).toBeLessThan(4);
+  await guia.getByRole("button", { name: "Siguiente" }).click();
+  await expect(guia).toContainText("Tu centro de llamadas");
+  await page.keyboard.press("Escape");
+  // En Decidir, «capacidad» también existe en el Resumen oculto: debe resaltar la copia visible
+  await page.getByRole("button", { name: "Campañas" }).click();
+  await page.getByRole("button", { name: "Ver la guía de nuevo" }).click();
+  await guia.getByRole("button", { name: "Siguiente" }).click();
+  await guia.getByRole("button", { name: "Siguiente" }).click();
+  await expect(guia).toContainText("Cuántos puedes llamar");
+  await expect.poll(async () => (await page.locator(".guia-foco").boundingBox())?.width ?? 0).toBeGreaterThan(100);
+});
+
 test("móvil: la matriz, el panel y el centro de llamadas caben sin scroll horizontal", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/");

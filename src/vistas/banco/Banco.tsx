@@ -6,7 +6,7 @@ import { fmt } from "../../formato";
 export function Banco({ d, c }: { d: Datos; c: Campana }) {
   return (
     <div className="banco">
-      <dl className="puntos">
+      <dl className="puntos" data-guia="puntos">
         <div>
           <dt>Cada mes</dt>
           <dd>Se reentrena con el corte nuevo y cada lista queda atada a su versión del código.</dd>

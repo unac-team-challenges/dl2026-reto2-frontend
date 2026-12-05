@@ -12,7 +12,7 @@ export function Meses({ d }: { d: Datos }) {
   const cap = d.evidencia.capacidad;
   const meses = Object.entries(d.evidencia.meses);
   return (
-    <section className="ev-sec">
+    <section className="ev-sec" data-guia="meses">
       <div className="ev-texto">
         <p className="ev-etiqueta">A · Fuera de muestra</p>
         <h2>El orden acierta en todos los meses; el nivel no se puede anticipar</h2>
