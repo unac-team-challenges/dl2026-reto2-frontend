@@ -123,12 +123,25 @@ test("3D y evidencia: cargan, se puede ir y volver sin errores", async ({ page }
   const pasos = page.locator(".relieve .relieve-paso");
   await expect(pasos).toHaveCount(6);
   expect((await pasos.allTextContents()).sort()).toEqual(["1", "2", "3", "4", "5", "6"]);
+  // Tocar una torre (justo debajo del turno 1) muestra su perfil, tasa y clientes
+  // El mouse sobre el lienzo detiene el vaivén lento de la cámara (en una esquina, para no tocar ninguna torre)
+  await page.locator(".relieve canvas").hover({ position: { x: 4, y: 4 } });
+  // Las torres crecen al abrir: se espera a que el turno 1 deje de moverse antes de tocar
+  const turno1 = pasos.filter({ hasText: /^1$/ });
+  let caja = await turno1.boundingBox();
+  for (let i = 0; i < 40; i++) {
+    await page.waitForTimeout(150);
+    const ahora = await turno1.boundingBox();
+    if (ahora && caja && Math.abs(ahora.y - caja.y) < 0.5 && Math.abs(ahora.x - caja.x) < 0.5) { caja = ahora; break; }
+    caja = ahora;
+  }
+  if (!caja) throw new Error("el turno 1 no tiene caja");
+  await page.mouse.click(caja.x + caja.width / 2, caja.y + caja.height + 24);
+  await expect(page.locator(".relieve .relieve-tip")).toContainText(/^P\d{2} · .* % · .* clientes$/);
   await page.getByRole("button", { name: "Riesgos" }).click();
   await expect(page.getByRole("heading", { name: "Lo que predijimos y lo que pasó" })).toBeVisible();
-  // El respaldo largo va plegado: la tabla de envíos aparece al abrir «Ver detalle»
-  await expect(page.getByText("Los envíos reales")).toBeHidden();
-  await page.getByText("Ver detalle").last().click();
-  await expect(page.getByText("Los envíos reales")).toBeVisible();
+  // «Cómo lo sabemos» ya no trae el resultado en Kaggle ni la tabla de envíos
+  await expect(page.getByText("C · Resultado en Kaggle")).toBeHidden();
   await page.getByRole("button", { name: "Campañas" }).click();
   await page.getByRole("tab", { name: "Explorar en 3D" }).click();
   await expect(page.locator(".relieve canvas")).toBeVisible();
