@@ -34,7 +34,6 @@ export default function Relieve3D({ d, c, activo }: { d: Datos; c: Campana; acti
 
   return (
     <section className="relieve" aria-labelledby="t-relieve">
-      <p className="rel-etiqueta" aria-hidden="true">02 · Explorar en 3D</p>
       <h2 id="t-relieve" className="sr">Relieve 3D de la matriz de perfiles</h2>
       <div className="rel-fig">
         <SelectorMes meses={meses} a={a} />
@@ -58,9 +57,7 @@ export default function Relieve3D({ d, c, activo }: { d: Datos; c: Campana; acti
       <div className="rel-texto">
         <Leyenda lo={lo} max={max} />
         <p className="relieve-nota">
-          Altura y tono = tasa del mes elegido (misma escala para todos los meses). En octubre, el plano de color es el
-          corte del plan: lo que asoma por encima es a quién llamar, con su turno, y sube o baja con la capacidad.
-          Arrastra para girar; acerca con la rueda o pellizcando.
+          Altura = tasa del mes, en la misma escala para todos. Arrastra para girar.
         </p>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { molestias, molestiasAzar } from "../../analisis";
 import type { Datos } from "../../datos";
 import { pct } from "../../formato";
+import { Detalle } from "./Detalle";
 import { Figura } from "./Figura";
 import { GraficoMeses } from "./GraficoMeses";
 
@@ -15,11 +16,7 @@ export function Meses({ d }: { d: Datos }) {
       <div className="ev-texto">
         <p className="ev-etiqueta">A · Fuera de muestra</p>
         <h2>El orden acierta en todos los meses; el nivel no se puede anticipar</h2>
-        <p>
-          Cada mes se predijo con el modelo entrenado <strong>sin ver ese mes</strong>. Llamando al {pct(cap)} de los
-          clientes, la lista del modelo queda a 0.4 puntos o menos de la lista perfecta, julio incluido. Lo que salta
-          de un mes a otro es la tasa media: por eso los créditos se dan como rango.
-        </p>
+        <p>Llamando al {pct(cap)}, la lista queda a 0.4 puntos o menos de la perfecta, mes a mes.</p>
       </div>
       <div className="ev-lado">
         <Figura n={1} titulo={`Demanda captada al llamar al ${pct(cap)} de los clientes, con el mes sin verlo`}
@@ -28,6 +25,12 @@ export function Meses({ d }: { d: Datos }) {
         </Figura>
       </div>
       <div className="ev-ancho">
+        <Detalle>
+        <p className="ev-mas">
+          Cada mes se predijo con el modelo entrenado <strong>sin ver ese mes</strong>. Llamando al {pct(cap)} de los
+          clientes, la lista del modelo queda a 0.4 puntos o menos de la lista perfecta, julio incluido. Lo que salta
+          de un mes a otro es la tasa media: por eso los créditos se dan como rango.
+        </p>
         <Figura n={1} tipo="Tabla" titulo="Los mismos cuatro meses, con la molestia por crédito"
           pie={<>Fuente: {FUENTE} Última columna: llamadas a quien no quería el crédito por cada crédito colocado.</>}>
           <div className="tabla"><table>
@@ -52,6 +55,7 @@ export function Meses({ d }: { d: Datos }) {
             </tbody>
           </table></div>
         </Figura>
+        </Detalle>
       </div>
     </section>
   );

@@ -47,8 +47,7 @@ export function Resumen({ d, c, activo }: { d: Datos; c: Campana; activo: boolea
         </div>
         <Curva d={d} c={c} />
         <p className="pie-figura">
-          El área sombreada es lo que aporta el modelo. Probado en mayo, junio y agosto sin ver cada mes, se equivoca{" "}
-          {(100 * lb.modelo).toFixed(1)} puntos por perfil; repetir la tasa histórica, {(100 * lb.historica).toFixed(1)}.
+          El área sombreada es lo que aporta el modelo.
         </p>
       </section>
 
@@ -68,13 +67,11 @@ export function Resumen({ d, c, activo }: { d: Datos; c: Campana; activo: boolea
           </li>
           <li>
             <h3>Ofréceles traer su deuda</h3>
-            <p>El {pct(afuera)} de ellos tiene más de la mitad de su deuda en otros bancos: la oferta es comprar esa
-              deuda, no prestarles más encima.</p>
+            <p>El {pct(afuera)} tiene más de la mitad de su deuda en otros bancos.</p>
           </li>
           <li>
             <h3>Pruébalo con la mitad antes de escalar</h3>
-            <p>Llama a la mitad de la lista y deja la otra sin llamar. Si en un mes los llamados toman más créditos
-              aquí, la campaña se amplía; si no, se corrige.</p>
+            <p>Llama a la mitad de la lista; si en un mes toman más créditos, amplía.</p>
           </li>
         </ol>
       </section>
@@ -85,8 +82,7 @@ export function Resumen({ d, c, activo }: { d: Datos; c: Campana; activo: boolea
           <FiguraRelieve d={d} c={c} activo={activo} />
         </Suspense>
         <p className="pie-figura">
-          Altura y tono = probabilidad de cada perfil en octubre. El plano de color es el corte del plan: sube o baja con
-          los clientes que puede llamar tu equipo. Arrastra para girar.
+          Altura = probabilidad en octubre. Arrastra para girar.
         </p>
       </section>
     </div>

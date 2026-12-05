@@ -14,11 +14,10 @@ export function Kpis({ c }: { c: Campana }) {
         <div>
           <dt>Créditos que capta tu plan</dt>
           <dd>≈ {fmt(creditos)}</dd>
-          <dd className="rango">de ≈ {fmt(demanda)} en toda la cartera (entre {fmt(c.rango[0])} y {fmt(c.rango[1])} si
-            octubre se parece a mayo–agosto)</dd>
+          <dd className="rango">rango {fmt(c.rango[0])}–{fmt(c.rango[1])}, de ≈ {fmt(demanda)} en la cartera</dd>
         </div>
         <div>
-          <dt>Llamadas a quien no quería crédito, por cada crédito colocado</dt>
+          <dt>Llamadas sin interés por cada crédito</dt>
           <dd className="nuestro">{molestias.toFixed(1)}</dd>
           <dd className="rango">frente a {c.molestiasAzar.toFixed(1)} al azar</dd>
         </div>

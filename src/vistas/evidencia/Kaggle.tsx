@@ -1,4 +1,5 @@
 import type { Datos } from "../../datos";
+import { Detalle } from "./Detalle";
 import { Figura } from "./Figura";
 
 const f6 = (x: number) => x.toFixed(6);
@@ -22,15 +23,6 @@ export function Kaggle({ d }: { d: Datos }) {
       <div className="ev-texto">
         <p className="ev-etiqueta">C · Resultado en Kaggle</p>
         <h2>Lo que dijo Kaggle: el centro del modelo sí clasificaba; los finales que marcamos, no</h2>
-        <p className="ev-lead">
-          Con los tres finales marcados ({listaFinales}) quedamos {PUESTO_FINALES}.º; el mejor, el {num(kMejor)}, sacó{" "}
-          {f6(mejor.mae_privado)} y el corte del 10.º era {f6(corte)}. El centro del modelo ({num(d.por_defecto)}), que
-          no marcamos, sacó {f6(centro.mae_privado)}{centro.mae_privado < primero && " y habría sido 1.º"}.
-        </p>
-        <p>
-          El ranking público usaba solo 6 perfiles y engañaba: nuestro mejor público fue de los peores en privado. El {num(d.por_defecto)} era el
-          centro del modelo desde el 3 dic (tag envio-06), pero no lo marcamos como final: elegimos cubrir escenarios.
-        </p>
       </div>
       <div className="ev-lado ev-cifras">
         <div className="ev-cifra">
@@ -47,6 +39,11 @@ export function Kaggle({ d }: { d: Datos }) {
         </div>
       </div>
       <div className="ev-ancho">
+        <Detalle>
+        <p className="ev-mas">
+          El ranking público usaba solo 6 perfiles y engañaba: nuestro mejor público fue de los peores en privado. El {num(d.por_defecto)} era el
+          centro del modelo desde el 3 dic (tag envio-06), pero no lo marcamos como final: elegimos cubrir escenarios.
+        </p>
         <Figura n={2} tipo="Tabla" titulo="Los envíos reales: error menor = mejor"
           pie={<>Fuente: envios/registro.md, «Resultado privado». Resaltados: mejor que el 1.º del reto. Clasificaban a la
             final los de {f6(corte)} o menos. La app reproduce cada envío con error ≤ 0.000001.</>}>
@@ -68,6 +65,7 @@ export function Kaggle({ d }: { d: Datos }) {
             </tbody>
           </table></div>
         </Figura>
+        </Detalle>
       </div>
     </section>
   );

@@ -24,16 +24,13 @@ export function Cabecera({ d, ayuda }: Props) {
 }
 
 /** Titular de la pantalla: una conclusión, con la etiqueta de área y pantalla encima. */
-export function Titular({ kicker }: { kicker: string }) {
+export function Titular({ kicker, titulo, portada }: { kicker: string; titulo: string; portada: boolean }) {
   return (
       <div className="titular">
         <p className="etiqueta">{kicker}</p>
-        <h1>Llama primero a quien ya avanzó sus cuotas y tiene su deuda en otros bancos</h1>
-        <p className="bajada">
-          Para cada uno de los 20 perfiles de clientes, la probabilidad de que tomen un crédito de consumo en octubre,
-          en cualquier entidad. Di cuántos clientes puede llamar tu equipo: el plan marca a quién llamar, en qué
-          orden y qué tan segura es la lista.
-        </p>
+        <h1>{titulo}</h1>
+        {portada && <p className="bajada">20 perfiles de clientes, ordenados por su probabilidad de tomar un crédito
+          de consumo en octubre. Mueve cuántos puede llamar tu equipo y el plan se rehace.</p>}
       </div>
   );
 }
