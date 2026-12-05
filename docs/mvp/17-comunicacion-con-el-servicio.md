@@ -1,6 +1,6 @@
 # 17 · Alcance solo web y comunicación con el servicio
 
-> **5 dic 2026.** Decisión del humano: el alcance baja a la versión web. Tauri queda en segundo plano y la CLI/MCP no entran por ahora. Issue #31.
+> **5 dic 2026.** Decisión del humano: el alcance baja a la versión web. Tauri queda en segundo plano y la CLI/MCP no entran por ahora (N10). **Mismo día:** el servicio solo ofrece dos rutas, `/salud` y `/chat` (N11). Issues #31 y #38.
 
 ## Alcance
 
@@ -14,11 +14,12 @@ Sin Tauri no hace falta sidecar de Python, CI de Windows ni tocar la CSP de `tau
 
 ## Cómo se comunican
 
-El frontend habla con el servicio FastAPI del backend por HTTP y JSON, solo en la máquina local.
+El frontend habla con el servicio FastAPI del backend por HTTP y JSON, solo en la máquina local, y **solo para el asistente**.
 
 ```text
 Navegador (127.0.0.1:5173 dev · 127.0.0.1:4173 preview)
-        │  fetch · JSON
+  · nucleo.ts + datos.json: plan, perfiles, escenarios, historia y evidencia (sin red)
+        │  fetch · JSON: solo /salud y /chat
         ▼
 Servicio FastAPI  127.0.0.1:8000  /api/v1
         │ lee                       │ solo para el chat
@@ -26,50 +27,204 @@ Servicio FastAPI  127.0.0.1:8000  /api/v1
 frontend/public/datos.json       Ollama (127.0.0.1:11434)
 ```
 
+- **Quién calcula qué:** plan, perfiles, escenarios, historia y evidencia **no se piden al servicio**: los calcula `src/nucleo.ts` con `datos.json`. El servicio los calcula por su cuenta, con la misma fórmula, solo para responder en el chat.
 - El servicio escucha solo en `127.0.0.1`. Es para una persona.
 - El contrato es `backend/servicio/openapi.json`, versionado en git. Una prueba del backend falla si la app cambia y el archivo no.
-- CORS permite solo `http://127.0.0.1:5173`, `http://127.0.0.1:4173`, `tauri://localhost` y `http://tauri.localhost`. Usa `127.0.0.1`, no `localhost`: `localhost` no está en la lista.
-- Diseño completo: `backend/docs/superpowers/specs/2026-12-05-servicio-fastapi-arquitectura-design.md`.
+- Si el servicio o Ollama fallan, la web sigue con `respuestas.ts`. Sin servicio no se pierde ninguna pantalla.
+- Diseño: `backend/docs/superpowers/specs/2026-12-05-servicio-fastapi-arquitectura-design.md` (estructura y contrato) y `2026-12-05-python-llm-local-design.md` (chat, intenciones y candado de cifras).
 
 ## Rutas (prefijo `/api/v1`)
 
-| Método y ruta | Qué devuelve |
+| Método y ruta | `operation_id` | Para qué |
+|---|---|---|
+| `GET /salud` | `obtener_salud` | Si el servicio, los datos y Ollama están encendidos |
+| `POST /chat` | `enviar_chat` | Preguntar al asistente |
+
+No hay más. Cualquier otra ruta (`/plan`, `/perfiles/{perfil}`, `/escenarios`, `/historia/{perfil}`, `/evidencia`) responde 404 con `{"detalle": "Not Found", "codigo": "http_404"}`. Un cliente que las llame está mal escrito: esos datos salen de `nucleo.ts`.
+
+### `GET /salud`
+
+Siempre responde 200: no falla si faltan los datos ni si Ollama está apagado.
+
+```json
+{ "servicio": "ok", "datos": true, "ollama": false }
+```
+
+| Campo | Significa |
 |---|---|
-| `GET /salud` | Estado del servicio, de los datos y de Ollama |
-| `GET /plan?capacidad=&escenario=` | Plan de llamadas. `capacidad` es una fracción de 0 a 1, igual que en `nucleo.ts` |
-| `GET /perfiles/{perfil}` | Tasa, posición, clientes, forma e historia del perfil |
-| `GET /escenarios` | Escenarios con nivel, gamma y errores |
-| `GET /historia/{perfil}` | Tasa real por mes |
-| `GET /evidencia` | Evidencia de «cómo lo sabemos» |
-| `POST /chat` | Entrada `{mensaje, historial (máx. 4 turnos), controles}`. Salida `{respuesta, intencion, fuente: "llm"\|"plantilla", resultado}` |
+| `servicio` | `"ok"` si el proceso responde |
+| `datos` | `true` si `datos.json` se cargó y es válido (versión 1) |
+| `ollama` | `true` si el modelo local responde. **Hoy siempre `false`**: la sonda a Ollama todavía no está conectada en `/salud` |
 
-Códigos: 200, 404 (perfil o escenario), 422 (validación), 503 (datos no cargados). El cuerpo de error es `RespuestaError`.
+### `POST /chat`
 
-## Estado actual
+Cuerpo (`Content-Type: application/json`):
 
-- **Backend:** solo existe `GET /salud`, y devuelve valores fijos. El resto de las rutas está en el diseño y falta construirlo.
-- **Frontend:** todavía no llama al servicio. `src/datos.ts` hace `fetch("./datos.json")` y `src/asistente/respuestas.ts` responde en local.
+```json
+{
+  "mensaje": "¿A quién llamo primero con el 25 %?",
+  "historial": [{ "rol": "usuario", "texto": "hola" }],
+  "controles": { "capacidad": 0.25, "escenario": "envio-06" }
+}
+```
 
-## Pendiente en el frontend
+| Campo | Tipo y límite |
+|---|---|
+| `mensaje` | Texto de 1 a 500 caracteres, no solo espacios |
+| `historial` | Hasta **4 turnos** `{rol: "usuario" \| "asistente", texto (máx. 500)}`. Solo da contexto: nunca decide una cifra. Opcional |
+| `controles.capacidad` | **Fracción de 0 a 1** (`0.25` es 25 %), igual que en `nucleo.ts`. Nunca un porcentaje: `25` da 422. `null` si no hay |
+| `controles.escenario` | Id real del escenario, por ejemplo `envio-06`. `null` si no hay. Si el mensaje no dice capacidad o escenario, el servicio usa estos |
 
-1. Generar tipos desde `openapi.json` con `openapi-typescript`.
-2. Cliente `fetch` fino con la URL base configurable.
-3. Conectar `Asistente.tsx` a `POST /chat`.
-4. Alternativa si el servicio está apagado: seguir con `datos.json` y con las respuestas locales. La web no debe romperse sin servicio.
+Respuesta 200:
+
+```json
+{
+  "respuesta": "Con una capacidad de 25 % (escenario envio-06) llamas al 25 % de los clientes y captas el 50,8 % de la demanda. Se evita molestar a 62,7 clientes sin interés esperado. Llama primero a: P01 (tasa 70,4 %, 10 clientes); P02 (tasa 37,8 %, 15 clientes).",
+  "intencion": "plan",
+  "fuente": "plantilla",
+  "resultado": {
+    "escenario": "envio-06",
+    "capacidad": 0.25,
+    "captado": 0.5083,
+    "llamados": 0.25,
+    "no_molestados": 62.7,
+    "filas": [
+      { "paso": 1, "perfil": "P01", "parte": 1.0, "tasa": 0.7044, "clientes_a_llamar": 10 },
+      { "paso": 2, "perfil": "P02", "parte": 0.75, "tasa": 0.3775, "clientes_a_llamar": 15 }
+    ]
+  }
+}
+```
+
+> Las cifras de este ejemplo salen de los datos de prueba del backend (4 perfiles), no de `datos.json` real; la forma sí es la real. En el ejemplo, `filas` se recortó a dos.
+
+| Campo | Significa |
+|---|---|
+| `respuesta` | Texto en español para mostrar tal cual. Los porcentajes ya vienen formateados («25 %», coma decimal) |
+| `intencion` | Una de la lista cerrada: `plan`, `perfil`, `escenarios`, `historia`, `evidencia`, `ayuda`, `fuera_de_alcance` |
+| `fuente` | `"llm"` si el texto lo redactó el modelo y pasó el candado de cifras. `"plantilla"` si no hubo modelo, falló o inventó una cifra: entonces el texto es fijo |
+| `resultado` | Lo que respalda las cifras del texto. Su forma depende de la intención. `null` en `ayuda`, `fuera_de_alcance` y cuando falta un dato |
+
+**Candado de cifras:** toda cifra del texto sale de una función de `consulta.py`. Si el texto del modelo trae una cifra que no está en el resultado, el servicio lo descarta y responde con la plantilla (`fuente: "plantilla"`). El frontend no necesita revisar cifras, pero tampoco debe recalcular ni «corregir» el texto.
+
+**Lo que no es un error.** Una pregunta fuera de alcance, sin capacidad o sin perfil responde **200** con una frase fija:
+
+```json
+{
+  "respuesta": "¿Con qué capacidad quieres el plan? Dime un porcentaje de clientes entre 0 y 100 %, por ejemplo «plan al 25 %».",
+  "intencion": "plan",
+  "fuente": "plantilla",
+  "resultado": null
+}
+```
+
+### Errores
+
+El cuerpo de todo error es `RespuestaError`: `{ "detalle": "...", "codigo": "..." }`. `detalle` es legible; `codigo` es estable y es el que debe leer el código.
+
+| Estado | `codigo` | Cuándo | Ejemplo de `detalle` |
+|---|---|---|---|
+| 422 | `validacion` | Mensaje vacío o de más de 500 caracteres, historial de más de 4 turnos, `capacidad` fuera de 0–1, rol desconocido | `mensaje: String should have at most 500 characters` |
+| 503 | `datos_no_disponibles` | `datos.json` no existe o no es válido. Aplica a `/chat`; `/salud` responde 200 con `datos: false` | `No se encontró datos.json: genéralo con mvp/exportar.py.` |
+| 404, 405… | `http_<estado>` | Ruta o método que no existen | `Not Found` |
+
+El servicio nunca devuelve en `detalle` el texto del `mensaje`.
+
+## Tipos desde el contrato
+
+Comando propuesto, **para ejecutar cuando llegue `openapi.json`** (parte 6 del backend; hoy no existe el archivo):
+
+```bash
+# desde la raíz del frontend, con el repo backend clonado al lado
+npx openapi-typescript ../backend/servicio/openapi.json -o src/api/servicio.d.ts
+```
+
+- `openapi-typescript` va como dependencia de desarrollo con versión fija, como el resto de `package.json`.
+- `src/api/servicio.d.ts` se versiona. Cuando cambie `openapi.json`, se regenera y el diff del `.d.ts` muestra qué cambió en el contrato.
+- Los tipos salen del archivo, no de memoria: no se escriben a mano los cuerpos de `/chat`.
+
+## Cómo sondear `/salud` y caer a `respuestas.ts`
+
+`src/asistente/respuestas.ts` responde preguntas fijas por pantalla (`PREGUNTAS`) con cifras que la app ya calculó. No entiende texto libre. Es la alternativa y también la base de las plantillas del servicio. Propuesta de flujo (a medir y ajustar al implementarlo):
+
+1. Al abrir el asistente, `GET /api/v1/salud` con un tiempo máximo corto (2 s).
+2. Si responde 200 con `servicio: "ok"` y `datos: true`, se habilita el texto libre y se envía a `/chat`. `ollama: false` no impide usarlo: el servicio contesta con plantillas.
+3. Si falla la red, el tiempo se agota o `datos` es `false`, el asistente se queda con los botones de `respuestas.ts` y muestra «IA no disponible» con la guía para arrancar el servicio ([Cómo correrlo en local](#cómo-correrlo-en-local)).
+4. Si `/chat` falla a mitad de camino (red, tiempo agotado, 503 o 5xx), esa pregunta se responde con `respuestas.ts` si hay una equivalente; si no, se muestra el mismo aviso. No se reintenta en bucle. Un 422 es un error del cliente: no debería ocurrir si se respetan los límites de abajo.
+5. El tiempo máximo de `/chat` con Ollama real no está medido (M5 en [`09`](09-decisiones.md)): se fija después de medirlo en la laptop de la demo.
+
+Nada de esto cambia lo que la web calcula sola: `nucleo.ts` y `datos.json` no dependen del servicio.
+
+## CSP y CORS
+
+**CSP.** Hoy `index.html` no define CSP y la de `src-tauri/tauri.conf.json` tiene `connect-src 'self' ipc: http://ipc.localhost`. Cuando entre el cliente del asistente:
+
+- `connect-src` suma `http://127.0.0.1:8000` **solo en los builds con IA**. El build público (Vercel, si D5 lo permite) no lo suma: no debe poder llamar al servicio.
+- El puerto de la CSP y la URL base del cliente cambian juntos si se usa `DL_PUERTO`.
+- Tauri está en segundo plano: `tauri.conf.json` no se toca por ahora.
+
+**CORS.** El servicio permite solo estos orígenes, y solo los métodos `GET` y `POST` y la cabecera `Content-Type`:
+
+- `http://127.0.0.1:5173`
+- `http://127.0.0.1:4173`
+- `tauri://localhost`
+- `http://tauri.localhost`
+
+Consecuencias para el frontend:
+
+- Abre la web con `127.0.0.1`, no con `localhost`: `http://localhost:5173` no está en la lista y el navegador bloquea las llamadas (el servicio responde 400 al preflight). Con `pnpm preview --host 127.0.0.1` el servidor queda en esa dirección.
+- No envíes otras cabeceras (`Authorization`, `X-...`): el preflight las rechaza.
+- `fetch` con `Content-Type: application/json` hace preflight; es lo esperado.
+- `X-Request-ID` viaja en cada respuesta y sirve para ligar un error con el log del servicio.
 
 ## Cómo correrlo en local
 
 ```bash
 # servicio (desde backend/servicio)
-uv run python -m app.main            # http://127.0.0.1:8000/docs
+cd backend/servicio && uv run python -m app.main   # http://127.0.0.1:8000/docs
 
 # web (desde frontend)
-pnpm build && pnpm preview           # http://127.0.0.1:4173
+pnpm build && pnpm preview --host 127.0.0.1        # http://127.0.0.1:4173
 ```
 
-El puerto del servicio se cambia con `DL_PUERTO`. La ruta de los datos, con `DL_DATOS_PATH`.
+- **Nunca** arranques el servicio con `uvicorn --host ...`: `app.main` fija `127.0.0.1` y rechaza otro valor. Con `uvicorn --host 0.0.0.0` el servicio quedaría abierto a toda la red.
+- Variables de entorno (prefijo `DL_`): `DL_PUERTO` (por defecto 8000), `DL_DATOS_PATH` (por defecto `frontend/public/datos.json` junto a `backend/`; si la carpeta del frontend se llama distinto, hay que fijarla), `DL_MODELO_OLLAMA` (por defecto `qwen3:0.6b`), `DL_OLLAMA_URL` (por defecto `http://127.0.0.1:11434`).
+- Si cambias `datos.json`, reinicia el servicio: lo lee al arrancar y no lo relee una vez cargado.
+- Sin `datos.json` el servicio arranca igual: `/salud` dice `datos: false` y `/chat` da 503 hasta que el archivo aparezca.
+
+## Reglas que el frontend debe respetar
+
+1. **No enviar datos de la competencia en `mensaje`.** Ni filas de clientes ni tablas de `datos.json`. El mensaje es la pregunta de la persona y nada más ([`07`](07-buenas-practicas.md), ficha 700).
+2. **`mensaje` de 1 a 500 caracteres.** Se corta o se avisa en la caja de texto; no se manda y se espera el 422.
+3. **`historial` de 4 turnos como máximo**, y cada `texto` de 500 caracteres como máximo. Se envían los últimos 4. El historial vive solo en memoria del navegador: no se guarda.
+4. **`controles.capacidad` es una fracción de 0 a 1**, la misma que usa `nucleo.ts`. Nunca `25`.
+5. **`controles.escenario` es un id real** de `datos.json`, como `envio-06`.
+6. **Solo `Content-Type: application/json`** y solo desde un origen de la lista de CORS.
+7. **Mostrar `respuesta` tal cual.** No recalcular, no reformatear cifras ni completarlas con las del frontend.
+8. **La web no se rompe sin servicio.** Todo lo demás sigue con `nucleo.ts` y `datos.json`.
+
+## Estado actual (5 dic)
+
+- **Backend:** en `develop` están el dominio de cálculo, `/salud` y la carga de datos (parte 3, #18). `POST /chat` está en revisión (partes 4 y 5, PR #24 y #27). `openapi.json` llega en la parte 6. Los ejemplos de arriba se generaron corriendo la rama de esas partes con los datos de prueba del backend y un modelo falso; cuando se fusionen, hay que volver a revisarlos contra el `openapi.json`.
+- **Frontend:** todavía no llama al servicio. `src/datos.ts` hace `fetch("./datos.json")` y `src/asistente/respuestas.ts` responde en local.
+
+## Pendiente en el frontend
+
+1. Generar tipos desde `openapi.json` (comando de arriba).
+2. Cliente `fetch` fino con la URL base configurable, que solo conozca `/salud` y `/chat`.
+3. Sondeo de `/salud` y conexión de `Asistente.tsx` a `POST /chat`.
+4. Alternativa si el servicio está apagado: seguir con `datos.json` y con las respuestas locales. La web no debe romperse sin servicio.
+5. Sumar `http://127.0.0.1:8000` a `connect-src` solo en los builds con IA.
 
 ## Decisiones abiertas
 
 - Si el frontend se publica en Vercel (D5, N5), el navegador tendría que llamar a `127.0.0.1` desde una página `https`. Hoy la demo es solo local, así que no se resuelve.
 - N9: el servicio se arranca por separado. El instalador todo en uno queda para después, junto con Tauri.
+- Cómo se activa el build con IA: el diseño del backend propone la bandera `VITE_LLM=si`. Sin implementar ni decidir en el frontend.
+
+## Sin verificar
+
+- Que `ollama` pase a `true` cuando Ollama responda: hoy `/salud` devuelve siempre `false`.
+- `/chat` con Ollama y Qwen3 0.6B reales: los ejemplos son de plantilla, con modelo falso. Ni el tiempo de respuesta ni un ejemplo con `fuente: "llm"` están medidos.
+- El comando de `openapi-typescript`: el archivo todavía no existe.
+- Con Ollama encendido pero sin el modelo descargado, el servicio respondió `fuera_de_alcance` a «plan al 25 %» en vez de usar el clasificador por palabras clave. Es un hallazgo del backend, por revisar con ellos.

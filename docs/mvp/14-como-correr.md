@@ -16,7 +16,7 @@ Rama `feat/48-mvp-web`. Todo corre sin internet una vez instaladas las dependenc
 ```bash
 cd mvp/app
 pnpm install
-pnpm build && pnpm preview            # http://localhost:4173
+pnpm build && pnpm preview --host 127.0.0.1   # http://127.0.0.1:4173
 pnpm dev                              # desarrollo, con recarga
 ```
 

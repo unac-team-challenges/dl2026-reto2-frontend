@@ -32,7 +32,7 @@ Cada archivo cabe en una lectura. Abre solo el que necesites.
 | [`12-caso-real.md`](12-caso-real.md) | El caso de octubre de 2025, qué se contrasta y la relación con el jurado |
 | [`13-mejoras-semifinal.md`](13-mejoras-semifinal.md) | Mejoras para la semifinal: «a quién» seguro, molestias por crédito, predicho frente a real |
 | [`14-como-correr.md`](14-como-correr.md) | Cómo correr y probar la web, Tauri, la CLI y el MCP |
-| [`17-comunicacion-con-el-servicio.md`](17-comunicacion-con-el-servicio.md) | Alcance solo web y cómo el frontend habla con el servicio FastAPI local |
+| [`17-comunicacion-con-el-servicio.md`](17-comunicacion-con-el-servicio.md) | Alcance solo web y contrato con el servicio FastAPI local (`/salud` y `/chat`): cuerpos, errores, tipos, CSP y CORS |
 | [`../pitch/README.md`](../pitch/README.md) | Plan del pitch: apertura con la llamada, guion de 7 minutos, jurado y material visual |
 
 ## Reglas para quien lea o edite
