@@ -1,0 +1,76 @@
+.tablero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 36px; align-items: start; }
+@media (max-width: 900px) { .tablero { grid-template-columns: 1fr; } }
+
+/* Matriz: cada celda es un botón que lleva a su fila de la lista. */
+.matriz { display: grid; grid-template-columns: 104px repeat(5, minmax(0, 1fr)); gap: 6px; }
+.matriz .cab { font-size: 13px; color: var(--suave); align-self: end; padding: 0 4px 4px; line-height: 1.25; }
+.matriz .esquina { font-size: 12px; }
+.matriz .fila { font-size: 13px; color: var(--suave); align-self: center; line-height: 1.25; }
+.celda { position: relative; aspect-ratio: 1 / 0.82; border: 0; border-radius: 8px; padding: 10px; text-align: left;
+         display: flex; flex-direction: column; justify-content: space-between;
+         outline: 3px solid transparent; outline-offset: -3px;
+         transition: background-color .45s var(--curva), color .45s, outline-color .25s, transform .2s var(--curva),
+                     box-shadow .2s; }
+.celda:hover, .celda.foco { transform: translateY(-2px); box-shadow: 0 6px 14px -8px var(--sombra); }
+.celda:focus-visible { outline: 3px solid var(--tinta); }
+.celda .id { font-size: 12px; opacity: .78; }
+.celda .tasa { font-size: clamp(15px, 2.3vw, 27px); font-weight: 650; line-height: 1; white-space: nowrap; }
+.celda .tasa small { font-size: .55em; font-weight: 550; margin-left: 1px; }
+.celda.llamada { outline-color: var(--llamar); }
+.celda .orden { position: absolute; top: 8px; right: 8px; min-width: 24px; height: 24px; border-radius: 12px;
+                background: var(--llamar); color: var(--tinta); font-size: 13px; font-weight: 700;
+                display: flex; align-items: center; justify-content: center; padding: 0 6px;
+                animation: aparece .38s var(--curva) both; animation-delay: calc(var(--paso) * 70ms); }
+/* La única animación sin pedirla: las insignias se encienden en el orden de llamada. */
+@keyframes aparece { from { opacity: 0; transform: scale(.4); } 60% { transform: scale(1.15); } }
+.ejes { display: flex; justify-content: space-between; font-size: 13px; color: var(--suave); margin: 10px 0 0 110px; }
+
+/* Panel fijo al hacer scroll en escritorio: los controles siguen a la vista mientras se lee la lista. */
+.panel { background: var(--blanco); border: 1px solid var(--linea); border-radius: 12px; padding: 22px; }
+@media (min-width: 901px) { .panel { position: sticky; top: calc(var(--cab-alto) + 16px); } }
+.panel h2 { font-size: 18px; font-weight: 600; margin: 0 0 14px; }
+.control { margin: 0 0 16px; }
+.control label { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 6px; }
+.control output { font-weight: 650; }
+input[type=range] { width: 100%; accent-color: var(--hondo); height: 24px; margin: 0; cursor: pointer; }
+.resultado { border-top: 1px solid var(--linea); padding-top: 14px; }
+.resultado .grande { color: var(--hondo); font-size: 44px; font-weight: 650; line-height: 1; letter-spacing: -0.02em; margin: 0; }
+.resultado > p { margin: 6px 0 0; color: var(--suave); font-size: 14px; }
+.resultado strong { color: var(--tinta); }
+.kpis { display: grid; gap: 12px; margin: 16px 0 0; }
+.kpis dt { font-size: 13px; color: var(--suave); }
+.kpis dd { margin: 2px 0 0; font-size: 22px; font-weight: 600; }
+.kpis dd.rango, .kpis .azar { font-size: 13px; font-weight: 400; color: var(--suave); }
+.kpis .nuestro { color: var(--hondo); }
+
+.robustez { margin: 16px 0 0; padding: 12px 14px; background: var(--frio); border-radius: 8px; font-size: 14px; }
+.robustez p { margin: 0; }
+.robustez .sello { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--hondo); margin: 0 0 4px; }
+.robustez svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+
+.ajustes { margin: 16px 0 0; border-top: 1px solid var(--linea); padding-top: 12px; }
+.ajustes summary { cursor: pointer; font-size: 14px; color: var(--suave); list-style: none; display: flex; gap: 8px; }
+.ajustes summary::before { content: "›"; transition: transform .2s var(--curva); display: inline-block; }
+.ajustes[open] summary::before { transform: rotate(90deg); }
+.ajustes[open] > :not(summary) { animation: entrar .28s var(--curva) both; }
+.escenarios { border: 0; padding: 0; margin: 12px 0 16px; }
+.escenarios legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 4px; }
+.escenarios .grupo { border: 0; padding: 0; margin: 10px 0 0; }
+.escenarios .grupo legend { font-size: 12px; color: var(--suave); padding: 0; margin: 0 0 2px; }
+.opcion { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 6px 8px; border-radius: 6px;
+          cursor: pointer; font-size: 14px; transition: background-color .2s; }
+.opcion:hover { background: var(--papel); }
+.opcion:has(input:checked) { background: var(--frio); }
+.opcion input { accent-color: var(--hondo); margin: 3px 0 0; }
+.opcion small { grid-column: 2; color: var(--suave); font-size: 12px; }
+.recomendado { font-size: 11px; font-weight: 600; color: var(--hondo); margin-left: 8px; }
+
+.lista { margin-top: 48px; }
+.lista h2 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.lista > p { color: var(--suave); margin: 0 0 14px; font-size: 14px; max-width: 70ch; }
+.lista tbody tr { transition: background-color .2s; }
+.lista tr.foco td { background: var(--llamar-suave); }
+.lista tr.fuera td { color: var(--tenue); }
+.lista tr.llamada .barra i { background: var(--llamar); }
+.mas { margin-top: 12px; background: none; color: var(--hondo); border-color: transparent; padding-left: 0; }
+.mas:hover { text-decoration: underline; }

@@ -7,12 +7,13 @@
 | # | Pregunta | Estado | Qué se decidió o se recomienda |
 |---|---|---|---|
 | D1 | ¿Qué stack? | **Tomada** | React 19 + three.js (o algo parecido), con Vite y TypeScript ([`05-stack.md`](05-stack.md)) |
-| D2 | ¿Dónde entra Rust? | Recomendación nueva, **falta el OK** | Un núcleo en Rust compartido por web (WASM), escritorio, terminal y MCP. Se justifica por tener las mismas cifras en todas partes, no por velocidad ([`11-tres-versiones.md`](11-tres-versiones.md)) |
+| D2 | ¿Dónde entra Rust? | **Tomada (4 dic, noche)** | Un núcleo en Rust compartido por web (WASM), escritorio, terminal y MCP. Se justifica por tener las mismas cifras en todas partes, no por velocidad ([`11-tres-versiones.md`](11-tres-versiones.md)) |
 | D3 | ¿Escritorio? | **Tomada** | Web en Vercel más una versión descargable para Linux y Windows: Tauri 2 y un binario de terminal con servidor MCP para personas y agentes ([`11`](11-tres-versiones.md)) |
 | D4 | ¿Por perfil o por cliente? | **Tomada: por cliente** | "Llamar primero a estos clientes". Si la organización no libera octubre: backtest real en agosto (local) y clientes sintéticos en lo público ([`12-caso-real.md`](12-caso-real.md)) |
 | D5 | ¿Qué datos se publican? | **Se decide después** | Mientras tanto, solo local. Base del caso: octubre de 2025, con el 8.º retiro de AFP y las multas de Indecopi ([`12`](12-caso-real.md)) |
 | D6 | ¿IA? | **Tomada** | IA local ligera solo en la versión descargable (recomendado: Qwen3 0.6B con llama.cpp y candado de cifras). La web, sin IA |
 | D7 | ¿Capturas del MVP en el pitch? | **Tomada, ampliada** | Sí, más una apertura con una llamada simulada al celular. Plan en [`../pitch/README.md`](../pitch/README.md) |
+| D8 | ¿Qué tasas muestra el MVP? | **Tomada (4 dic, noche)** | Por defecto `envio-06`, el centro del modelo (forma 019, nivel 0.200, γ 1.00). Que el 06 es el centro consta desde el 3 dic, 21:15 (tag `envio-06`); la decisión de mostrarlo por defecto se tomó el 4 dic de noche, **después** de ver el privado. `envio-03`, `envio-05` y `envio-11` quedan como escenarios. Contrato en `mvp/exportar.py` (issue #46) |
 
 ## Decisiones nuevas (abiertas)
 
@@ -22,6 +23,8 @@
 | N2 | Modelo de IA local | Qwen3 0.6B · Qwen3 1.7B · FunctionGemma 270M | **Qwen3 0.6B**, medido en la laptop de la demo antes de fijarlo |
 | N3 | Alcance si falta tiempo | Recortar en el orden de [`11`](11-tres-versiones.md) | Web y núcleo primero, luego CLI y MCP, luego Tauri, luego IA |
 | N4 | ¿El caso usa el retiro de AFP? | Sí · Solo Indecopi | **Solo si el recuadro 8 del BCRP lo respalda.** Si no, el caso se queda con Indecopi y el resultado de Kaggle |
+| N5 | ¿Cómo llega la web a Vercel? (anotada el 5 dic, para después) | Build en GitHub Actions que sube `dist/` ya armado · Rust y `wasm-pack` instalados en el build de Vercel · Seguir solo en local | **Depende de D5.** Hoy Vercel falla por tres motivos: `vite.config.ts` corta el build sin `D5_PUBLICAR=si`, `datos.json` no está en el repo (sale de `mvp/exportar.py` con los datos locales) y la imagen de Vercel no trae Rust para `wasm-pack`. Si D5 sale que sí, lo más simple es construir en Actions y subir el resultado ya armado |
+| N6 | Descargables en GitHub Releases (anotada el 5 dic, para después) | `tauri-action` para escritorio y `cargo-dist` para la CLI y el MCP ([`08`](08-despliegue.md)) | Sin configurar. Va después de D5, porque los descargables también leen `datos.json` |
 
 ## Mediciones que faltan (antes de prometerlas)
 

@@ -1,0 +1,52 @@
+import { useRef, useState } from "react";
+import type { Campana } from "../../campana";
+import type { Datos } from "../../datos";
+import { fmt, pct } from "../../formato";
+import { useFlip } from "../../movimiento";
+import type { Foco } from "./Decision";
+
+/** Orden de llamada. Por defecto solo los perfiles que se llaman: la lista corta es la decisión. */
+export function Lista({ d, c, foco }: { d: Datos; c: Campana; foco: Foco }) {
+  const [todos, setTodos] = useState(false);
+  const cuerpo = useRef<HTMLTableSectionElement>(null);
+  const { filas, columnas } = d.matriz;
+  const fuera = c.pasos.filter((s) => s.parte === 0).length;
+  const visibles = todos ? c.pasos : c.pasos.filter((s) => s.parte > 0);
+  useFlip(cuerpo, visibles.map((s) => s.perfil).join());
+  return (
+    <section className="lista" aria-labelledby="t-lista">
+      <h2 id="t-lista">Orden de llamada</h2>
+      <p>De mayor a menor probabilidad. Cambiar la tasa media o γ cambia cuántos créditos se esperan, no el orden.</p>
+      <div className="tabla"><table>
+        <thead><tr>
+          <th>Paso</th><th>Perfil</th><th className="opc">Avance de cuotas</th><th className="opc">Deuda en el banco</th>
+          <th className="num">Probabilidad</th><th className="num">Clientes</th><th className="num">Créditos esperados</th>
+          <th>Demanda acumulada</th>
+        </tr></thead>
+        <tbody ref={cuerpo}>
+          {visibles.map(({ perfil: i, paso, parte, acumDemanda }) => (
+            <tr key={i} data-k={i} id={`fila-${i}`}
+              className={`${parte > 0 ? "llamada" : "fuera"}${foco.perfil === i ? " foco" : ""}`}
+              onPointerEnter={() => foco.set(i)} onPointerLeave={() => foco.set(null)}>
+              <td>{paso}</td>
+              <td>{d.perfiles[i]}{parte > 0 && parte < 1 ? ` (${pct(parte)} del perfil)` : ""}</td>
+              <td className="opc">{filas[Math.floor(i / columnas.length)]}</td>
+              <td className="opc">{columnas[i % columnas.length]}</td>
+              <td className="num">{pct(c.t[i], 1)}</td>
+              <td className="num">{fmt(d.clientes[i] * (parte > 0 ? parte : 1))}</td>
+              <td className="num">{fmt(c.t[i] * d.clientes[i] * (parte > 0 ? parte : 1))}</td>
+              <td><div className="barra" title={pct(acumDemanda)}>
+                <i style={{ transform: `scaleX(${acumDemanda})` }} />
+              </div></td>
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+      {fuera > 0 && (
+        <button type="button" className="mas" aria-expanded={todos} onClick={() => setTodos(!todos)}>
+          {todos ? "Ver solo los que se llaman" : `Ver también los ${fuera} perfiles que no se llaman`}
+        </button>
+      )}
+    </section>
+  );
+}
