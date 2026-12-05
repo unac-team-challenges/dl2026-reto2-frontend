@@ -6,7 +6,7 @@ import {
   type RouterHistory,
   redirect,
 } from "@tanstack/react-router";
-import { resolverRuta } from "@/config/navegacion";
+import { resolverResto, resolverRuta } from "@/config/navegacion";
 import type { Datos } from "@/lib/datos";
 import App from "./App";
 
@@ -17,7 +17,7 @@ import App from "./App";
 export function crearRouter(d: Datos, history: RouterHistory = createHashHistory()) {
   const raiz = createRootRoute();
 
-  // `/` y cualquier ruta que no exista caen en Gerencia · Resumen
+  // `/` cae en Gerencia · Resumen
   const inicio = createRoute({
     getParentRoute: () => raiz,
     path: "/",
@@ -38,12 +38,16 @@ export function crearRouter(d: Datos, history: RouterHistory = createHashHistory
     component: () => <App d={d} />,
   });
 
-  return createRouter({
-    routeTree: raiz.addChildren([inicio, pantalla]),
-    history,
-    defaultNotFoundComponent: () => null,
-    defaultPendingMs: Number.POSITIVE_INFINITY,
+  // Cualquier otra forma (`#/gerencia`, `#/x/y/z`) se corrige antes de pintar: así `App` nunca se desmonta
+  const resto = createRoute({
+    getParentRoute: () => raiz,
+    path: "$",
+    beforeLoad: ({ params }) => {
+      throw redirect({ to: "/$area/$vista", params: resolverResto(params._splat ?? ""), replace: true });
+    },
   });
+
+  return createRouter({ routeTree: raiz.addChildren([inicio, pantalla, resto]), history });
 }
 
 declare module "@tanstack/react-router" {

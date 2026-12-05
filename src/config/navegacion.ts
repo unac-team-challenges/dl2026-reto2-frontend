@@ -26,3 +26,9 @@ export function resolverRuta(area?: string, vista?: string): { area: string; vis
   const v = a.vistas.find((x) => x === vista) ?? a.vistas[0];
   return { area: a.slug, vista: v };
 }
+
+/** Igual que `resolverRuta`, para el resto de una URL que no tiene la forma `/$area/$vista` (`gerencia`, `x/y/z`, …). */
+export function resolverResto(resto: string): { area: string; vista: Vista } {
+  const [area, vista] = resto.split("/");
+  return resolverRuta(area, vista);
+}

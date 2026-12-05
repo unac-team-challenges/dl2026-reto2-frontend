@@ -198,3 +198,30 @@ test("ruta: cada pantalla tiene su URL, sobrevive a recargar y corrige las que n
   await expect(page).toHaveURL(/#\/gerencia\/resumen$/);
   expect(e).toEqual([]);
 });
+
+test("ruta: una URL con otra forma también se corrige sin dejar la pantalla en blanco", async ({ page }) => {
+  const e = errores(page);
+  for (const [url, esperada] of [
+    ["/#/gerencia", /#\/gerencia\/resumen$/],
+    ["/#/x/y/z", /#\/gerencia\/resumen$/],
+    ["/#/campanas/decision/extra", /#\/campanas\/decision$/],
+  ] as const) {
+    await page.goto(url);
+    await expect(page).toHaveURL(esperada);
+    await expect(page.getByRole("tab").first()).toBeVisible();
+  }
+  expect(e).toEqual([]);
+});
+
+test("ruta: Atrás con la guía abierta no rompe la app y la guía empieza de nuevo", async ({ page }) => {
+  const e = errores(page);
+  await page.goto("/#/gerencia/resumen");
+  await page.getByRole("button", { name: "Campañas" }).click();
+  await expect(page).toHaveURL(/#\/campanas\/decision$/);
+  await page.getByRole("button", { name: "Ver la guía de nuevo" }).click();
+  for (let k = 0; k < 6; k++) await page.getByRole("button", { name: "Siguiente" }).click();
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/gerencia\/resumen$/);
+  await expect(page.locator(".guia-cuenta")).toHaveText(/^1 de /);
+  expect(e).toEqual([]);
+});
