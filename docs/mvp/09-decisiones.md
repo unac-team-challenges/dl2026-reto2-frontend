@@ -7,7 +7,7 @@
 | # | Pregunta | Estado | Qué se decidió o se recomienda |
 |---|---|---|---|
 | D1 | ¿Qué stack? | **Tomada** | React 19 + three.js (o algo parecido), con Vite y TypeScript ([`05-stack.md`](05-stack.md)) |
-| D2 | ¿Dónde entra Rust? | **Tomada (4 dic, noche)** | Un núcleo en Rust compartido por web (WASM), escritorio, terminal y MCP. Se justifica por tener las mismas cifras en todas partes, no por velocidad ([`11-tres-versiones.md`](11-tres-versiones.md)) |
+| D2 | ¿Dónde entra Rust? | **Tomada (4 dic, noche); reemplazada el 5 dic por N7** | Un núcleo en Rust compartido por web (WASM), escritorio, terminal y MCP. Se justifica por tener las mismas cifras en todas partes, no por velocidad ([`11-tres-versiones.md`](11-tres-versiones.md)) |
 | D3 | ¿Escritorio? | **Tomada** | Web en Vercel más una versión descargable para Linux y Windows: Tauri 2 y un binario de terminal con servidor MCP para personas y agentes ([`11`](11-tres-versiones.md)) |
 | D4 | ¿Por perfil o por cliente? | **Tomada: por cliente** | "Llamar primero a estos clientes". Si la organización no libera octubre: backtest real en agosto (local) y clientes sintéticos en lo público ([`12-caso-real.md`](12-caso-real.md)) |
 | D5 | ¿Qué datos se publican? | **Se decide después** | Mientras tanto, solo local. Base del caso: octubre de 2025, con el 8.º retiro de AFP y las multas de Indecopi ([`12`](12-caso-real.md)) |
@@ -25,6 +25,9 @@
 | N4 | ¿El caso usa el retiro de AFP? | Sí · Solo Indecopi | **Solo si el recuadro 8 del BCRP lo respalda.** Si no, el caso se queda con Indecopi y el resultado de Kaggle |
 | N5 | ¿Cómo llega la web a Vercel? (anotada el 5 dic, para después) | Build en GitHub Actions que sube `dist/` ya armado · Rust y `wasm-pack` instalados en el build de Vercel · Seguir solo en local | **Depende de D5.** Hoy Vercel falla por tres motivos: `vite.config.ts` corta el build sin `D5_PUBLICAR=si`, `datos.json` no está en el repo (sale de `mvp/exportar.py` con los datos locales) y la imagen de Vercel no trae Rust para `wasm-pack`. Si D5 sale que sí, lo más simple es construir en Actions y subir el resultado ya armado |
 | N6 | Descargables en GitHub Releases (anotada el 5 dic, para después) | `tauri-action` para escritorio y `cargo-dist` para la CLI y el MCP ([`08`](08-despliegue.md)) | Sin configurar. Va después de D5, porque los descargables también leen `datos.json` |
+| N7 | ¿Se mantiene el núcleo en Rust? (5 dic) | Núcleo en Rust compartido (D2) · Núcleo en TypeScript en el frontend y servicio en Python (FastAPI) | **Aprobado el 5 dic: núcleo en TypeScript y servicio en Python.** Reemplaza a D2. Sin implementar. N5 y N6 se ajustan al implementar. Diseño: [backend#4](https://github.com/unac-team-challenges/dl2026-reto2-backend/pull/4), archivo `docs/superpowers/specs/2026-12-05-python-llm-local-design.md` |
+| N8 | ¿Cómo es el chatbot de IA local? (5 dic) | Agente libre · Intenciones cerradas con orquestador · Híbrido | **Aprobado: intenciones cerradas con orquestador**, solo con los datos de `datos.json`; extiende el asistente de respuestas fijas del PR #4. CLI y MCP pasan a Python (FastMCP) como objetivos secundarios. Sin implementar. Diseño: [backend#4](https://github.com/unac-team-challenges/dl2026-reto2-backend/pull/4) |
+| N9 | ¿Cómo llega la IA local al usuario? (5 dic) | Instalador todo en uno · App y servicio por separado · Intermedio | **MVP: app y servicio por separado** (`servicio/arrancar.sh`). **Después del MVP: instalador todo en uno.** Sin implementar |
 
 ## Mediciones que faltan (antes de prometerlas)
 
