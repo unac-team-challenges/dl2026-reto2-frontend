@@ -2,6 +2,9 @@ import { expect, type Page, test } from "@playwright/test";
 
 // La guía se abre sola en la primera visita: en estas pruebas ya está vista (salvo en la suya)
 test.beforeEach(async ({ page }, info) => {
+  // El servicio local no corre en las pruebas: se simula su /salud para que la consola quede limpia
+  await page.route("**/api/v1/salud", (r) =>
+    r.fulfill({ json: { servicio: "ok", datos: true, ollama: false }, headers: { "access-control-allow-origin": "*" } }));
   if (!info.title.startsWith("guía")) await page.addInitScript(() => localStorage.setItem("guia-vista", "1"));
 });
 
@@ -224,4 +227,19 @@ test("ruta: Atrás con la guía abierta no rompe la app y la guía empieza de nu
   await expect(page).toHaveURL(/#\/gerencia\/resumen$/);
   await expect(page.locator(".guia-cuenta")).toHaveText(/^1 de /);
   expect(e).toEqual([]);
+});
+
+test("servicio: el indicador dice «activo» o «apagado» y la web funciona igual", async ({ page }) => {
+  const e = errores(page);
+  await page.unroute("**/api/v1/salud");
+  await page.route("**/api/v1/salud", (r) => r.abort("connectionrefused"));
+  await page.goto("/");
+  await expect(page.locator(".servicio")).toContainText("Servicio apagado");
+  await expect(page.getByRole("tab", { name: "Resumen" })).toHaveAttribute("aria-selected", "true");
+  await page.unroute("**/api/v1/salud");
+  await page.route("**/api/v1/salud", (r) =>
+    r.fulfill({ json: { servicio: "ok", datos: true, ollama: false }, headers: { "access-control-allow-origin": "*" } }));
+  await page.reload();
+  await expect(page.locator(".servicio")).toContainText("Servicio activo");
+  expect(e.filter((m) => !/ERR_CONNECTION|Failed to load resource/.test(m))).toEqual([]);
 });
