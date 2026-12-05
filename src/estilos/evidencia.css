@@ -1,6 +1,6 @@
 /* «Cómo lo sabemos» como página editorial: reglas finas, serifa para lo que manda, sin tarjetas.
    Las clases llevan prefijo ev- para no chocar con las utilidades compartidas de base.css. */
-.evidencia { display: grid; gap: clamp(48px, 7vw, 88px); max-width: 1240px; }
+.evidencia { display: grid; gap: clamp(48px, 7vw, 88px); }
 /* Sin esto, una tabla ancha estira la columna del grid y la página entera se desplaza de lado en móvil. */
 .evidencia > *, .ev-sec > * { min-width: 0; }
 .ev-sec { display: grid; gap: 24px 32px; border-top: 1px solid var(--tinta); padding-top: 16px; }

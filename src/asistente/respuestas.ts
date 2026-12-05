@@ -138,6 +138,7 @@ const MES: Pregunta = {
 export const PREGUNTAS: Record<string, Pregunta[]> = {
   resumen: [PORQUE, AZAR, SEGURA],
   decision: [PRIMERO, DOBLE, PARTE, MOLESTIAS],
+  llamadas: [MOLESTIAS, DOBLE, PARTE],
   relieve: [ALTURA, JULIO],
   evidencia: [BASE, KAGGLE, DATOS],
   banco: [DATOS, MES, SEGURA],

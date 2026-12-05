@@ -6,7 +6,8 @@ body {
   font: 16px/1.55 var(--sans); font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-main { max-width: var(--rejilla); margin: 0 auto; padding: 0 var(--margen) 80px; }
+.app { max-width: var(--rejilla); margin: 0 auto; padding: 0 var(--margen) 80px; }
+main { min-width: 0; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.012em; text-wrap: balance;
              font-variant-numeric: lining-nums tabular-nums; }
 h1 { font-size: clamp(30px, 4.2vw, 52px); line-height: 1.05; letter-spacing: -.022em; margin: 0; }

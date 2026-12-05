@@ -69,3 +69,17 @@ export function acumulado(t: number[], clientes: number[], orden: number[]): num
     return suma / demanda;
   });
 }
+
+/**
+ * El plan en días de centro de llamadas. `ahorro` = llamadas que haría falta hacer al azar (cada una acierta con la
+ * tasa media) para colocar los mismos créditos, menos las del plan. Sin dato válido por agente, no hay agentes.
+ */
+export function centroLlamadas(llamadas: number, creditos: number, tasaMedia: number, porAgente: number, dias = 20) {
+  const ahorro = creditos / tasaMedia - llamadas;
+  const valido = porAgente > 0;
+  return {
+    agentes: valido ? Math.ceil(llamadas / (porAgente * dias)) : 0,
+    ahorro,
+    diasAgente: valido ? ahorro / porAgente : 0,
+  };
+}

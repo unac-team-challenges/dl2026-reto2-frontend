@@ -9,7 +9,7 @@
   --corte: .595; --texto-bajo: #000; --texto-alto: #fff; /* texto de las celdas de la matriz */
   --serif: "Source Serif 4 Variable", Georgia, serif;
   --sans: "IBM Plex Sans Variable", system-ui, sans-serif;
-  --medida: 62ch; --radio: 2px; --rejilla: 1240px; --margen: 32px;
+  --medida: 62ch; --radio: 2px; --rejilla: 1760px; --margen: 32px;
   --curva: cubic-bezier(.2, .7, .2, 1); --cab-alto: 48px;
   color-scheme: light;
 }
