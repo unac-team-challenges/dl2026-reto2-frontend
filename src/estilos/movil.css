@@ -2,7 +2,6 @@
 @media (max-width: 900px) {
   :root { --margen: 20px; }
   .titular { padding: 28px 0 24px; }
-  .vistas { gap: 24px; margin-bottom: 28px; }
   .ejes { margin-left: 0; }
   .lista { margin-top: 48px; }
 }
@@ -14,7 +13,7 @@
 }
 @media (max-width: 560px) {
   :root { --margen: 16px; }
-  .vistas { gap: 20px; }
+  .vistas, .areas { gap: 20px; }
   .vistas button { font-size: 14px; gap: 6px; }
 }
 @media (max-width: 420px) {

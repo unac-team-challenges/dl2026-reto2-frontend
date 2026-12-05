@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { acumulado, captacion, molestias, molestiasAzar, rangoCreditos, robustez, tasasDe } from "./analisis";
+import { acumulado, captacion, centroLlamadas, molestias, molestiasAzar, rangoCreditos, robustez, tasasDe } from "./analisis";
 import type { Datos } from "./datos";
 import init from "./nucleo/nucleo_web";
 
@@ -64,5 +64,23 @@ describe("demanda acumulada de la lista completa", () => {
   it("el primer paso es la parte de la demanda del primer perfil", () => {
     const demanda = t.reduce((s, x, i) => s + x * d.clientes[i], 0);
     expect(a[0]).toBeCloseTo((t[orden[0]] * d.clientes[orden[0]]) / demanda, 12);
+  });
+});
+
+describe("centro de llamadas", () => {
+  it("1 000 llamadas, 400 créditos, tasa 20 %, 50 por agente: 1 agente al mes y 1 000 llamadas ahorradas", () => {
+    expect(centroLlamadas(1000, 400, 0.2, 50)).toEqual({ agentes: 1, ahorro: 1000, diasAgente: 20 });
+  });
+
+  it("redondea agentes hacia arriba y no divide entre 0", () => {
+    expect(centroLlamadas(1001, 400, 0.2, 50).agentes).toBe(2);
+    expect(centroLlamadas(1000, 400, 0.2, 0)).toEqual({ agentes: 0, ahorro: 1000, diasAgente: 0 });
+  });
+
+  it("con el plan por defecto al 25 % ahorra llamadas frente al azar", () => {
+    const t = tasasDe(d, d.escenarios[d.por_defecto]);
+    const demanda = t.reduce((a, x, i) => a + x * d.clientes[i], 0);
+    const llamadas = 0.25 * total, creditos = captacion(t, t, d.clientes, 0.25) * demanda;
+    expect(centroLlamadas(llamadas, creditos, demanda / total, 50).ahorro).toBeGreaterThan(0);
   });
 });

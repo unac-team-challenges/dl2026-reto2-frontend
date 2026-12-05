@@ -17,9 +17,9 @@ export const PASOS: Paso[] = [
       + "matriz con el orden completo." },
   { ancla: "asistente", titulo: "4. Pregunta",
     texto: "En cada pantalla hay preguntas listas. Las respuestas salen de las cifras de la app, sin internet." },
-  { ancla: "evidencia", titulo: "5. Cómo lo sabemos",
-    texto: "Aquí está la prueba en 4 meses reales, lo que predijimos frente a lo que pasó y cada cifra con su "
-      + "origen." },
+  { ancla: "areas", titulo: "5. Tu área",
+    texto: "Arriba eliges tu área del banco; a la izquierda quedan solo sus pantallas: Gerencia, Campañas, Centro de "
+      + "llamadas, Riesgos o Legal y tecnología." },
 ];
 
 const CLAVE = "guia-vista";

@@ -21,15 +21,31 @@
   .titular .bajada { grid-column: 8 / span 5; grid-row: 2; align-self: end; }
 }
 
-.vistas { position: sticky; top: 0; z-index: 5; display: flex; gap: 32px; height: var(--cab-alto);
-          margin: 0 0 36px; overflow-x: auto; scrollbar-width: none; background: var(--papel);
-          border-bottom: 1px solid var(--linea); }
-.vistas button { flex: none; display: flex; align-items: center; gap: 8px; border: 0; border-bottom: 2px solid transparent;
-                 border-radius: 0; background: none; padding: 2px 0 0; font-size: 15px; white-space: nowrap;
-                 color: var(--suave); transition: color .2s, border-color .25s var(--curva); }
-.vistas button:hover { color: var(--tinta); background: none; }
-.vistas button[aria-selected=true] { color: var(--tinta); border-bottom-color: var(--llamar); }
-.vistas button:focus-visible { outline-offset: -3px; }
+/* Áreas del banco arriba (fijas al hacer scroll); debajo, a la izquierda, las pantallas de esa área. */
+.areas, .vistas { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+.areas { position: sticky; top: 0; z-index: 5; height: var(--cab-alto); background: var(--papel);
+         border-bottom: 1px solid var(--linea); }
+.areas button, .vistas button { flex: none; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 0;
+  background: none; padding: 2px 0 0; font-size: 15px; white-space: nowrap; color: var(--suave);
+  transition: color .2s, border-color .25s var(--curva); }
+.areas button { border-bottom: 2px solid transparent; }
+.areas button:hover, .vistas button:hover { color: var(--tinta); background: none; }
+.areas button[aria-pressed=true] { background: none; color: var(--tinta); font-weight: 600; border-bottom-color: var(--llamar); }
+.areas button:focus-visible, .vistas button:focus-visible { outline-offset: -3px; }
+.cuerpo { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 48px; align-items: start; }
+.vistas { position: sticky; top: calc(var(--cab-alto) + 32px); flex-direction: column; gap: 0; margin-top: 40px;
+          border-top: 1px solid var(--tinta); }
+.vistas button { padding: 12px 0; border-bottom: 1px solid var(--linea-2); border-left: 2px solid transparent;
+                 padding-left: 10px; }
+.vistas button[aria-selected=true] { color: var(--tinta); font-weight: 600; border-left-color: var(--llamar); }
 .n-tab { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--suave); }
-.vistas [aria-selected=true] .n-tab { color: var(--tinta); }
+.vistas [aria-selected=true] .n-tab { color: var(--llamar); }
+/* Tablet y móvil: el menú pasa a una fila de texto bajo las áreas. */
+@media (max-width: 960px) {
+  .cuerpo { grid-template-columns: 1fr; }
+  .vistas { position: static; flex-direction: row; gap: 24px; margin: 0; height: var(--cab-alto); border-top: 0;
+            border-bottom: 1px solid var(--linea); }
+  .vistas button { padding: 2px 0 0; border-left: 0; border-bottom: 2px solid transparent; }
+  .vistas button[aria-selected=true] { border-bottom-color: var(--llamar); }
+}
 .marca .acento { fill: var(--llamar); }

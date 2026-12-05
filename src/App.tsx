@@ -1,7 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { Asistente } from "./asistente/Asistente";
-import { Cabecera } from "./Cabecera";
+import { Cabecera, Titular } from "./Cabecera";
 import { useCampana } from "./campana";
 import type { Datos } from "./datos";
 import { Guia } from "./guia/Guia";
@@ -10,20 +10,31 @@ import { Pestanas } from "./Pestanas";
 import { Banco } from "./vistas/banco/Banco";
 import { Decision } from "./vistas/decision/Decision";
 import { Evidencia } from "./vistas/evidencia/Evidencia";
+import { Llamadas } from "./vistas/llamadas/Llamadas";
 import { Resumen } from "./vistas/resumen/Resumen";
 
 const cargar3D = () => import("./vistas/relieve/Relieve3D");
 // three.js pesa: la primera pantalla no lo espera; se precarga al acercarse a la pestaña
 const Relieve3D = lazy(cargar3D);
 
-const VISTAS = [
-  ["resumen", "Resumen"],
-  ["decision", "Decidir"],
-  ["relieve", "Explorar en 3D"],
-  ["evidencia", "Cómo lo sabemos"],
-  ["banco", "Llevarlo al banco"],
-] as const;
-type Vista = (typeof VISTAS)[number][0];
+const VISTAS = {
+  resumen: "Resumen",
+  decision: "Decidir",
+  llamadas: "Centro de llamadas",
+  relieve: "Explorar en 3D",
+  evidencia: "Cómo lo sabemos",
+  banco: "Llevarlo al banco",
+} as const;
+type Vista = keyof typeof VISTAS;
+
+/** Cada área del banco ve solo sus pantallas; la primera es la que se abre al elegirla. */
+const AREAS: { nombre: string; vistas: Vista[] }[] = [
+  { nombre: "Gerencia", vistas: ["resumen", "relieve", "evidencia"] },
+  { nombre: "Campañas", vistas: ["decision", "relieve", "resumen"] },
+  { nombre: "Centro de llamadas", vistas: ["llamadas", "decision"] },
+  { nombre: "Riesgos", vistas: ["evidencia", "decision"] },
+  { nombre: "Legal y tecnología", vistas: ["banco", "evidencia"] },
+];
 
 /** Cambio de pestaña con View Transitions (entrada y salida); sin soporte, cambia directo. */
 function transicion(cambio: () => void) {
@@ -34,19 +45,32 @@ function transicion(cambio: () => void) {
 
 export default function App({ d }: { d: Datos }) {
   const c = useCampana(d);
+  const [area, setArea] = useState(AREAS[0]);
   const [vista, setVista] = useState<Vista>("resumen");
   // El 3D queda montado tras la primera visita: desmontar el Canvas rompe las etiquetas Html de drei
   const [con3D, setCon3D] = useState(false);
   // Primera visita: la guía se abre una vez y queda marcada al abrirse (aunque se cierre la pestaña)
   const [guia, setGuia] = useState(false);
   useLayoutEffect(() => { if (!yaVista()) { marcarVista(); setGuia(true); } }, []);
-  const k = VISTAS.findIndex(([id]) => id === vista);
+  const pestanas = area.vistas.map((v) => [v, VISTAS[v]] as const);
+  const k = area.vistas.indexOf(vista);
   const ir = (v: Vista) => transicion(() => { setVista(v); if (v === "relieve") setCon3D(true); });
+  const elegirArea = (a: (typeof AREAS)[number]) => transicion(() => {
+    setArea(a); setVista(a.vistas[0]); if (a.vistas[0] === "relieve") setCon3D(true);
+  });
 
   return (
-    <main>
-      <Cabecera d={d} kicker={`0${k + 1} · ${VISTAS[k][1]}`} ayuda={() => setGuia(true)} />
-      <Pestanas vistas={VISTAS} activa={vista} ir={ir} precargar={cargar3D} />
+    <div className="app">
+      <Cabecera d={d} ayuda={() => setGuia(true)} />
+      <nav className="areas" aria-label="Áreas del banco" data-guia="areas">
+        {AREAS.map((a) => (
+          <button key={a.nombre} type="button" aria-pressed={a === area} onClick={() => elegirArea(a)}>{a.nombre}</button>
+        ))}
+      </nav>
+      <div className="cuerpo">
+      <Pestanas vistas={pestanas} activa={vista} ir={ir} precargar={cargar3D} />
+      <main>
+      <Titular kicker={`${area.nombre} · 0${k + 1} ${VISTAS[vista]}`} />
       <div className="vista" id="vista-resumen" role="tabpanel" aria-labelledby="tab-resumen"
         hidden={vista !== "resumen"}>
         <Resumen d={d} c={c} />
@@ -68,13 +92,20 @@ export default function App({ d }: { d: Datos }) {
           <Evidencia d={d} c={c} />
         </div>
       )}
+      {vista === "llamadas" && (
+        <div className="vista" id="vista-llamadas" role="tabpanel" aria-labelledby="tab-llamadas">
+          <Llamadas d={d} c={c} />
+        </div>
+      )}
       {vista === "banco" && (
         <div className="vista" id="vista-banco" role="tabpanel" aria-labelledby="tab-banco">
           <Banco d={d} c={c} />
         </div>
       )}
+      </main>
+      </div>
       <Asistente d={d} c={c} vista={vista} />
       {guia && <Guia cerrar={() => setGuia(false)} />}
-    </main>
+    </div>
   );
 }
