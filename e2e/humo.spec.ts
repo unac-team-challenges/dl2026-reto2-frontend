@@ -89,6 +89,8 @@ test("decidir: la capacidad cambia el plan y la celda lleva a su fila", async ({
   await expect(page.locator("#porque-4")).toContainText("Toda su deuda ya está en este banco");
   await page.getByRole("button", { name: "P05 · por qué" }).click();
   await expect(page.locator(".porque")).toHaveCount(0);
+  // P05 no se llama: su fila sale de la lista y el foco no se pierde
+  await expect(page.getByRole("heading", { name: "Orden de llamada" })).toBeFocused();
   await page.getByRole("button", { name: /^P16:/ }).click();
   await expect(page.locator("#fila-15")).toBeInViewport();
 });

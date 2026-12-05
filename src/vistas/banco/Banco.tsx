@@ -21,7 +21,7 @@ export function Banco({ d, c }: { d: Datos; c: Campana }) {
         </div>
         <div>
           <dt>Uso responsable</dt>
-          <dd>Solo totales por perfil, ningún dato de un cliente. Mide probabilidad, no causa.</dd>
+          <dd>Solo totales por perfil, ningún dato de un cliente. Mide probabilidad, no causa. Antes de llamar se filtra a quien no dio su consentimiento.</dd>
         </div>
         <div>
           <dt>Antes de escalar</dt>

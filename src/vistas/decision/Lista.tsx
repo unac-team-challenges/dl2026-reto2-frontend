@@ -13,14 +13,15 @@ export function Lista({ d, c, foco, sufijo = "" }: { d: Datos; c: Campana; foco:
   const [todos, setTodos] = useState(false);
   const cuerpo = useRef<HTMLTableSectionElement>(null);
   const { filas, columnas } = d.matriz;
-  const fuera = c.pasos.filter((s) => s.parte === 0).length;
+  const fuera = c.pasos.filter((s) => s.parte === 0 && s.perfil !== foco.abierto).length;
   // El perfil con su «por qué» abierto se ve aunque no se llame
   const visibles = todos ? c.pasos : c.pasos.filter((s) => s.parte > 0 || s.perfil === foco.abierto);
-  useFlip(cuerpo, visibles.map((s) => s.perfil).join());
+  // El detalle abierto también mueve las filas de abajo: entra en la clave para medir de nuevo
+  useFlip(cuerpo, `${visibles.map((s) => s.perfil).join()}|${foco.abierto}`);
   const acum = acumulado(c.t, d.clientes, c.pasos.map((s) => s.perfil));
   return (
     <section className="lista" aria-labelledby={`t-lista${sufijo}`}>
-      <h2 id={`t-lista${sufijo}`}>Orden de llamada</h2>
+      <h2 id={`t-lista${sufijo}`} tabIndex={-1}>Orden de llamada</h2>
       <div className="tabla"><table>
         <thead><tr>
           <th>Paso</th><th>Perfil</th><th className="opc">Avance de cuotas</th><th className="opc">Deuda en el banco</th>
@@ -37,8 +38,12 @@ export function Lista({ d, c, foco, sufijo = "" }: { d: Datos; c: Campana; foco:
               onPointerEnter={() => foco.set(i)} onPointerLeave={() => foco.set(null)}>
               <td><span className="insignia">{paso}</span></td>
               <td>
-                <button type="button" className="desplegar" aria-expanded={abierto} aria-controls={detalle}
-                  onClick={() => foco.abrir(abierto ? null : i)}>
+                <button type="button" className="desplegar" aria-expanded={abierto}
+                  aria-controls={abierto ? detalle : undefined} onClick={() => {
+                    foco.abrir(abierto ? null : i);
+                    // Un perfil que no se llama sale de la lista al cerrarlo: el foco vuelve al título de la lista
+                    if (abierto && parte === 0) document.getElementById(`t-lista${sufijo}`)?.focus();
+                  }}>
                   {d.perfiles[i]}<span className="sr"> · por qué</span>
                 </button>
                 {parte > 0 && parte < 1 && <small className="parte"> {pct(parte)} del perfil</small>}

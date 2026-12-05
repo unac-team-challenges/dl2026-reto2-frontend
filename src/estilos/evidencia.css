@@ -56,7 +56,6 @@
 .ev-regla .ev-etiqueta { display: block; color: var(--llamar-texto); font-family: var(--sans, inherit); }
 
 .ev-notas { gap: 20px 32px; }
-@media (min-width: 760px) { .ev-notas { grid-template-columns: 1fr 1fr; } }
 .evidencia .ev-notas p { font-size: 14px; color: var(--suave); margin: 0; }
 .ev-notas strong { color: var(--tinta); }
 

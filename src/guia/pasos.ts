@@ -13,8 +13,8 @@ export const PASOS: Paso[] = [
     texto: "Cuántos clientes que tomarían un crédito alcanzas con nuestra lista, frente a llamar al azar con las "
       + "mismas llamadas." },
   { ancla: "lunes", titulo: "3. Qué hacer",
-    texto: "A quién llamar y en qué orden, qué ofrecerles y cómo probarlo antes de escalar. En «Decidir» está la "
-      + "matriz con el orden completo." },
+    texto: "A quién llamar y en qué orden, qué ofrecerles y cómo probarlo antes de escalar. En Campañas → «Decidir» está "
+      + "la matriz con el orden completo." },
   { ancla: "asistente", titulo: "4. Pregunta",
     texto: "En cada pantalla hay preguntas listas. Las respuestas salen de las cifras de la app, sin internet." },
   { ancla: "areas", titulo: "5. Tu área",

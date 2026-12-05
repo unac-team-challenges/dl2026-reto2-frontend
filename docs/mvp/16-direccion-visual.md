@@ -52,11 +52,13 @@ Contraste: texto ≥ 4.5:1, componentes de interfaz ≥ 3:1 (el acento claro `#B
 
 | Área | Pantallas |
 |---|---|
-| Gerencia | Resumen · Explorar en 3D · Cómo lo sabemos |
-| Campañas | Decidir · Explorar en 3D · Resumen |
-| Centro de llamadas | Centro de llamadas · Decidir |
+| Gerencia | Resumen · Cómo lo sabemos |
+| Campañas | Decidir · Explorar en 3D |
+| Centro de llamadas | Centro de llamadas |
 | Riesgos | Cómo lo sabemos · Decidir |
 | Legal y tecnología | Llevarlo al banco · Cómo lo sabemos |
+
+Dentro de un área nada se repite (Resumen ya trae el 3D y las cifras; el centro de llamadas, la lista). El titular largo solo va en Resumen; cada pantalla lleva un título corto. El respaldo largo de «Cómo lo sabemos» va plegado en «Ver detalle», y el «por qué» de cada perfil se despliega con clic bajo su fila.
 
 ## Lo que NO se toca
 

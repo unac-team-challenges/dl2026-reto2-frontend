@@ -100,7 +100,10 @@ export function porQue(d: Datos, t: number[], i: number, s: { paso: number; part
   const m = media(() => true), veces = t[i] / m;
   const frente = veces >= 1.05 ? `${veces.toFixed(1)} veces la media de la cartera (${pct(m, 1)})`
     : veces <= 0.95 ? `por debajo de la media de la cartera (${pct(m, 1)})` : `cerca de la media de la cartera (${pct(m, 1)})`;
-  const deuda = k === n - 1 ? "Toda su deuda ya está en este banco: es el grupo que menos crédito pide."
+  const col = (q: number) => media((j) => j % n === q);
+  // «El que menos pide» solo si su columna es de verdad la más baja con los supuestos elegidos
+  const minima = columnas.every((_, q) => col(k) <= col(q));
+  const deuda = k === n - 1 ? `Toda su deuda ya está en este banco${minima ? ": es el grupo que menos crédito pide" : ""}.`
     : k < 2 ? "Más de la mitad de su deuda está en otros bancos: si no lo llamas primero, otro banco puede darle ese crédito."
       : "Reparte su deuda entre este banco y otros.";
   const delante = s.paso === 1 ? "es el perfil con más probabilidad"
@@ -113,7 +116,7 @@ export function porQue(d: Datos, t: number[], i: number, s: { paso: number; part
   const motivos: Motivo[] = [
     { titulo: "Probabilidad", texto: `${pct(t[i], 1)}: ${frente}.` },
     { titulo: `Avance de cuotas ${filas[r]}`, texto: `Su fila promedia ${pct(media((j) => Math.floor(j / n) === r), 1)}.` },
-    { titulo: `Deuda en el banco ${columnas[k]}`, texto: `${deuda} Su columna promedia ${pct(media((j) => j % n === k), 1)}.` },
+    { titulo: `Deuda en el banco ${columnas[k]}`, texto: `${deuda} Su columna promedia ${pct(col(k), 1)}.` },
   ];
   return { motivos, plan };
 }

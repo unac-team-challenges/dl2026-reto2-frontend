@@ -102,6 +102,13 @@ describe("por qué de cada perfil", () => {
     expect(plan).toMatch(/^No se llama: es el 20\.º/);
   });
 
+  it("solo llama a la columna del 100 % «la que menos pide» si de verdad es la más baja", () => {
+    const plano = t.map(() => 0.2); // todas las columnas iguales: es la mínima, empatada
+    expect(porQue(d, plano, 4, { paso: 20, parte: 0 }).motivos[2].texto).toContain("menos crédito pide");
+    const alta = t.map((v, j) => (j % 5 === 4 ? 0.5 : v)); // la columna del 100 % pasa a ser la más alta
+    expect(porQue(d, alta, 4, { paso: 1, parte: 1 }).motivos[2].texto).not.toContain("menos crédito pide");
+  });
+
   it("dice cuánto se llama de un perfil en parte y usa el singular con un solo perfil delante", () => {
     expect(porQue(d, t, 17, { paso: 6, parte: 0.42 }).plan).toContain("solo al 42 % del perfil");
     expect(porQue(d, t, 10, { paso: 2, parte: 1 }).plan).toContain("solo un perfil tiene más probabilidad");
