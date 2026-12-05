@@ -1,0 +1,18 @@
+[package]
+name = "campana-escritorio"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Campaña: el MVP web empaquetado como app de escritorio con Tauri 2"
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+nucleo = { path = "../../../crates/nucleo" }
+# Tauri 2.x fijo: la 3.0 está en alfa
+tauri = { version = "2.13.0", features = [] }
+serde = { version = "1.0.229", features = ["derive"] }
+sha2 = "0.11.3"
+# solo el reloj local: la fecha del nombre del archivo es la de Perú, no la UTC
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
