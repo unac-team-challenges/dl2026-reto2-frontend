@@ -24,3 +24,7 @@
   .puntos > div { grid-template-columns: 1fr; gap: 6px; }
   .asistente { right: 12px; bottom: 12px; }
 }
+
+.asistente-libre { display: flex; gap: 6px; margin: 8px 0 0; }
+.asistente-libre input { flex: 1; min-width: 0; font: inherit; padding: 6px 8px; }
+.asistente-origen { font-size: 12px; color: var(--suave); margin: 4px 0 0; }

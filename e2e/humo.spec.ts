@@ -5,6 +5,8 @@ test.beforeEach(async ({ page }, info) => {
   // El servicio local no corre en las pruebas: se simula su /salud para que la consola quede limpia
   await page.route("**/api/v1/salud", (r) =>
     r.fulfill({ json: { servicio: "ok", datos: true, ollama: false }, headers: { "access-control-allow-origin": "*" } }));
+  // Chat apagado por defecto: el asistente responde con las cifras de la app, como sin servicio
+  await page.route("**/api/v1/chat", (r) => r.abort("connectionrefused"));
   if (!info.title.startsWith("guía")) await page.addInitScript(() => localStorage.setItem("guia-vista", "1"));
 });
 
@@ -12,7 +14,8 @@ test.beforeEach(async ({ page }, info) => {
 function errores(page: Page) {
   const lista: string[] = [];
   page.on("pageerror", (e) => lista.push(e.message));
-  page.on("console", (m) => { if (m.type() === "error") lista.push(m.text()); });
+  // Un fallo de red hacia el servicio local (/api/v1/…) no es un error: la app sigue sin él
+  page.on("console", (m) => { if (m.type() === "error" && !m.location().url.includes("/api/v1/")) lista.push(m.text()); });
   return lista;
 }
 
@@ -242,4 +245,25 @@ test("servicio: el indicador dice «activo» o «apagado» y la web funciona igu
   await page.reload();
   await expect(page.locator(".servicio")).toContainText("Servicio activo");
   expect(e.filter((m) => !/ERR_CONNECTION|Failed to load resource/.test(m))).toEqual([]);
+});
+
+test("chat: con servicio responde el servicio; sin él, la app y el texto libre avisa", async ({ page }) => {
+  const e = errores(page);
+  await page.goto("/#/campanas/decision");
+  await page.getByRole("button", { name: "Preguntas" }).click();
+  await page.locator(".asistente-preguntas button").first().click();
+  await expect(page.locator(".asistente-origen")).toHaveText("Calculado en esta página.");
+  await page.getByRole("textbox", { name: "Escribe tu pregunta" }).fill("¿qué es esto?");
+  await page.getByRole("button", { name: "Preguntar", exact: true }).click();
+  await expect(page.locator(".asistente-respuesta")).toContainText("El servicio local no responde");
+  await page.unroute("**/api/v1/chat");
+  await page.route("**/api/v1/chat", (r) => r.fulfill({
+    json: { respuesta: "Llama primero a P16.", fuente: "llm", intencion: "plan", resultado: null },
+    headers: { "access-control-allow-origin": "*" },
+  }));
+  await page.getByRole("textbox", { name: "Escribe tu pregunta" }).fill("¿a quién llamo?");
+  await page.getByRole("button", { name: "Preguntar", exact: true }).click();
+  await expect(page.locator(".asistente-respuesta")).toHaveText("Llama primero a P16.");
+  await expect(page.locator(".asistente-origen")).toContainText("IA local");
+  expect(e).toEqual([]);
 });
