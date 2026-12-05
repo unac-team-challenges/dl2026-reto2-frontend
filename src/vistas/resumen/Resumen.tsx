@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import type { Campana } from "../../campana";
 import type { Datos } from "../../datos";
 import { fmt, pct } from "../../formato";
@@ -5,8 +6,11 @@ import { useTween } from "../../movimiento";
 import { Control } from "../decision/Control";
 import { Curva } from "./Curva";
 
-/** Resumen: las tres cifras, la curva frente al azar y qué hacer el lunes. El titular va en la cabecera. */
-export function Resumen({ d, c }: { d: Datos; c: Campana }) {
+// three.js pesa: las cifras se pintan primero y la figura 3D entra detrás
+const FiguraRelieve = lazy(() => import("../relieve/FiguraRelieve"));
+
+/** Resumen: las tres cifras, la curva frente al azar, qué hacer el lunes y el relieve. El titular va en la cabecera. */
+export function Resumen({ d, c, activo }: { d: Datos; c: Campana; activo: boolean }) {
   const azar = c.capacidad * c.demanda; // al azar, cada llamada acierta con la tasa media
   const creditos = useTween(c.creditos, 1100, 0), extra = useTween(c.creditos - azar, 1100, 0);
   const llamados = c.pasos.filter((s) => s.parte > 0);
@@ -43,8 +47,7 @@ export function Resumen({ d, c }: { d: Datos; c: Campana }) {
         </div>
         <Curva d={d} c={c} />
         <p className="pie-figura">
-          El área sombreada es lo que aporta el modelo. Probado en mayo, junio y agosto sin ver cada mes, se equivoca{" "}
-          {(100 * lb.modelo).toFixed(1)} puntos por perfil; repetir la tasa histórica, {(100 * lb.historica).toFixed(1)}.
+          El área sombreada es lo que aporta el modelo.
         </p>
       </section>
 
@@ -64,15 +67,23 @@ export function Resumen({ d, c }: { d: Datos; c: Campana }) {
           </li>
           <li>
             <h3>Ofréceles traer su deuda</h3>
-            <p>El {pct(afuera)} de ellos tiene más de la mitad de su deuda en otros bancos: la oferta es comprar esa
-              deuda, no prestarles más encima.</p>
+            <p>El {pct(afuera)} tiene más de la mitad de su deuda en otros bancos.</p>
           </li>
           <li>
             <h3>Pruébalo con la mitad antes de escalar</h3>
-            <p>Llama a la mitad de la lista y deja la otra sin llamar. Si en un mes los llamados toman más créditos
-              aquí, la campaña se amplía; si no, se corrige.</p>
+            <p>Llama a la mitad de la lista; si en un mes toman más créditos, amplía.</p>
           </li>
         </ol>
+      </section>
+      <section className="fig-relieve" aria-labelledby="t-fig-relieve">
+        <p className="etiqueta">Fig. 2</p>
+        <h2 id="t-fig-relieve">Lo que asoma sobre el plano es a quién llamar</h2>
+        <Suspense fallback={<p className="cargando">Cargando la figura 3D…</p>}>
+          <FiguraRelieve d={d} c={c} activo={activo} />
+        </Suspense>
+        <p className="pie-figura">
+          Altura = probabilidad en octubre. Arrastra para girar.
+        </p>
       </section>
     </div>
   );

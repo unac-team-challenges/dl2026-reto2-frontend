@@ -6,8 +6,8 @@ export type Paleta = {
 };
 
 // Respaldo si un token no es un hexadecimal legible: coincide con docs/mvp/16-direccion-visual.md.
-const CLARO: Paleta = { baja: [0xef, 0xe8, 0xd8], alta: [0x34, 0x31, 0x2a], suelo: "#D8CFBD", eje: "#5C574D", llamar: "#B93A16" };
-const OSCURO: Paleta = { baja: [0x22, 0x1f, 0x18], alta: [0xd9, 0xcf, 0xb8], suelo: "#38342B", eje: "#B0A998", llamar: "#FF7A4D" };
+const CLARO: Paleta = { baja: [0xe8, 0xf3, 0xee], alta: [0x0b, 0x5e, 0x45], suelo: "#D6DDD8", eje: "#56635C", llamar: "#F5A524" };
+const OSCURO: Paleta = { baja: [0x1a, 0x26, 0x21], alta: [0x34, 0xd3, 0x99], suelo: "#29342F", eje: "#9DAAA3", llamar: "#FBBF24" };
 
 const rgb = (hex: string) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
 const esHex = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
@@ -31,12 +31,6 @@ export function leerPaleta(): Paleta {
     eje: token("--suave", base.eje),
     llamar: token("--llamar", base.llamar),
   };
-}
-
-/** Escala neutra de papel a tinta: t entre lo y hi → color CSS. */
-export function tonoNeutro(p: Paleta, t: number, lo: number, hi: number) {
-  const s = Math.max(0, Math.min(1, (t - lo) / (hi - lo || 1)));
-  return `rgb(${p.baja.map((v, k) => Math.round(v + (p.alta[k] - v) * s)).join(",")})`;
 }
 
 /** La paleta vigente; se relee al cambiar el tema (botón o sistema). */

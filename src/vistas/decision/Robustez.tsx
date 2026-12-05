@@ -16,10 +16,7 @@ export function Robustez({ c }: { c: Campana }) {
         </svg>
         {segura ? "A quién llamar casi no depende del escenario" : "A esta capacidad, la lista sí depende del escenario"}
       </p>
-      <p>
-        La lista es la misma en {iguales} de {c.pruebas.length} escenarios de octubre. Si el mes sale como el peor
-        de ellos, esta lista capta <strong>{(100 * peor).toFixed(2)} puntos</strong> menos que la ideal.
-      </p>
+      <p>Misma lista en {iguales} de {c.pruebas.length} escenarios; en el peor, {(100 * peor).toFixed(2)} puntos menos.</p>
     </div>
   );
 }
