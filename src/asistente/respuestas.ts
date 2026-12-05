@@ -89,8 +89,8 @@ const MOLESTIAS: Pregunta = {
 const ALTURA: Pregunta = {
   texto: "¿Qué muestra la altura?",
   responder: (d) =>
-    `La altura de cada barra es la tasa de crédito de su perfil en el mes que elijas: la real de mayo a agosto y la `
-    + `estimada para octubre. Las ${d.perfiles.length} barras están en la misma cuadrícula que la pantalla Decidir.`,
+    `La altura del relieve en cada perfil es su tasa de crédito en el mes que elijas: la real de mayo a agosto y la `
+    + `estimada para octubre. Los ${d.perfiles.length} perfiles están en la misma cuadrícula que la pantalla Decidir.`,
 };
 
 const JULIO: Pregunta = {
