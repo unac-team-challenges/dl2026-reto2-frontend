@@ -1,4 +1,5 @@
 import type { Datos, Escenario } from "./datos";
+import { pct } from "./formato";
 import { plan, tasas } from "./nucleo/nucleo_web";
 
 /** Tasas de un escenario con el núcleo (las mismas que reproducen el envío a Kaggle). */
@@ -82,4 +83,33 @@ export function centroLlamadas(llamadas: number, creditos: number, tasaMedia: nu
     ahorro,
     diasAgente: valido ? ahorro / porAgente : 0,
   };
+}
+
+/**
+ * Por qué un perfil tiene su probabilidad y por qué el plan lo llama o no, en frases cortas. Solo usa las tasas, el
+ * tamaño de cada perfil y el hallazgo documentado de la columna del 100 % (docs/mvp/01-reto-y-modelo.md).
+ */
+export function porQue(d: Datos, t: number[], i: number, s: { paso: number; parte: number }): string[] {
+  const { filas, columnas } = d.matriz, n = columnas.length, r = Math.floor(i / n), k = i % n;
+  const media = (de: (j: number) => boolean) => {
+    const js = t.map((_, j) => j).filter(de);
+    return js.reduce((a, j) => a + t[j] * d.clientes[j], 0) / js.reduce((a, j) => a + d.clientes[j], 0);
+  };
+  const m = media(() => true), veces = t[i] / m;
+  const frente = veces >= 1.05 ? `${veces.toFixed(1)} veces la media de la cartera (${pct(m, 1)})`
+    : veces <= 0.95 ? `por debajo de la media de la cartera (${pct(m, 1)})` : `cerca de la media de la cartera (${pct(m, 1)})`;
+  const deuda = k === n - 1 ? "toda su deuda ya está en este banco: es el grupo que menos crédito pide"
+    : k < 2 ? "más de la mitad de su deuda está en otros bancos: si no lo llamas primero, otro banco puede darle ese crédito"
+      : "reparte su deuda entre este banco y otros";
+  const plan = s.parte >= 1
+    ? `Se llama en el turno ${s.paso}: ${s.paso === 1 ? "es el perfil con más probabilidad" : s.paso === 2 ? "solo un perfil tiene más probabilidad" : `solo ${s.paso - 1} perfiles tienen más probabilidad`} y tu equipo alcanza a llamarlo.`
+    : s.parte > 0
+      ? `Se llama en el turno ${s.paso}, pero solo al ${pct(s.parte)} del perfil: ahí se acaba la capacidad de tu equipo.`
+      : `No se llama: es el ${s.paso}.º por probabilidad y la capacidad de tu equipo se acaba antes. Si llamas a más clientes, entra.`;
+  return [
+    `Toma un crédito con ${pct(t[i], 1)} de probabilidad: ${frente}.`,
+    `Avance de cuotas ${filas[r]}: los perfiles de esa fila promedian ${pct(media((j) => Math.floor(j / n) === r), 1)}.`,
+    `Deuda en el banco ${columnas[k]}: ${deuda} (esa columna promedia ${pct(media((j) => j % n === k), 1)}).`,
+    plan,
+  ];
 }
