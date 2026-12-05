@@ -3,7 +3,7 @@
 ## Método de trabajo (el del repo, sin cambios)
 
 - Issue con criterio de aceptación → rama `<tipo>/<issue>-<slug>` desde `develop` → PR contra `develop` ([`flujo.md`](../metodologia/flujo.md)).
-- Conventional Commits pequeños por tipo (`feat(mvp): …`, `test(mvp): …`). El humano aprueba y hace el merge.
+- Conventional Commits pequeños por tipo (`feat(mvp): …`, `test(mvp): …`). Un agente puede aprobar y hacer merge solo con autorización humana explícita para ese PR (ver `CLAUDE.md`).
 - Una ficha `.md` por decisión importante. Nada importante queda solo en el chat (AGENTS.md, regla 13).
 - Trabajo por cortes verticales: primero una pantalla que funcione de punta a punta (P0) y después lo demás. Prioridades en [`04-diferenciacion.md`](04-diferenciacion.md).
 
