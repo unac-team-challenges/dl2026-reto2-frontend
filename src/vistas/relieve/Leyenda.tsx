@@ -7,7 +7,7 @@ export function Leyenda({ lo, max }: { lo: number; max: number }) {
       <p className="rel-ley-t">Tasa de crédito por perfil</p>
       <div className="rel-escala" aria-hidden="true" />
       <p className="rel-ley-v"><span>{pct(lo, 1)}</span><span>{pct(max, 1)}</span></p>
-      <p className="rel-ley-m"><i className="rel-sw-llamar" aria-hidden="true" />Perfil que el plan llama en octubre</p>
+      <p className="rel-ley-m"><i className="rel-sw-llamar" aria-hidden="true" />Sobre el plano: a quién llama el plan en octubre</p>
     </div>
   );
 }

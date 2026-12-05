@@ -10,6 +10,9 @@
   .ganancia { grid-column: 1 / span 7; }
   .lunes { grid-column: 8 / span 5; }
 }
+.fig-relieve { border-top: 1px solid var(--tinta); padding-top: 14px; }
+.fig-relieve h2 { margin: 2px 0 12px; }
+.fig-relieve .relieve-lienzo { height: clamp(340px, 56vh, 560px); }
 .ganancia, .lunes { border-top: 1px solid var(--tinta); padding-top: 14px; }
 .ganancia h2, .lunes h2 { margin: 2px 0 18px; }
 @media (prefers-reduced-motion: no-preference) {
