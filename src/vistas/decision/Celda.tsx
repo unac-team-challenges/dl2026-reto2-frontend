@@ -17,7 +17,7 @@ export function Celda({ d, c, foco, i, lo, hi }: Props) {
   return (
     <button
       type="button" className={`celda${llamada ? " llamada" : ""}${foco.perfil === i ? " foco" : ""}`} style={estilo}
-      aria-label={`${d.perfiles[i]}: tasa ${pct(v, 1)}, ${llamada ? `llamar en el paso ${s.paso}` : "no se llama"}. Ver en la lista`}
+      aria-label={`${d.perfiles[i]}: tasa ${pct(v, 1)}, ${llamada ? `llamar en el paso ${s.paso}` : "no se llama"}. Ver por qué en la lista`}
       onPointerEnter={() => foco.set(i)} onPointerLeave={() => foco.set(null)}
       onFocus={() => foco.set(i)} onBlur={() => foco.set(null)} onClick={() => foco.ir(i)}
     >

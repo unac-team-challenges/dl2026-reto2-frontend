@@ -2,7 +2,7 @@
 .tablero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; align-items: start; }
 .tablero > * { grid-column: 1 / -1; min-width: 0; }
 @media (min-width: 960px) {
-  .tablero > .panel { grid-column: 1 / span 5; grid-row: 1; }
+  .tablero > .panel { grid-column: 1 / span 5; grid-row: 1 / span 2; }
   .tablero > .matriz-caja { grid-column: 6 / span 7; grid-row: 1; }
 }
 
@@ -55,3 +55,26 @@
 .mas { margin-top: 14px; background: none; color: var(--tinta); border-color: transparent; padding-left: 0;
        text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tenue); }
 .mas:hover { background: none; text-decoration-color: var(--tinta); }
+
+/* «Por qué»: se despliega bajo la fila del perfil con su botón (clic, no hover: también sirve en táctil). */
+.desplegar { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 8px 2px 0; border: 0;
+             background: none; font-weight: 600; color: var(--tinta); text-decoration: underline;
+             text-decoration-color: var(--linea); text-underline-offset: 4px; }
+.desplegar::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+                    transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--curva); }
+.desplegar[aria-expanded=true]::after { transform: translateY(1px) rotate(-135deg); }
+.desplegar:hover { background: none; text-decoration-color: currentColor; }
+.lista .parte { display: block; white-space: nowrap; color: var(--suave); }
+.lista tr.detalle td { padding: 0; background: var(--frio); border-bottom: 1px solid var(--linea); }
+/* La tabla se desliza de lado en pantallas angostas: el detalle queda fijo al ancho visible */
+.lista .tabla { container-type: inline-size; }
+.porque { position: sticky; left: 0; box-sizing: border-box; max-width: 100cqi; padding: 20px 24px 22px;
+          animation: entrar .25s var(--curva) both; }
+.porque dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; margin: 0 0 16px; }
+.porque dd { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; max-width: 42ch; }
+.porque-plan { margin: 0; padding-top: 14px; border-top: 1px solid var(--linea); font-size: 15px; font-weight: 600;
+               max-width: var(--medida); }
+@media (max-width: 760px) {
+  .porque { padding: 16px; }
+  .porque dl { grid-template-columns: minmax(0, 1fr); }
+}

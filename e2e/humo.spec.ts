@@ -83,6 +83,12 @@ test("decidir: la capacidad cambia el plan y la celda lleva a su fila", async ({
   await page.locator("#capacidad").fill("0.5");
   await expect(page.locator(".celda.llamada").first()).toBeVisible();
   await expect(page.locator(".resultado .grande")).not.toHaveText("34 %");
+  // El «por qué» no aparece solo: se despliega con clic en la celda o en el perfil de la lista
+  await expect(page.locator(".porque")).toHaveCount(0);
+  await page.getByRole("button", { name: /^P05:/ }).click();
+  await expect(page.locator("#porque-4")).toContainText("Toda su deuda ya está en este banco");
+  await page.getByRole("button", { name: "P05 · por qué" }).click();
+  await expect(page.locator(".porque")).toHaveCount(0);
   await page.getByRole("button", { name: /^P16:/ }).click();
   await expect(page.locator("#fila-15")).toBeInViewport();
 });

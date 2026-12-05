@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { acumulado, captacion, centroLlamadas, molestias, molestiasAzar, rangoCreditos, robustez, tasasDe } from "./analisis";
+import { acumulado, captacion, centroLlamadas, molestias, molestiasAzar, porQue, rangoCreditos, robustez, tasasDe } from "./analisis";
 import type { Datos } from "./datos";
 import init from "./nucleo/nucleo_web";
 
@@ -82,5 +82,28 @@ describe("centro de llamadas", () => {
     const demanda = t.reduce((a, x, i) => a + x * d.clientes[i], 0);
     const llamadas = 0.25 * total, creditos = captacion(t, t, d.clientes, 0.25) * demanda;
     expect(centroLlamadas(llamadas, creditos, demanda / total, 50).ahorro).toBeGreaterThan(0);
+  });
+});
+
+describe("por qué de cada perfil", () => {
+  const t = tasasDe(d, d.escenarios[d.por_defecto]);
+
+  it("P16, el primero: por encima de la media, deuda afuera y turno 1", () => {
+    const { motivos: [tasa, , deuda], plan } = porQue(d, t, 15, { paso: 1, parte: 1 });
+    expect(tasa.texto).toContain("veces la media");
+    expect(deuda.texto).toContain("otros bancos");
+    expect(plan).toContain("es el perfil con más probabilidad");
+  });
+
+  it("P05, columna del 100 %: por debajo de la media y no se llama", () => {
+    const { motivos: [tasa, , deuda], plan } = porQue(d, t, 4, { paso: 20, parte: 0 });
+    expect(tasa.texto).toContain("por debajo de la media");
+    expect(deuda.texto).toContain("Toda su deuda ya está en este banco");
+    expect(plan).toMatch(/^No se llama: es el 20\.º/);
+  });
+
+  it("dice cuánto se llama de un perfil en parte y usa el singular con un solo perfil delante", () => {
+    expect(porQue(d, t, 17, { paso: 6, parte: 0.42 }).plan).toContain("solo al 42 % del perfil");
+    expect(porQue(d, t, 10, { paso: 2, parte: 1 }).plan).toContain("solo un perfil tiene más probabilidad");
   });
 });
