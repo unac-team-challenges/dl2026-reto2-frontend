@@ -12,7 +12,8 @@ export function Kaggle({ d }: { d: Datos }) {
       <p>
         El ranking público usaba solo 6 perfiles y engañaba: nuestro mejor público fue de los peores en privado. El{" "}
         <strong>centro del modelo ({d.por_defecto})</strong> marcó {f6(d.escenarios[d.por_defecto].mae_privado)} en
-        privado, mejor que el 1.º de la competencia ({f6(primero)}). Por eso la app lo muestra por defecto.
+        privado, mejor que el 1.º de la competencia ({f6(primero)}). Era el centro desde el 3 dic (tag envio-06), pero no
+        lo marcamos como final: elegimos cubrir escenarios.
       </p>
       <div className="tabla"><table>
         <thead><tr>
