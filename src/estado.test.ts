@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useEstado } from "./estado";
 
 const e = () => useEstado.getState();
@@ -17,16 +17,24 @@ describe("estado", () => {
     expect(e().capacidad).toBe(0.5);
   });
 
-  it("iniciar fija el escenario y es idempotente", () => {
+  it("iniciar fija el escenario con una sola notificación y es idempotente", () => {
+    const fn = vi.fn();
+    const baja = useEstado.subscribe(fn);
     e().iniciar({ forma: "f19", nivel: 0.2, gamma: 1 });
-    const una = { forma: e().forma, nivel: e().nivel, gamma: e().gamma };
+    expect(fn).toHaveBeenCalledTimes(1);
+    const una = e();
     e().iniciar({ forma: "f19", nivel: 0.2, gamma: 1 });
-    expect(una).toEqual({ forma: "f19", nivel: 0.2, gamma: 1 });
-    expect({ forma: e().forma, nivel: e().nivel, gamma: e().gamma }).toEqual(una);
+    baja();
+    expect(una).toMatchObject({ forma: "f19", nivel: 0.2, gamma: 1 });
+    expect(e()).toEqual(una);
   });
 
-  it("elegir cambia forma, nivel y gamma con una sola llamada", () => {
+  it("elegir cambia forma, nivel y gamma con una sola notificación", () => {
+    const fn = vi.fn();
+    const baja = useEstado.subscribe(fn);
     e().elegir({ forma: "f07", nivel: 0.25, gamma: 0.9 });
+    baja();
+    expect(fn).toHaveBeenCalledTimes(1);
     expect({ forma: e().forma, nivel: e().nivel, gamma: e().gamma }).toEqual({ forma: "f07", nivel: 0.25, gamma: 0.9 });
   });
 
