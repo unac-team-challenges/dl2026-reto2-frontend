@@ -2,7 +2,7 @@
 .tablero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; align-items: start; }
 .tablero > * { grid-column: 1 / -1; min-width: 0; }
 @media (min-width: 960px) {
-  .tablero > .panel { grid-column: 1 / span 5; grid-row: 1; }
+  .tablero > .panel { grid-column: 1 / span 5; grid-row: 1 / span 2; }
   .tablero > .matriz-caja { grid-column: 6 / span 7; grid-row: 1; }
 }
 
@@ -55,3 +55,12 @@
 .mas { margin-top: 14px; background: none; color: var(--tinta); border-color: transparent; padding-left: 0;
        text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tenue); }
 .mas:hover { background: none; text-decoration-color: var(--tinta); }
+
+/* «Por qué»: bajo la figura en Decidir y bajo los controles en el centro de llamadas. */
+@media (min-width: 960px) { .tablero > .porque { grid-column: 6 / span 7; grid-row: 2; } }
+.porque { border-top: 1px solid var(--tinta); padding-top: 12px; max-width: var(--medida); }
+.porque h3 { font-size: 22px; margin: 2px 0 8px; }
+.porque p, .porque li { font-size: 15px; margin: 0 0 6px; }
+.porque ul { margin: 0 0 6px; padding-left: 18px; color: var(--suave); }
+.porque-plan { font-weight: 600; }
+.panel .porque { margin-top: 28px; }

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { acumulado } from "../../analisis";
+import { acumulado, porQue } from "../../analisis";
 import type { Campana } from "../../campana";
 import type { Datos } from "../../datos";
 import { fmt, pct } from "../../formato";
@@ -28,7 +28,7 @@ export function Lista({ d, c, foco, sufijo = "" }: { d: Datos; c: Campana; foco:
         </tr></thead>
         <tbody ref={cuerpo}>
           {visibles.map(({ perfil: i, paso, parte }) => (
-            <tr key={i} data-k={i} id={`fila-${i}${sufijo}`}
+            <tr key={i} data-k={i} id={`fila-${i}${sufijo}`} title={porQue(d, c.t, i, { paso, parte }).join(" ")}
               className={`${parte > 0 ? "llamada" : "fuera"}${foco.perfil === i ? " foco" : ""}`}
               onPointerEnter={() => foco.set(i)} onPointerLeave={() => foco.set(null)}>
               <td><span className="insignia">{paso}</span></td>

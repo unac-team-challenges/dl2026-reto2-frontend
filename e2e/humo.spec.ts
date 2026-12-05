@@ -83,6 +83,10 @@ test("decidir: la capacidad cambia el plan y la celda lleva a su fila", async ({
   await page.locator("#capacidad").fill("0.5");
   await expect(page.locator(".celda.llamada").first()).toBeVisible();
   await expect(page.locator(".resultado .grande")).not.toHaveText("34 %");
+  await expect(page.locator(".tablero .porque h3")).toHaveText("P16");
+  await page.getByRole("button", { name: /^P05:/ }).hover();
+  await expect(page.locator(".tablero .porque h3")).toHaveText("P05");
+  await expect(page.locator(".tablero .porque")).toContainText("toda su deuda ya está en este banco");
   await page.getByRole("button", { name: /^P16:/ }).click();
   await expect(page.locator("#fila-15")).toBeInViewport();
 });
