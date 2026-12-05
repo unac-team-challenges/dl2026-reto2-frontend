@@ -5,7 +5,7 @@
 .dato { padding: 16px 24px 4px 0; }
 .dato + .dato { padding-left: 24px; border-left: 1px solid var(--linea); }
 .dato > p:last-child { margin: 8px 0 0; color: var(--suave); font-size: 14.5px; max-width: 28ch; }
-.dato.principal .cifra { color: var(--llamar); }
+.dato.principal .cifra { color: var(--hondo); }
 @media (min-width: 960px) {
   .ganancia { grid-column: 1 / span 7; }
   .lunes { grid-column: 8 / span 5; }
@@ -27,17 +27,17 @@
 .lienzo-curva { position: relative; height: 240px; }
 .curva svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .curva .guia-y { stroke: var(--linea-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.curva .ventaja { fill: color-mix(in srgb, var(--tinta) 9%, transparent); }
+.curva .ventaja { fill: color-mix(in srgb, var(--hondo) 16%, transparent); }
 .curva .azar { stroke: var(--tenue); stroke-width: 1.5; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
-.curva .modelo { fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.curva .modelo { fill: none; stroke: var(--hondo); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .curva .corte { stroke: var(--llamar); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .punto { position: absolute; width: 12px; height: 12px; border-radius: 50%; translate: -50% -50%;
          transition: left .45s var(--curva), top .45s var(--curva); }
-.punto.modelo { background: var(--llamar); box-shadow: 0 0 0 3px var(--papel); }
+.punto.modelo { background: var(--hondo); box-shadow: 0 0 0 3px var(--papel); }
 .punto.azar { width: 9px; height: 9px; background: var(--tenue); }
 .curva figcaption { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 13px; color: var(--suave); }
 .clave::before { content: ""; display: inline-block; width: 14px; height: 2px; margin-right: 6px; vertical-align: middle;
-                 background: var(--tinta); }
+                 background: var(--hondo); }
 .clave.modelo { color: var(--tinta); font-weight: 600; }
 .clave.azar::before { background: var(--tenue); }
 .curva .eje { margin-left: auto; }
@@ -45,11 +45,11 @@
 /* Qué hacer el lunes: una secuencia de verdad, por eso lleva números (en serifa, no en círculos). */
 .lunes ol { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: grid; gap: 18px; }
 .lunes li { counter-increment: paso; display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; }
-.lunes li::before { content: counter(paso); grid-row: span 2; font: 600 26px/1 var(--serif); color: var(--llamar); }
+.lunes li::before { content: counter(paso); grid-row: span 2; font: 600 26px/1 var(--serif); color: var(--hondo); }
 .lunes h3 { margin: 2px 0 6px; }
 .lunes p { margin: 0; color: var(--suave); font-size: 14.5px; }
 .fichas { display: flex; flex-wrap: wrap; gap: 6px; }
-.ficha { border: 1px solid var(--llamar); color: var(--llamar); font-weight: 600; font-size: 14px; padding: 2px 9px;
+.ficha { background: var(--llamar); color: var(--sobre-llamar); font-weight: 600; font-size: 14px; padding: 2px 9px;
          border-radius: var(--radio); }
 .ficha small { font-weight: 500; }
 

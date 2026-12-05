@@ -1,12 +1,13 @@
-/* Dirección visual editorial (docs/mvp/16): papel, tinta y un solo acento, el de «llamar».
+/* Dirección visual editorial (docs/mvp/16) con la paleta verde del PR #54: verde banco para la tasa y ámbar
+   solo para «llamar»; `--llamar-texto` es el ámbar oscuro que sí se lee como texto sobre papel claro.
    Los nombres de los tokens no cambian: los usan todas las vistas y el 3D. */
 :root {
-  --papel: #F5F0E6; --blanco: #FBF8F1; --tinta: #1A1814; --suave: #5C574D; --tenue: #8B8579;
-  --linea: #D8CFBD; --linea-2: #E6DFD0; --frio: #ECE5D6; --hondo: #1A1814;
-  --llamar: #B93A16; --llamar-suave: #F6DDD0; --alerta: #7A5A00;
-  --escala-baja: #EFE8D8; --escala-alta: #34312A; --sobre-alta: #FBF8F1;
-  --velo: rgb(26 24 20 / .62);
-  --corte: .595; --texto-bajo: #000; --texto-alto: #fff; /* texto de las celdas de la matriz */
+  --papel: #FAFAF7; --blanco: #FFFFFF; --tinta: #17211C; --suave: #56635C; --tenue: #6A766F;
+  --linea: #D6DDD8; --linea-2: #E6EBE7; --frio: #EAF3EE; --hondo: #0E7C5A;
+  --llamar: #F5A524; --llamar-suave: #FDF0D5; --llamar-texto: #8A5300; --sobre-llamar: #241703; --alerta: #A23B1D;
+  --escala-baja: #E8F3EE; --escala-alta: #0B5E45; --sobre-alta: #FFFFFF;
+  --velo: rgb(23 33 28 / .62);
+  --corte: .77; --texto-bajo: #000; --texto-alto: #fff; /* texto de las celdas de la matriz */
   --serif: "Source Serif 4 Variable", Georgia, serif;
   --sans: "IBM Plex Sans Variable", system-ui, sans-serif;
   --medida: 62ch; --radio: 2px; --rejilla: 1760px; --margen: 32px;
@@ -17,19 +18,19 @@
    Sin elección guardada sigue al sistema (solo CSS); con elección, manda data-tema (public/tema.js). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
-    --papel: #16140F; --blanco: #1E1B15; --tinta: #EFE8D8; --suave: #B0A998; --tenue: #857F70;
-    --linea: #38342B; --linea-2: #2A271F; --frio: #26231B; --hondo: #EFE8D8;
-    --llamar: #FF7A4D; --llamar-suave: #3B2418; --alerta: #E3B341;
-    --escala-baja: #221F18; --escala-alta: #D9CFB8; --sobre-alta: #16140F;
-    --velo: rgb(0 0 0 / .66); --corte: .525; --texto-bajo: #fff; --texto-alto: #000;
+    --papel: #0B100E; --blanco: #141B18; --tinta: #E6EEEA; --suave: #9DAAA3; --tenue: #75827B;
+    --linea: #29342F; --linea-2: #1F2925; --frio: #1A2621; --hondo: #34D399;
+    --llamar: #FBBF24; --llamar-suave: #3A3016; --llamar-texto: #FBBF24; --sobre-llamar: #241703; --alerta: #F08A6B;
+    --escala-baja: #1A2621; --escala-alta: #34D399; --sobre-alta: #06231A;
+    --velo: rgb(0 0 0 / .66); --corte: .58; --texto-bajo: #fff; --texto-alto: #000;
     color-scheme: dark;
   }
 }
 :root[data-tema="oscuro"] {
-  --papel: #16140F; --blanco: #1E1B15; --tinta: #EFE8D8; --suave: #B0A998; --tenue: #857F70;
-  --linea: #38342B; --linea-2: #2A271F; --frio: #26231B; --hondo: #EFE8D8;
-  --llamar: #FF7A4D; --llamar-suave: #3B2418; --alerta: #E3B341;
-  --escala-baja: #221F18; --escala-alta: #D9CFB8; --sobre-alta: #16140F;
-  --velo: rgb(0 0 0 / .66); --corte: .525; --texto-bajo: #fff; --texto-alto: #000;
+  --papel: #0B100E; --blanco: #141B18; --tinta: #E6EEEA; --suave: #9DAAA3; --tenue: #75827B;
+    --linea: #29342F; --linea-2: #1F2925; --frio: #1A2621; --hondo: #34D399;
+    --llamar: #FBBF24; --llamar-suave: #3A3016; --llamar-texto: #FBBF24; --sobre-llamar: #241703; --alerta: #F08A6B;
+    --escala-baja: #1A2621; --escala-alta: #34D399; --sobre-alta: #06231A;
+    --velo: rgb(0 0 0 / .66); --corte: .58; --texto-bajo: #fff; --texto-alto: #000;
   color-scheme: dark;
 }

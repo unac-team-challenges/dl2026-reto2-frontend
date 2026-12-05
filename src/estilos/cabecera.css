@@ -39,7 +39,7 @@
                  padding-left: 10px; }
 .vistas button[aria-selected=true] { color: var(--tinta); font-weight: 600; border-left-color: var(--llamar); }
 .n-tab { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--suave); }
-.vistas [aria-selected=true] .n-tab { color: var(--llamar); }
+.vistas [aria-selected=true] .n-tab { color: var(--llamar-texto); }
 /* Tablet y móvil: el menú pasa a una fila de texto bajo las áreas. */
 @media (max-width: 960px) {
   .cuerpo { grid-template-columns: 1fr; }
