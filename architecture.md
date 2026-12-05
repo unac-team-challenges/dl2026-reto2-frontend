@@ -74,8 +74,8 @@ Los tests (`*.test.ts`) se quedan al lado del archivo que prueban.
 
 | Hoy | Destino |
 |---|---|
-| `main.tsx`, `App.tsx`, `router.tsx` | `app/` |
-| `estilos/tokens.css`, `base.css`, `movil.css` | `app/estilos/` |
+| `main.tsx`, `App.tsx` | `app/` (`router.tsx` entra cuando se fusione #43) |
+| `estilos/` (todos, por ahora) | `app/estilos/`; en la parte 5 los de feature salen a su feature |
 | `estilos/decision.css`, `panel.css` | `features/decision/` |
 | `estilos/evidencia.css`, `vistas/evidencia/graficos.css` | `features/evidencia/` |
 | `estilos/resumen.css`, `relieve.css`, `guia.css` | su feature |
