@@ -34,30 +34,19 @@ cd mvp/app && pnpm tauri dev          # o pnpm tauri build para .deb / AppImage 
 
 ## 4. Terminal y MCP
 
-```bash
-cargo build --release -p campana
-target/release/campana --datos mvp/app/public/datos.json plan --capacidad 25
-claude mcp add campana -- "$PWD/target/release/campana" --datos "$PWD/mvp/app/public/datos.json" mcp
-```
-
-- `exportar_lista` del MCP solo elige el **nombre** del CSV; la carpeta es `CAMPANA_EXPORTAR` o
-  `~/.local/share/campana/exportaciones`.
-- `plan_campana` y `explicar_perfil` devuelven agregados por perfil al proveedor del modelo del agente: con D5 sin
-  decidir, úsalo solo con agentes locales o del equipo.
+Todavía no existen: se harán en Python dentro del servicio local (ver `backend/docs/superpowers/specs/2026-12-05-python-llm-local-design.md`).
 
 ## 5. Verificación completa
 
 ```bash
 scripts/salud.sh
-CARGO_BUILD_JOBS=4 scripts/correr.sh revisor cargo test --workspace
-cargo clippy --workspace --all-targets -- -D warnings
 cd mvp/app && pnpm test && pnpm lint && NAVEGADOR=/usr/bin/brave pnpm e2e
 ```
 
-Esperado: 24 pruebas Rust, 6 Vitest, 6 e2e (incluye guía y móvil de 360 px sin scroll horizontal).
+Esperado: pruebas de Vitest y 6 e2e (incluye guía y móvil de 360 px sin scroll horizontal).
 
 ## Sin verificar
 
 - Botón de exportar de Tauri con un clic real.
-- MCP con el inspector oficial.
+- MCP con el inspector oficial (cuando exista en Python).
 - FPS del 3D en la GPU de la laptop de la demo.

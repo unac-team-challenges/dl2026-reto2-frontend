@@ -1,5 +1,7 @@
 # 05 · Stack propuesto
 
+> **5 dic:** el núcleo quedó en TypeScript y D2 (Rust) fue reemplazada por N7 ([`09-decisiones.md`](09-decisiones.md)). Lo que sigue es el análisis de entonces.
+
 > Propuesta, no decisión (D1–D3 en [`09-decisiones.md`](09-decisiones.md)). Versiones consultadas con `npm view` y `cargo search` el 3 dic 2026. Se fijan en los archivos de bloqueo al crear el proyecto.
 
 ## Qué exige el problema (de ahí sale el stack)
