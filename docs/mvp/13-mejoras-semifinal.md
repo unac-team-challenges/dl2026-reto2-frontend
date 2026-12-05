@@ -26,7 +26,7 @@
 | Título = conclusión, un acento, KPI en 3 s, nada de 3D (taller, diap. 11–12) | KPI claros; relieve 3D en construcción como pestaña | En parte. El 3D no debe ir a las diapositivas |
 | Riesgo y cumplimiento (Mogollón) | Solo el KPI «no molestados»; consentimiento sin construir | Sí: nadie lo tiene, pero nosotros tampoco aún |
 | Auditoría y reproducibilidad (Arias) | md5, commit, reproduce los envíos con error ≤ 1e-6 (`exportar.py`) | **No: esto es nuestro.** Pero está en la 3.ª pestaña |
-| Rigor y eficiencia (Galván) | Núcleo en Rust con 5 pruebas (`crates/nucleo`) | Distinto, pero no se ve en una diapositiva |
+| Rigor y eficiencia (Galván) | Núcleo en TypeScript con pruebas (`src/nucleo.test.ts`) | Distinto, pero no se ve en una diapositiva |
 | Calibración y estabilidad entre meses (Zevallos) | Solo agosto (34.3 %); los otros 3 meses no se muestran | Casi igual que una curva de ganancia cualquiera |
 
 ### Frente a los otros equipos (`03-mercado-y-competencia.md`)
@@ -73,7 +73,7 @@
 - *Hallazgo:* derivado aquí de la ficha 500 §363 (captación al 25 %) y de los niveles de `cierre-kaggle.md`. En los 4 meses, el modelo pide entre 30 % y 35 % menos molestias por crédito que el azar: mayo 3.0 vs 4.5, junio 3.1 vs 4.5, julio 1.6 vs 2.5, agosto 2.8 vs 4.2. **Pendiente de que el revisor lo confirme.**
 - *Por qué no es genérico:* une el «sin molestar» del enunciado con el riesgo de Indecopi en una sola cifra que la jefa de campaña y el jurado de cumplimiento entienden igual.
 - *El jurado en 10 s:* una tarjeta con dos cifras, la nuestra en acento y el azar en gris.
-- *Archivos:* campo nuevo en `Plan` de `crates/nucleo/src/lib.rs` con su prueba (así la CLI y el MCP dan la misma cifra; si regenerar el WASM no alcanza hoy, se calcula en `campana.ts` con un comentario `shortcut:`), `Panel.tsx` y la tabla de 4 meses en `Evidencia.tsx`.
+- *Archivos:* campo nuevo en `Plan` de `src/nucleo.ts` con su prueba, `Panel.tsx` y la tabla de 4 meses en `Evidencia.tsx`.
 
 **★ 3 · Lo que predijimos y lo que pasó.** La vista `Kaggle.tsx` ya muestra público y privado. Le faltan tres cosas: decir **«quedamos 12.º»** en la primera línea; mostrar la predicción registrada antes de cada envío (06: 0.0115 predicho, 0.0042 real) junto a la regla del 3 dic que se disparó; y, en la vista de decisión, un aviso cuando el usuario se aleja del centro: «En Kaggle, subir el nivel 2.5 % costó +0.0038 y bajar el contraste a 0.90 costó +0.0013».
 - *Hallazgo:* `envios/registro.md` (predicciones y regla con fecha), `transferencia/06` y `07`; costos = privado de 05 y 03 menos el de 06.

@@ -1,5 +1,7 @@
 # 11 · Tres versiones: web, escritorio y terminal (con MCP)
 
+> **5 dic:** el núcleo quedó en TypeScript y la CLI/MCP se harán en Python (N7 en [`09-decisiones.md`](09-decisiones.md)). Este documento es el plan anterior, con Rust.
+
 > Plan pedido por el humano el 4 dic (respuestas a D1, D3 y D6). Los nombres de los comandos son provisionales (N1 en [`09-decisiones.md`](09-decisiones.md)).
 
 ## Idea

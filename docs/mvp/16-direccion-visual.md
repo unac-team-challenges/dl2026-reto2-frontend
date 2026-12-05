@@ -58,7 +58,7 @@ Contraste: texto ≥ 4.5:1, componentes de interfaz ≥ 3:1 (el acento claro `#B
 
 ## Lo que NO se toca
 
-- El contrato `datos.ts` / `exportar.py`, el núcleo Rust, `analisis.ts`, `campana.ts` y las pruebas (`analisis.test.ts`, `e2e/humo.spec.ts`): se conservan los textos, `aria-label`, roles y selectores que usan.
+- El contrato `datos.ts` / `exportar.py`, `nucleo.ts`, `analisis.ts`, `campana.ts` y las pruebas (`analisis.test.ts`, `e2e/humo.spec.ts`): se conservan los textos, `aria-label`, roles y selectores que usan.
 - El significado de las cifras y su procedencia. Ninguna cifra nueva sin fuente.
 - Modo claro y oscuro sin destello (`public/tema.js`), recordado entre visitas.
 - Móvil desde 360 px sin scroll horizontal, blancos táctiles de 44 px y foco visible con `--llamar`.

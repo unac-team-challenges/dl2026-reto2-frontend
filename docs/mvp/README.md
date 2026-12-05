@@ -9,7 +9,7 @@
 2. **Nuestro modelo ordena los 20 perfiles casi como el orden perfecto.** En 4 meses de prueba queda a 0.4 puntos o menos del orden perfecto. Su límite está en el nivel del mes y en el azar de octubre, que nadie puede predecir.
 3. **El hueco del mercado:** las suites de decisión (Pega, SAS, Salesforce) cuestan miles de dólares al mes y tardan meses en implementarse. Los notebooks abiertos solo muestran curvas. Ninguno muestra la incertidumbre ni el costo legal de llamar a quien no dio permiso. En Perú, Indecopi multó a BBVA con S/ 1.54 millones y a Scotiabank con S/ 1.12 millones por esas llamadas.
 4. **Nuestra diferencia:** un plan de llamadas que dice cuánto se gana, cuánto podría fallar y a cuántos clientes no se molesta. Funciona sin internet, cuesta cero y es reproducible de punta a punta.
-5. **Stack:** React + three.js en la web (Vercel). Además, una versión descargable para Linux y Windows: Tauri 2 y un binario de terminal con servidor MCP para personas y agentes, todo sobre un núcleo de cálculo en Rust ([`11`](11-tres-versiones.md)).
+5. **Stack:** React + three.js en la web (Vercel). Además, una versión descargable para Linux y Windows: Tauri 2 y, más adelante, una CLI y un servidor MCP en Python, con el núcleo de cálculo en TypeScript ([`11`](11-tres-versiones.md), N7 en [`09`](09-decisiones.md)).
 6. **Caso real:** octubre de 2025, con el 8.º retiro de AFP y la fiscalización de llamadas de Indecopi. Se contrasta con el resultado privado de Kaggle, publicado el vie 4 dic, 7:00 pm: quedamos 12.º con 0.005530 y la predicción registrada no cayó en su banda ([`12`](12-caso-real.md), [R16](../investigacion/experimentos/R16-privado-vs-prediccion.md)).
 
 ## Módulos

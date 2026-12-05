@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { plan, tasas } from "./nucleo";
 
-// Pruebas portadas de backend/crates/nucleo/src/lib_pruebas.rs
+// Pruebas del núcleo: tasas y plan
 const FORMA = [2, 1, 0.5, 0.25];
 const CLIENTES = [10, 20, 30, 40];
 

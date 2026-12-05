@@ -8,8 +8,8 @@
 |---|---|---|---|
 | **Laptop, sin internet (sábado)** | `pnpm build` y luego `pnpm preview --host 127.0.0.1`, o abrir `dist/index.html` | Demo en vivo y construcción | Generar `datos.json` en casa; probar con `unshare -rn` |
 | Ejecutable de escritorio (plan B) | Tauri 2: un AppImage o un `.exe` | Si el navegador de la sala falla o no se puede instalar nada | Construirlo el viernes y probarlo en la laptop de la demo |
-| **Web pública en Vercel** (D3) | Sitio estático con el núcleo en WASM | Enlace en el pitch y en el portafolio | El repo pasa a público el vie después de las 7:00 pm (issue #39) y D5 decidido |
-| **Descargables** (D3) | GitHub Releases: Tauri con `tauri-action` (AppImage y `.deb` para Linux, `.msi` para Windows) y la CLI/MCP con `cargo-dist` 0.34 (binarios e instaladores de una línea) | Personas y agentes, sin internet | Sin firma de código, Windows muestra el aviso de SmartScreen: se explica en la página de descarga |
+| **Web pública en Vercel** (D3) | Sitio estático con el núcleo en TypeScript | Enlace en el pitch y en el portafolio | El repo pasa a público el vie después de las 7:00 pm (issue #39) y D5 decidido |
+| **Descargables** (D3) | GitHub Releases: Tauri con `tauri-action` (AppImage y `.deb` para Linux, `.msi` para Windows) (la CLI y el MCP en Python quedan pendientes) | Personas y agentes, sin internet | Sin firma de código, Windows muestra el aviso de SmartScreen: se explica en la página de descarga |
 
 ## Orden recomendado
 

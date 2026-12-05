@@ -1,5 +1,5 @@
-// Núcleo de cálculo del MVP: funciones puras, sin interfaz. Mismas fórmulas que tenía
-// backend/crates/nucleo (Rust), que la web usaba compilado a WASM.
+// Núcleo de cálculo del MVP: funciones puras, sin interfaz. Mismas fórmulas que la versión anterior
+// del núcleo, que la web usaba compilado.
 
 /** El plan en columnas: la posición k es el paso k + 1 (de mayor a menor tasa). `perfiles` son índices desde 0. */
 export type Plan = {
