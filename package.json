@@ -1,7 +1,6 @@
 {
   "name": "mvp-app",
   "private": true,
-  "packageManager": "pnpm@12.26.0",
   "type": "module",
   "scripts": {
     "wasm": "wasm-pack build ../backend/crates/nucleo-web --target web --release --out-dir ../../../frontend/src/nucleo",
