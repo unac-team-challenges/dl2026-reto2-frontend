@@ -1,0 +1,19 @@
+/* Chat: barra lateral derecha; la flecha del borde la abre. Sin transform en la flecha: button:active lo pisa. */
+.chat { position: fixed; top: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; pointer-events: none; }
+.chat > * { pointer-events: auto; }
+.chat-flecha { height: 58px; padding: 0 8px; font-size: 20px; line-height: 1; font-weight: 600;
+               border-radius: var(--radio) 0 0 var(--radio); background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.chat-flecha:hover { background: var(--suave); }
+.chat-panel { width: min(380px, calc(100vw - 40px)); height: 100%; display: flex; flex-direction: column; gap: 10px;
+              padding: 16px; background: var(--papel); border-left: 1px solid var(--tinta); }
+@media (prefers-reduced-motion: no-preference) { .chat-panel { animation: deslizar .25s var(--curva) both; } }
+@keyframes deslizar { from { transform: translateX(100%); } }
+.chat-panel h2 { margin: 0; font-size: 18px; }
+.chat-sugerencias { display: flex; flex-wrap: wrap; gap: 6px; }
+.chat-sugerencias button { text-align: left; }
+.chat-mensajes { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.chat-mensajes p { margin: 0; padding: 8px 10px; border-radius: var(--radio); max-width: 90%; white-space: pre-wrap; }
+.chat-usuario { align-self: flex-end; background: var(--tinta); color: var(--papel); }
+.chat-asistente { align-self: flex-start; border: 1px solid var(--linea); }
+.chat-panel form { display: flex; gap: 6px; }
+.chat-panel input { flex: 1; min-width: 0; font: inherit; padding: 6px 8px; }
