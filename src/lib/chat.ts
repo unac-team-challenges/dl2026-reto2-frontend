@@ -25,3 +25,9 @@ export async function preguntar(enviar: Enviar, mensaje: string, controles: Cont
 /** Envío real: `POST /api/v1/chat` con 8 s de espera máxima (Ollama puede tardar; luego responde la app). */
 export const enviarServicio: Enviar = (cuerpo) =>
   cliente.POST("/api/v1/chat", { body: cuerpo, signal: AbortSignal.timeout(8000) });
+
+/**
+ * Una pregunta fija con ajustes propios (nivel o gamma que no son de ningún escenario) se responde en la app:
+ * el servicio solo conoce los escenarios de datos.json y respondería con cifras de otro. El texto libre siempre va.
+ */
+export const vaAlServicio = (fija: boolean, escenario: string | undefined) => !fija || escenario !== undefined;

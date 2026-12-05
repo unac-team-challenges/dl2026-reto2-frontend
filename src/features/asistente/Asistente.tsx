@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Campana } from "@/hooks/campana";
 import { useChat } from "@/hooks/chat";
-import type { Contestacion } from "@/lib/chat";
+import { type Contestacion, vaAlServicio } from "@/lib/chat";
 import type { Datos } from "@/lib/datos";
 import { PREGUNTAS } from "./respuestas";
 import "./asistente.css";
@@ -27,9 +27,11 @@ export function Asistente({ d, c, vista }: { d: Datos; c: Campana; vista: string
   // El escenario del servicio es la clave de datos.json; si los ajustes no coinciden con ninguno, va sin escenario
   const escenario = Object.entries(d.escenarios)
     .find(([, e]) => e.forma === c.forma && e.nivel === c.nivel && e.gamma === c.gamma)?.[0];
-  const preguntar = (mensaje: string, local: () => string) =>
+  const preguntar = (mensaje: string, local: () => string, fija: boolean) => {
+    if (!vaAlServicio(fija, escenario)) return setDicha({ vista, r: { texto: local(), fuente: "local" } });
     chat.mutate({ mensaje, controles: { capacidad: c.capacidad, escenario }, local },
       { onSuccess: (r) => setDicha({ vista, r }) });
+  };
   useEffect(() => {
     if (!abierto) return;
     const tecla = (e: KeyboardEvent) => { if (e.key === "Escape") setAbierto(false); };
@@ -47,7 +49,7 @@ export function Asistente({ d, c, vista }: { d: Datos; c: Campana; vista: string
           </div>
           <div className="asistente-preguntas">
             {preguntas.map((p, k) => (
-              <button key={p.texto} type="button" aria-pressed={elegida === k} onClick={() => { setMarcada({ vista, k }); preguntar(p.texto, () => p.responder(d, c)); }}>
+              <button key={p.texto} type="button" aria-pressed={elegida === k} onClick={() => { setMarcada({ vista, k }); preguntar(p.texto, () => p.responder(d, c), true); }}>
                 {p.texto}
               </button>
             ))}
@@ -57,7 +59,7 @@ export function Asistente({ d, c, vista }: { d: Datos; c: Campana; vista: string
             const m = texto.trim();
             if (!m) return;
             setMarcada(null);
-            preguntar(m, () => SIN_SERVICIO);
+            preguntar(m, () => SIN_SERVICIO, false);
             setTexto("");
           }}>
             <input aria-label="Escribe tu pregunta" placeholder="O escribe tu pregunta" maxLength={500}

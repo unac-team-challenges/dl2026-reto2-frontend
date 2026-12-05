@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type Enviar, preguntar } from "./chat";
+import { type Enviar, preguntar, vaAlServicio } from "./chat";
 
 const local = () => "respuesta local";
 const ok: Enviar = async () => ({ data: { respuesta: "del servicio", fuente: "llm", intencion: "plan" } });
@@ -29,5 +29,19 @@ describe("preguntar", () => {
   it("cae a la respuesta local si la respuesta no trae texto", async () => {
     const raro: Enviar = async () => ({ data: { respuesta: "", fuente: "llm", intencion: "plan" } });
     expect(await preguntar(raro, "x", {}, local)).toEqual({ texto: "respuesta local", fuente: "local" });
+  });
+});
+
+describe("vaAlServicio", () => {
+  it("una pregunta fija con un escenario conocido va al servicio", () => {
+    expect(vaAlServicio(true, "envio-06")).toBe(true);
+  });
+
+  it("una pregunta fija con ajustes propios se responde en la app: el servicio usaría otro escenario", () => {
+    expect(vaAlServicio(true, undefined)).toBe(false);
+  });
+
+  it("el texto libre siempre va al servicio", () => {
+    expect(vaAlServicio(false, undefined)).toBe(true);
   });
 });
