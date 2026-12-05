@@ -27,6 +27,8 @@ export type Datos = {
     prediccion: Record<string, number>;
     /** Regla del 3 dic: banda predicha del privado de la terna 03 + 04 + 05 y su valor real. */
     regla: { p05: number; mediana: number; p95: number; real: number };
+    /** Error medio por perfil fuera de muestra (may, jun, ago): modelo frente a la tasa histórica (validacion.md). */
+    linea_base: { modelo: number; historica: number };
   };
   procedencia: Record<string, { md5: string; commit: string }>;
 };

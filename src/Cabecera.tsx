@@ -2,10 +2,10 @@ import type { Datos } from "./datos";
 import { Logo } from "./Logo";
 import { BotonTema } from "./Tema";
 
-type Props = { d: Datos; kicker: string; ayuda: () => void };
+type Props = { d: Datos; ayuda: () => void };
 
-/** Cabecera tipo periódico: marca, línea de edición y tema; debajo, el titular (una conclusión) con su etiqueta. */
-export function Cabecera({ d, kicker, ayuda }: Props) {
+/** Cabecera tipo periódico: marca, línea de edición, ayuda y tema. */
+export function Cabecera({ d, ayuda }: Props) {
   // «envio-06» → «06»: el modelo que la herramienta toma como centro
   const modelo = d.por_defecto.replace("envio-", "");
   return (
@@ -19,6 +19,13 @@ export function Cabecera({ d, kicker, ayuda }: Props) {
           <BotonTema />
         </span>
       </div>
+    </header>
+  );
+}
+
+/** Titular de la pantalla: una conclusión, con la etiqueta de área y pantalla encima. */
+export function Titular({ kicker }: { kicker: string }) {
+  return (
       <div className="titular">
         <p className="etiqueta">{kicker}</p>
         <h1>Llama primero a quien ya avanzó sus cuotas y tiene su deuda en otros bancos</h1>
@@ -28,6 +35,5 @@ export function Cabecera({ d, kicker, ayuda }: Props) {
           orden y qué tan segura es la lista.
         </p>
       </div>
-    </header>
   );
 }

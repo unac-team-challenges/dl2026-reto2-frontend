@@ -56,3 +56,30 @@ export function rangoCreditos(d: Datos, total: number): [number, number] {
   const niveles = Object.values(d.evidencia.meses).map((m) => m.nivel);
   return [Math.min(...niveles) * total, Math.max(...niveles) * total];
 }
+
+/**
+ * Fracción de toda la demanda esperada acumulada al recorrer `orden`, como si se siguiera llamando sin tope.
+ * (El `acum_demanda` del núcleo solo suma lo llamado: queda plano en los perfiles que no se llaman.)
+ */
+export function acumulado(t: number[], clientes: number[], orden: number[]): number[] {
+  const demanda = t.reduce((s, x, i) => s + x * clientes[i], 0);
+  let suma = 0;
+  return orden.map((i) => {
+    suma += t[i] * clientes[i];
+    return suma / demanda;
+  });
+}
+
+/**
+ * El plan en días de centro de llamadas. `ahorro` = llamadas que haría falta hacer al azar (cada una acierta con la
+ * tasa media) para colocar los mismos créditos, menos las del plan. Sin dato válido por agente, no hay agentes.
+ */
+export function centroLlamadas(llamadas: number, creditos: number, tasaMedia: number, porAgente: number, dias = 20) {
+  const ahorro = creditos / tasaMedia - llamadas;
+  const valido = porAgente > 0;
+  return {
+    agentes: valido ? Math.ceil(llamadas / (porAgente * dias)) : 0,
+    ahorro,
+    diasAgente: valido ? ahorro / porAgente : 0,
+  };
+}

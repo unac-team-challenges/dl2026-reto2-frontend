@@ -1,0 +1,90 @@
+/* Resumen, «Llevarlo al banco» y asistente, en el estilo editorial: reglas finas, cifras en serifa, un acento. */
+.resumen { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 32px; align-items: start; }
+.resumen > * { grid-column: 1 / -1; min-width: 0; }
+.cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--tinta); }
+.dato { padding: 16px 24px 4px 0; }
+.dato + .dato { padding-left: 24px; border-left: 1px solid var(--linea); }
+.dato > p:last-child { margin: 8px 0 0; color: var(--suave); font-size: 14.5px; max-width: 28ch; }
+.dato.principal .cifra { color: var(--llamar); }
+@media (min-width: 960px) {
+  .ganancia { grid-column: 1 / span 7; }
+  .lunes { grid-column: 8 / span 5; }
+}
+.ganancia, .lunes { border-top: 1px solid var(--tinta); padding-top: 14px; }
+.ganancia h2, .lunes h2 { margin: 2px 0 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .dato { animation: entrar .6s var(--curva) both; }
+  .dato:nth-child(2) { animation-delay: .1s; }
+  .dato:nth-child(3) { animation-delay: .2s; }
+  .ficha { animation: entrar .35s var(--curva) both; animation-delay: calc(.3s + var(--i) * 60ms); }
+}
+
+/* Curva de ganancia: la lista en tinta contra la diagonal del azar; el área entre las dos es el modelo. */
+.curva { margin: 0; }
+.lienzo-curva { position: relative; height: 240px; }
+.curva svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.curva .guia-y { stroke: var(--linea-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.curva .ventaja { fill: color-mix(in srgb, var(--tinta) 9%, transparent); }
+.curva .azar { stroke: var(--tenue); stroke-width: 1.5; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+.curva .modelo { fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.curva .corte { stroke: var(--llamar); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.punto { position: absolute; width: 12px; height: 12px; border-radius: 50%; translate: -50% -50%;
+         transition: left .45s var(--curva), top .45s var(--curva); }
+.punto.modelo { background: var(--llamar); box-shadow: 0 0 0 3px var(--papel); }
+.punto.azar { width: 9px; height: 9px; background: var(--tenue); }
+.curva figcaption { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 13px; color: var(--suave); }
+.clave::before { content: ""; display: inline-block; width: 14px; height: 2px; margin-right: 6px; vertical-align: middle;
+                 background: var(--tinta); }
+.clave.modelo { color: var(--tinta); font-weight: 600; }
+.clave.azar::before { background: var(--tenue); }
+.curva .eje { margin-left: auto; }
+
+/* Qué hacer el lunes: una secuencia de verdad, por eso lleva números (en serifa, no en círculos). */
+.lunes ol { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: grid; gap: 18px; }
+.lunes li { counter-increment: paso; display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; }
+.lunes li::before { content: counter(paso); grid-row: span 2; font: 600 26px/1 var(--serif); color: var(--llamar); }
+.lunes h3 { margin: 2px 0 6px; }
+.lunes p { margin: 0; color: var(--suave); font-size: 14.5px; }
+.fichas { display: flex; flex-wrap: wrap; gap: 6px; }
+.ficha { border: 1px solid var(--llamar); color: var(--llamar); font-weight: 600; font-size: 14px; padding: 2px 9px;
+         border-radius: var(--radio); }
+.ficha small { font-weight: 500; }
+
+/* Llevarlo al banco: cinco frentes, no una secuencia; título a la izquierda, texto a la derecha. */
+.banco h2 { margin: 0 0 8px; }
+.puntos { margin: 28px 0 0; border-top: 1px solid var(--tinta); }
+.puntos > div { display: grid; grid-template-columns: 210px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--linea); }
+.puntos dt { font: 600 19px/1.3 var(--serif); }
+.puntos dd { margin: 0; max-width: var(--medida); }
+/* Pantalla ancha: los cinco frentes en dos columnas, sin dejar media pantalla en blanco. */
+@media (min-width: 1280px) {
+  .puntos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; border-top: 0; }
+  .puntos > div { border-top: 1px solid var(--tinta); border-bottom: 0; grid-template-columns: 170px 1fr; }
+}
+
+/* Asistente: botón fijo abajo a la derecha; el panel se abre encima. */
+.asistente { position: fixed; right: 24px; bottom: 24px; z-index: 20; display: grid; justify-items: end; gap: 10px; }
+.asistente-boton { display: flex; align-items: center; gap: 8px; padding: 10px 16px; font-weight: 600;
+                   background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.asistente-boton:hover { background: var(--suave); }
+.asistente-boton svg { width: 16px; height: 16px; fill: currentColor; }
+.asistente-panel { width: min(380px, calc(100vw - 40px)); max-height: min(70vh, 560px); overflow: auto;
+                   background: var(--papel); border: 1px solid var(--tinta); border-radius: var(--radio);
+                   padding: 14px 16px; animation: entrar .22s var(--curva) both; }
+.asistente-cab { display: flex; justify-content: space-between; align-items: center; margin: 0 0 12px; }
+.asistente-cab h2 { font-size: 18px; margin: 0; }
+.asistente .cerrar { border: 0; font-size: 22px; line-height: 1; padding: 2px 8px; }
+.asistente-preguntas { display: flex; flex-wrap: wrap; gap: 6px; }
+.asistente-preguntas button { text-align: left; }
+.asistente-respuesta { margin: 14px 0 0; padding: 10px 0 0; border-top: 1px solid var(--linea); font-size: 15px; }
+
+@media (max-width: 960px) {
+  /* Una columna: con 12 columnas, los 11 huecos solos ya miden más que un móvil. */
+  .resumen { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .cifras { grid-template-columns: 1fr; }
+  .dato + .dato { padding-left: 0; border-left: 0; border-top: 1px solid var(--linea); }
+  .puntos > div { grid-template-columns: 1fr; gap: 6px; }
+  .asistente { right: 12px; bottom: 12px; }
+}

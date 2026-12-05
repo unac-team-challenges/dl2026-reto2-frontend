@@ -43,9 +43,18 @@ Contraste: texto ≥ 4.5:1, componentes de interfaz ≥ 3:1 (el acento claro `#B
 
 ## Estructura de página
 
-- Rejilla de hasta 1240 px; a partir de 960 px, texto en 5 columnas y figura en 7; debajo, una sola columna.
+- Rejilla de hasta 1760 px (antes 1240: en pantallas anchas dejaba media pantalla en blanco); a partir de 960 px, texto en 5 columnas y figura en 7; debajo, una sola columna.
 - Cabecera tipo periódico: marca «Campaña» a la izquierda, a la derecha una línea de edición («Octubre 2025 · modelo 06») y el botón de tema. Regla fina debajo.
-- Pestañas como enlaces de texto numerados («01 Decidir · 02 Explorar en 3D · 03 Cómo lo sabemos») con subrayado del acento en la activa. Sin píldoras.
+- Debajo de la cabecera, las **áreas del banco** como enlaces de texto (Gerencia · Campañas · Centro de llamadas · Riesgos · Legal y tecnología), fijas al hacer scroll, con subrayado del acento en la activa. Sin píldoras.
+- A la izquierda, el **menú de pantallas de esa área**, numerado («01 Resumen»), con una raya del acento en la activa. En menos de 960 px pasa a una fila de texto bajo las áreas.
+
+| Área | Pantallas |
+|---|---|
+| Gerencia | Resumen · Explorar en 3D · Cómo lo sabemos |
+| Campañas | Decidir · Explorar en 3D · Resumen |
+| Centro de llamadas | Centro de llamadas · Decidir |
+| Riesgos | Cómo lo sabemos · Decidir |
+| Legal y tecnología | Llevarlo al banco · Cómo lo sabemos |
 
 ## Lo que NO se toca
 

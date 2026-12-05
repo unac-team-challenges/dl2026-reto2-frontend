@@ -2,10 +2,13 @@ import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "re
 
 export const reducirMovimiento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Número que se desliza a su nuevo valor: el usuario ve cuánto cambió, no solo el resultado. */
-export function useTween(valor: number, ms = 320) {
-  const [v, setV] = useState(valor);
-  const actual = useRef(valor);
+/**
+ * Número que se desliza a su nuevo valor: el usuario ve cuánto cambió, no solo el resultado.
+ * Con `desde`, la primera vez cuenta desde ahí (el Resumen cuenta desde 0 al abrir).
+ */
+export function useTween(valor: number, ms = 320, desde = valor) {
+  const [v, setV] = useState(desde);
+  const actual = useRef(desde);
   useEffect(() => {
     if (reducirMovimiento()) { actual.current = valor; setV(valor); return; }
     const desde = actual.current, t0 = performance.now();
