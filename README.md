@@ -69,7 +69,7 @@ docs/pitch/     guion de 7 minutos, jurado y diapositivas de la semifinal
 
 ## CI
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta el lint y el build. No corre Vitest porque necesita `datos.json`.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) corre `lint-tipos-build` (lint, `tsc` y build) y `playwright-sobre-build` (prueba de construcción, sin datos). No corre Vitest ni `e2e/humo.spec.ts` porque necesitan `datos.json`. `titulo-pr.yml` valida el título del PR (`validar-titulo-pr`) y `etiquetar-conflicto.yml` marca los PR que chocan con su base.
 
 ## Más información
 
