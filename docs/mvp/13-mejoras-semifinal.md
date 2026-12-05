@@ -2,7 +2,7 @@
 
 > **Nota del 5 dic (después del commit `e40528d`).** Las 3 mejoras ★ de este documento **ya están implementadas en el MVP**: el rango de créditos (★ 1), las molestias por crédito frente al azar (★ 2), la sección «Lo que predijimos y lo que pasó» (★ 3) y los niveles oficiales por mes 18.2 / 18.2 / 28.4 / 19.4 % (`mvp/escenarios.py`, `mvp/app/src/analisis.ts` y sus pruebas). Lo que **sigue pendiente** es solo esto:
 >
-> 1. Decir **«quedamos 12.º»** en la primera línea de la vista de evidencia (hoy no aparece en el código del MVP).
+> 1. ~~Decir **«quedamos 12.º»** en la primera línea de la vista de evidencia.~~ Hecho en el rediseño de la rama `feat/48-mvp-rediseno-editorial` (`Kaggle.tsx`; 12.º de 16 según la tabla privada, ver R16).
 > 2. El **consentimiento como límite** de la capacidad (mejora 6).
 > 3. La respuesta a **«¿por qué están en la semifinal siendo 12.º?»**: **la debe dar el humano**; no se inventa aquí.
 >

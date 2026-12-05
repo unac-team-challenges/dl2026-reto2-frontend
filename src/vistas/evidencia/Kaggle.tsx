@@ -49,7 +49,7 @@ export function Kaggle({ d }: { d: Datos }) {
       <div className="ev-ancho">
         <Figura n={2} tipo="Tabla" titulo="Los envíos reales: error menor = mejor"
           pie={<>Fuente: envios/registro.md, «Resultado privado». Resaltados: mejor que el 1.º del reto. Clasificaban a la
-            final los menores a {f6(corte)}. La app reproduce cada envío con error ≤ 0.000001.</>}>
+            final los de {f6(corte)} o menos. La app reproduce cada envío con error ≤ 0.000001.</>}>
           <div className="tabla"><table>
             <thead><tr>
               <th>Escenario</th><th>Qué supone</th><th className="num">Público</th><th className="num">Privado</th>
