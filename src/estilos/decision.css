@@ -50,7 +50,7 @@
 .lista tr.fuera td { color: var(--suave); }
 .insignia { display: inline-grid; place-items: center; min-width: 24px; height: 24px; border-radius: 12px; padding: 0 5px;
             font-weight: 700; font-size: 12px; }
-.lista tr.llamada .insignia { background: var(--llamar); color: var(--blanco); }
+.lista tr.llamada .insignia { background: var(--llamar); color: var(--sobre-llamar); }
 .lista tr.llamada .barra i { background: var(--llamar); }
 .mas { margin-top: 14px; background: none; color: var(--tinta); border-color: transparent; padding-left: 0;
        text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tenue); }

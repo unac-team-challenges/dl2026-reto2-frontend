@@ -24,7 +24,7 @@
 .ev-cifra { border-top: 1px solid var(--linea); padding-top: 10px; }
 .evidencia .ev-num { font: 600 clamp(32px, 3.4vw, 40px)/1.05 var(--serif, Georgia, serif);
                      font-variant-numeric: lining-nums tabular-nums; margin: 0 0 6px; letter-spacing: -.01em; }
-.ev-num.llamar { color: var(--llamar); }
+.ev-num.llamar { color: var(--llamar-texto); }
 .evidencia .ev-ley { font-size: 13px; color: var(--suave); margin: 0; }
 @media (max-width: 640px) { .ev-cifras { grid-template-columns: 1fr; gap: 16px; } }
 
@@ -44,7 +44,7 @@
 .evidencia th.num, .evidencia td.num { text-align: right; padding: 10px 0 10px 16px; }
 .evidencia th.num { padding-top: 8px; padding-bottom: 8px; }
 .evidencia th.num + th, .evidencia td.num + td { padding-left: 24px; }
-.evidencia tr.llamada td { color: var(--llamar); }
+.evidencia tr.llamada td { color: var(--llamar-texto); }
 .evidencia tr.llamada td:first-child { background: linear-gradient(var(--llamar), var(--llamar)) left / 2px 100% no-repeat;
                                        padding-left: 10px; }
 .evidencia td:first-child { white-space: nowrap; }
@@ -54,7 +54,7 @@
 /* Regla de la app: el remate de la sección, con filete de acento. */
 .ev-regla { border-top: 2px solid var(--llamar); padding-top: 12px; margin: 28px 0 0;
             font: 20px/1.35 var(--serif, Georgia, serif); }
-.ev-regla .ev-etiqueta { display: block; color: var(--llamar); font-family: var(--sans, inherit); }
+.ev-regla .ev-etiqueta { display: block; color: var(--llamar-texto); font-family: var(--sans, inherit); }
 
 .ev-notas { gap: 20px 32px; }
 @media (min-width: 760px) { .ev-notas { grid-template-columns: 1fr 1fr; } }
