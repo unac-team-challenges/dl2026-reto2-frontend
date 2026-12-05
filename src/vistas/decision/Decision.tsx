@@ -1,17 +1,12 @@
 import { useState } from "react";
 import { flushSync } from "react-dom";
+import type { Foco } from "@/components/campana/foco";
+import { Lista } from "@/components/campana/Lista";
 import type { Campana } from "@/hooks/campana";
 import type { Datos } from "@/lib/datos";
 import { reducirMovimiento } from "@/lib/movimiento";
-import { Lista } from "./Lista";
 import { Matriz } from "./Matriz";
 import { Panel } from "./Panel";
-
-/** Perfil señalado (se resalta en la matriz y en la lista) y perfil con su «por qué» desplegado en la lista. */
-export type Foco = {
-  perfil: number | null; set: (i: number | null) => void; ir: (i: number) => void;
-  abierto: number | null; abrir: (i: number | null) => void;
-};
 
 /** Vista por defecto (2D): decidir a quién llamar. Es la que va a las diapositivas. */
 export function Decision({ d, c }: { d: Datos; c: Campana }) {

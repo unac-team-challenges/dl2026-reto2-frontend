@@ -1,7 +1,7 @@
+import { Control } from "@/components/campana/Control";
 import type { Campana } from "@/hooks/campana";
 import type { Datos } from "@/lib/datos";
 import { cerca, pct } from "@/lib/formato";
-import { Control } from "./Control";
 import { Escenarios } from "./Escenarios";
 
 const f4 = (x: number) => x.toFixed(4), f6 = (x: number) => x.toFixed(6);

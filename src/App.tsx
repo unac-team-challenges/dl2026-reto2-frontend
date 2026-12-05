@@ -1,13 +1,13 @@
 import { lazy, Suspense, useLayoutEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import { Cabecera, Titular } from "@/components/layout/Cabecera";
+import { Pestanas } from "@/components/layout/Pestanas";
 import { useCampana } from "@/hooks/campana";
 import type { Datos } from "@/lib/datos";
 import { useEstado } from "@/stores/estado";
 import { Asistente } from "./asistente/Asistente";
-import { Cabecera, Titular } from "./Cabecera";
 import { Guia } from "./guia/Guia";
 import { marcarVista, pasosDe, yaVista } from "./guia/pasos";
-import { Pestanas } from "./Pestanas";
 import { Banco } from "./vistas/banco/Banco";
 import { Decision } from "./vistas/decision/Decision";
 import { Evidencia } from "./vistas/evidencia/Evidencia";

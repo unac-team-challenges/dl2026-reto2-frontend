@@ -4,7 +4,7 @@ import { acumulado } from "@/lib/analisis";
 import type { Datos } from "@/lib/datos";
 import { fmt, pct } from "@/lib/formato";
 import { useFlip } from "@/lib/movimiento";
-import type { Foco } from "./Decision";
+import type { Foco } from "./foco";
 import { PorQue } from "./PorQue";
 
 /** Orden de llamada. Por defecto solo los perfiles que se llaman: la lista corta es la decisión. */

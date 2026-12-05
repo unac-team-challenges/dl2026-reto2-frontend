@@ -47,7 +47,7 @@ src/
 │
 ├─ components/               UI compartida entre 2 o más features
 │  ├─ layout/                Cabecera, Pestanas, Logo, Tema + cabecera.css
-│  └─ campana/               Control, Lista, ExportarCsv (hoy en vistas/decision, pero los usan resumen y llamadas)
+│  └─ campana/               Control, Lista, PorQue, ExportarCsv y el tipo Foco (los usan decision, resumen y llamadas)
 │
 ├─ lib/                      lógica pura, sin React ni DOM, con sus tests al lado
 │  ├─ nucleo.ts              tasas(), plan()
@@ -81,7 +81,7 @@ Los tests (`*.test.ts`) se quedan al lado del archivo que prueban.
 | `estilos/resumen.css`, `relieve.css`, `guia.css` | su feature |
 | `estilos/cabecera.css` | `components/layout/` |
 | `vistas/<x>/` | `features/<x>/` |
-| `vistas/decision/{Control,Lista,ExportarCsv}.tsx` | `components/campana/` |
+| `vistas/decision/{Control,Lista,PorQue,ExportarCsv}.tsx` y el tipo `Foco` | `components/campana/` |
 | `guia/`, `asistente/` | `features/guia/`, `features/asistente/` |
 | `Cabecera`, `Pestanas`, `Logo`, `Tema` | `components/layout/` |
 | `nucleo`, `analisis`, `datos`, `csv`, `formato`, `movimiento`, `preferencias` | `lib/` |
@@ -91,7 +91,7 @@ Los tests (`*.test.ts`) se quedan al lado del archivo que prueban.
 
 ## Violaciones actuales que esto corrige
 
-- `vistas/llamadas` importa `../decision/{Control,ExportarCsv,Lista}`, y `vistas/resumen` importa `../decision/Control`. Son features que dependen de otra feature. Con la estructura nueva, esas tres piezas pasan a `components/campana/`.
+- `vistas/llamadas` importa `../decision/{Control,ExportarCsv,Lista}`, y `vistas/resumen` importa `../decision/Control`. Son features que dependen de otra feature. Con la estructura nueva, esas tres piezas pasan a `components/campana/`, junto con `PorQue` (la usa `Lista`) y el tipo `Foco` (antes en `Decision.tsx`, que `Lista` importaba hacia arriba).
 - `guia/pasos.ts` importa `Vista` de `navegacion`, y `Guia.tsx` importa de `movimiento`. Con la estructura nueva ambos son imports legítimos desde `config` y `lib`.
 - `vistas/resumen/Resumen.tsx` hace `lazy(() => import("../relieve/FiguraRelieve"))`. Otra dependencia entre features. Decisión pendiente: o `FiguraRelieve` sube a `components/`, o `Resumen` recibe la figura como prop desde `app` (composición). Recomendado: `components/`, porque es la opción más corta y mantiene el `lazy`.
 

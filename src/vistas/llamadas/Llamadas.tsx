@@ -1,12 +1,12 @@
 import { useState } from "react";
+import { Control } from "@/components/campana/Control";
+import { ExportarCsv } from "@/components/campana/ExportarCsv";
+import { Lista } from "@/components/campana/Lista";
 import type { Campana } from "@/hooks/campana";
 import { centroLlamadas } from "@/lib/analisis";
 import type { Datos } from "@/lib/datos";
 import { fmt, pct } from "@/lib/formato";
 import { useTween } from "@/lib/movimiento";
-import { Control } from "../decision/Control";
-import { ExportarCsv } from "../decision/ExportarCsv";
-import { Lista } from "../decision/Lista";
 
 const DIAS = 20; // días hábiles de un mes de campaña
 

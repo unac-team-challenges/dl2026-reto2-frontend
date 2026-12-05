@@ -1,9 +1,9 @@
+import { Control } from "@/components/campana/Control";
+import { ExportarCsv } from "@/components/campana/ExportarCsv";
 import type { Campana } from "@/hooks/campana";
 import type { Datos } from "@/lib/datos";
 import { fmt, pct } from "@/lib/formato";
 import { Ajustes } from "./Ajustes";
-import { Control } from "./Control";
-import { ExportarCsv } from "./ExportarCsv";
 import { Kpis } from "./Kpis";
 import { Robustez } from "./Robustez";
 

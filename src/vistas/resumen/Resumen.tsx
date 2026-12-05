@@ -1,9 +1,9 @@
 import { lazy, Suspense } from "react";
+import { Control } from "@/components/campana/Control";
 import type { Campana } from "@/hooks/campana";
 import type { Datos } from "@/lib/datos";
 import { fmt, pct } from "@/lib/formato";
 import { useTween } from "@/lib/movimiento";
-import { Control } from "../decision/Control";
 import { Curva } from "./Curva";
 
 // three.js pesa: las cifras se pintan primero y la figura 3D entra detrás

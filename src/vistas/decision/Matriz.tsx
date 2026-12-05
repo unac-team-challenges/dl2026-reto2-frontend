@@ -1,8 +1,8 @@
+import type { Foco } from "@/components/campana/foco";
 import type { Campana } from "@/hooks/campana";
 import type { Datos } from "@/lib/datos";
 import { pct } from "@/lib/formato";
 import { Celda } from "./Celda";
-import type { Foco } from "./Decision";
 
 /** Fig. 1: matriz 4 × 5 de perfiles. Tono = tasa, círculo = paso de llamada; la nota del margen señala la columna del 100 %. */
 export function Matriz({ d, c, foco }: { d: Datos; c: Campana; foco: Foco }) {
