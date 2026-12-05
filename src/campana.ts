@@ -3,7 +3,7 @@ import { molestias, molestiasAzar, rangoCreditos, robustez } from "./analisis";
 import type { Datos, Escenario } from "./datos";
 import { plan, tasas } from "./nucleo/nucleo_web";
 
-export type Paso = { perfil: number; paso: number; parte: number; acumDemanda: number };
+export type Paso = { perfil: number; paso: number; parte: number };
 
 /** Estado de la campaña y cálculo con el núcleo en WASM. Lo comparten todas las vistas. */
 export function useCampana(d: Datos) {
@@ -20,9 +20,9 @@ export function useCampana(d: Datos) {
   );
   const resultado = useMemo(() => {
     const p = plan(new Float64Array(t), clientes, capacidad);
-    const partes = Array.from(p.partes), acum = Array.from(p.acum_demanda);
+    const partes = Array.from(p.partes);
     const pasos: Paso[] = Array.from(p.perfiles).map((perfil, k) => ({
-      perfil, paso: k + 1, parte: partes[k], acumDemanda: acum[k],
+      perfil, paso: k + 1, parte: partes[k],
     }));
     const r = { pasos, demanda: p.demanda, captado: p.captado, llamados: p.llamados, noMolestados: p.no_molestados };
     p.free();

@@ -56,3 +56,16 @@ export function rangoCreditos(d: Datos, total: number): [number, number] {
   const niveles = Object.values(d.evidencia.meses).map((m) => m.nivel);
   return [Math.min(...niveles) * total, Math.max(...niveles) * total];
 }
+
+/**
+ * Fracción de toda la demanda esperada acumulada al recorrer `orden`, como si se siguiera llamando sin tope.
+ * (El `acum_demanda` del núcleo solo suma lo llamado: queda plano en los perfiles que no se llaman.)
+ */
+export function acumulado(t: number[], clientes: number[], orden: number[]): number[] {
+  const demanda = t.reduce((s, x, i) => s + x * clientes[i], 0);
+  let suma = 0;
+  return orden.map((i) => {
+    suma += t[i] * clientes[i];
+    return suma / demanda;
+  });
+}

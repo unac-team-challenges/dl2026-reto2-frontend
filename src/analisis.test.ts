@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { captacion, molestias, molestiasAzar, rangoCreditos, robustez, tasasDe } from "./analisis";
+import { acumulado, captacion, molestias, molestiasAzar, rangoCreditos, robustez, tasasDe } from "./analisis";
 import type { Datos } from "./datos";
 import init from "./nucleo/nucleo_web";
 
@@ -49,4 +49,20 @@ it("rango de créditos: niveles oficiales de mayo (18.2 %) a julio (28.4 %)", ()
   const [lo, hi] = rangoCreditos(d, total);
   expect(lo / total).toBeCloseTo(0.182, 6);
   expect(hi / total).toBeCloseTo(0.284, 6);
+});
+
+describe("demanda acumulada de la lista completa", () => {
+  const t = tasasDe(d, d.escenarios[d.por_defecto]);
+  const orden = t.map((_, i) => i).sort((a, b) => t[b] - t[a]);
+  const a = acumulado(t, d.clientes, orden);
+
+  it("crece en las 20 filas, también en las que no se llaman, y llega a toda la demanda", () => {
+    for (let k = 1; k < a.length; k++) expect(a[k]).toBeGreaterThan(a[k - 1]);
+    expect(a.at(-1)).toBeCloseTo(1, 12);
+  });
+
+  it("el primer paso es la parte de la demanda del primer perfil", () => {
+    const demanda = t.reduce((s, x, i) => s + x * d.clientes[i], 0);
+    expect(a[0]).toBeCloseTo((t[orden[0]] * d.clientes[orden[0]]) / demanda, 12);
+  });
 });

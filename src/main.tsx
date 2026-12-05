@@ -11,6 +11,7 @@ import "./estilos/cabecera.css";
 import "./estilos/decision.css";
 import "./estilos/panel.css";
 import "./estilos/evidencia.css";
+import "./estilos/resumen.css";
 import "./estilos/relieve.css";
 import "./estilos/guia.css";
 import "./estilos/movil.css";

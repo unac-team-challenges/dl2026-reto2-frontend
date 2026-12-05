@@ -13,20 +13,55 @@ function errores(page: Page) {
   return lista;
 }
 
+test("resumen: portada por defecto, lista frente a azar y qué hacer el lunes", async ({ page }) => {
+  const e = errores(page);
+  await page.goto("/");
+  await expect(page.getByRole("tab", { name: "Resumen" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Llama primero");
+  // Las cifras cuentan desde 0 al abrir: se espera a que lleguen a su valor
+  await expect(page.locator(".dato.principal .cifra")).toHaveText("4,598");
+  await expect(page.locator(".dato").nth(1).locator(".cifra")).toHaveText("+1,186");
+  await expect(page.locator(".dato").nth(2).locator(".cifra")).toHaveText("3.2×");
+  await expect(page.locator(".clave.modelo")).toContainText("34 %");
+  await expect(page.locator(".lunes .ficha")).toHaveCount(6);
+  await page.locator("#capacidad-resumen").fill("0.5");
+  await expect(page.locator(".dato.principal .cifra")).not.toHaveText("4,598");
+  await expect(page.locator(".clave.azar")).toContainText("50 %");
+  expect(e).toEqual([]);
+});
+
+test("asistente: responde con las cifras de la pantalla y cambia de preguntas con la pestaña", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Preguntas" }).click();
+  await page.getByRole("button", { name: /Cuánto mejor que llamar al azar/ }).click();
+  await expect(page.locator(".asistente-respuesta")).toContainText("≈ 4,598");
+  await page.getByRole("tab", { name: "Decidir" }).click();
+  await expect(page.locator(".asistente-respuesta")).toContainText("Elige una pregunta");
+  await page.getByRole("button", { name: /Por qué un perfil se llama solo en parte/ }).click();
+  await expect(page.locator(".asistente-respuesta")).toContainText("P18");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".asistente-panel")).toBeHidden();
+});
+
 test("decidir: el centro por defecto, 34 % al 25 % y la lista corta", async ({ page }) => {
   const e = errores(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Llama primero");
+  await page.getByRole("tab", { name: "Decidir" }).click();
   await expect(page.locator(".resultado .grande")).toHaveText("34 %");
   await expect(page.locator(".celda.llamada")).toHaveCount(6);
   await expect(page.locator(".lista tbody tr")).toHaveCount(6);
   await page.getByRole("button", { name: /Ver también los 14/ }).click();
   await expect(page.locator(".lista tbody tr")).toHaveCount(20);
+  // Las barras de acumulado crecen en las 20 filas, también en las que no se llaman
+  const anchos = await page.locator(".lista .barra i").evaluateAll((es) =>
+    es.map((el) => new DOMMatrix(getComputedStyle(el).transform).a));
+  for (let k = 1; k < anchos.length; k++) expect(anchos[k]).toBeGreaterThan(anchos[k - 1]);
   expect(e).toEqual([]);
 });
 
 test("decidir: la capacidad cambia el plan y la celda lleva a su fila", async ({ page }) => {
   await page.goto("/");
+  await page.getByRole("tab", { name: "Decidir" }).click();
   await page.locator("#capacidad").fill("0.5");
   await expect(page.locator(".celda.llamada").first()).toBeVisible();
   await expect(page.locator(".resultado .grande")).not.toHaveText("34 %");
@@ -36,6 +71,7 @@ test("decidir: la capacidad cambia el plan y la celda lleva a su fila", async ({
 
 test("ajustes: alejarse del centro avisa lo que costó en Kaggle", async ({ page }) => {
   await page.goto("/");
+  await page.getByRole("tab", { name: "Decidir" }).click();
   await page.getByText("Cambiar el escenario o los supuestos").click();
   await page.getByRole("radio", { name: /más demanda/ }).check();
   await expect(page.locator(".aviso")).toContainText("fuera del top 10");
@@ -53,6 +89,8 @@ test("3D y evidencia: cargan, se puede ir y volver sin errores", async ({ page }
   await page.getByRole("tab", { name: "Explorar en 3D" }).click();
   await page.getByRole("tab", { name: "Decidir" }).click();
   await expect(page.locator(".resultado .grande")).toBeVisible();
+  await page.getByRole("tab", { name: "Llevarlo al banco" }).click();
+  await expect(page.getByRole("heading", { name: "Cómo lo usaría el banco mañana" })).toBeVisible();
   expect(e).toEqual([]);
 });
 
@@ -75,5 +113,9 @@ test("móvil: la matriz y el panel caben sin scroll horizontal", async ({ page }
   await page.goto("/");
   const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(ancho).toBeLessThanOrEqual(360);
+  await page.getByRole("tab", { name: "Decidir" }).click();
   await expect(page.locator(".celda.llamada")).toHaveCount(6);
+  // Tras la transición de entrada: durante ella la vista aún se está moviendo
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
