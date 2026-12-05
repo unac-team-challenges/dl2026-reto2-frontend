@@ -8,6 +8,8 @@ import "./estilos/base.css";
 import "./estilos/decision.css";
 import "./estilos/evidencia.css";
 import "./estilos/relieve.css";
+import "./estilos/guia.css";
+import "./estilos/movil.css";
 
 const raiz = createRoot(document.getElementById("raiz")!);
 Promise.all([init(), cargarDatos()])

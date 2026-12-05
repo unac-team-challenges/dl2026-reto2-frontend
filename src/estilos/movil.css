@@ -1,0 +1,35 @@
+/* Tablet y móvil. Táctil: blancos de 44 px y nada que dependa del hover. */
+@media (max-width: 900px) {
+  main { padding: 20px 16px 56px; }
+  .vistas { margin: 0 -16px 24px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .vistas button { white-space: nowrap; }
+  .ejes { margin-left: 0; }
+  .lista { margin-top: 36px; }
+}
+@media (max-width: 560px) {
+  h1 { font-size: 26px; }
+  .bajada { font-size: 15px; }
+  .matriz { grid-template-columns: 44px repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .matriz .cab, .matriz .fila { font-size: 10.5px; padding: 0 0 2px; }
+  .matriz .esquina { font-size: 10px; }
+  .celda { padding: 5px; aspect-ratio: 1 / 1.15; border-radius: 6px; }
+  .celda .id { font-size: 10px; }
+  .celda .tasa { font-size: 14px; }
+  .celda .tasa small { display: none; }
+  .celda .orden { top: 3px; right: 3px; min-width: 18px; height: 18px; font-size: 11px; padding: 0 4px; }
+  .ejes { font-size: 11px; gap: 8px; }
+  .panel { padding: 16px; }
+  .resultado .grande { font-size: 38px; }
+  .opc { display: none; }
+  .lista td, .lista th { padding: 8px 6px; }
+  .barra { min-width: 48px; }
+  .relieve-meses button { flex: 1 1 auto; }
+  .relieve-lienzo { height: 340px; }
+}
+@media (pointer: coarse) {
+  button, .opcion, summary { min-height: 44px; }
+  .celda:hover { transform: none; box-shadow: none; }
+  input[type=range] { height: 32px; }
+}
+/* Arrastrar en horizontal gira el 3D; en vertical, la página sigue haciendo scroll. */
+.relieve-lienzo { touch-action: pan-y; }

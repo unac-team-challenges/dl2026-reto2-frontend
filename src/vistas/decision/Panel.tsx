@@ -12,9 +12,11 @@ export function Panel({ d, c }: { d: Datos; c: Campana }) {
   return (
     <section className="panel" aria-labelledby="t-plan">
       <h2 id="t-plan">Tu campaña</h2>
+      <div data-guia="capacidad">
       <Control id="capacidad" etiqueta="Clientes que puede llamar tu equipo" valor={c.capacidad}
         mostrar={`${pct(c.capacidad)} (${fmt(c.capacidad * c.total)})`}
         min={0.05} max={1} paso={0.05} cambiar={c.setCapacidad} />
+      </div>
       <Kpis c={c} />
       <Robustez c={c} />
       <ExportarCsv d={d} c={c} />

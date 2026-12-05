@@ -1,4 +1,6 @@
 .evidencia { display: grid; gap: 44px; max-width: 900px; }
+/* Sin esto, la tabla ancha estira la columna del grid y la página entera se desplaza de lado en móvil. */
+.evidencia > * { min-width: 0; }
 .evidencia h2 { font-size: 22px; font-weight: 600; margin: 0 0 8px; }
 .evidencia p { margin: 0 0 12px; max-width: 72ch; }
 .evidencia tr.llamada td { background: var(--llamar-suave); }

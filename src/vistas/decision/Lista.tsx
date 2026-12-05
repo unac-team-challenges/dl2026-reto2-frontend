@@ -19,7 +19,7 @@ export function Lista({ d, c, foco }: { d: Datos; c: Campana; foco: Foco }) {
       <p>De mayor a menor probabilidad. Cambiar la tasa media o γ cambia cuántos créditos se esperan, no el orden.</p>
       <div className="tabla"><table>
         <thead><tr>
-          <th>Paso</th><th>Perfil</th><th>Avance de cuotas</th><th>Deuda en el banco</th>
+          <th>Paso</th><th>Perfil</th><th className="opc">Avance de cuotas</th><th className="opc">Deuda en el banco</th>
           <th className="num">Probabilidad</th><th className="num">Clientes</th><th className="num">Créditos esperados</th>
           <th>Demanda acumulada</th>
         </tr></thead>
@@ -30,8 +30,8 @@ export function Lista({ d, c, foco }: { d: Datos; c: Campana; foco: Foco }) {
               onPointerEnter={() => foco.set(i)} onPointerLeave={() => foco.set(null)}>
               <td>{paso}</td>
               <td>{d.perfiles[i]}{parte > 0 && parte < 1 ? ` (${pct(parte)} del perfil)` : ""}</td>
-              <td>{filas[Math.floor(i / columnas.length)]}</td>
-              <td>{columnas[i % columnas.length]}</td>
+              <td className="opc">{filas[Math.floor(i / columnas.length)]}</td>
+              <td className="opc">{columnas[i % columnas.length]}</td>
               <td className="num">{pct(c.t[i], 1)}</td>
               <td className="num">{fmt(d.clientes[i] * (parte > 0 ? parte : 1))}</td>
               <td className="num">{fmt(c.t[i] * d.clientes[i] * (parte > 0 ? parte : 1))}</td>

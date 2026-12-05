@@ -1,8 +1,22 @@
 import { OrbitControls, PerformanceMonitor } from "@react-three/drei";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import type { ComponentProps } from "react";
+import { useEffect } from "react";
+import { Vector3 } from "three";
 import { Barras } from "./Barras";
 import { Ejes } from "./Ejes";
+
+const OBJETIVO = new Vector3(0.3, 0.9, 0.2), CAMARA = new Vector3(5.5, 5.2, 7.6);
+
+/** Lienzo angosto (móvil vertical): aleja la cámara en proporción, para que entre toda la matriz. */
+function Encuadre() {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    const k = Math.max(1, 1.5 / (size.width / size.height));
+    camera.position.copy(CAMARA).sub(OBJETIVO).multiplyScalar(k).add(OBJETIVO);
+  }, [camera, size.width, size.height]);
+  return null;
+}
 
 type Props = ComponentProps<typeof Barras> & {
   filas: string[]; columnas: string[]; onLento: () => void;
@@ -21,7 +35,8 @@ export default function Escena({ filas, columnas, onLento, activo, ...barras }: 
       <directionalLight position={[4, 8, 5]} intensity={1.6} />
       <Barras {...barras} />
       <Ejes filas={filas} columnas={columnas} max={barras.max} />
-      <OrbitControls target={[0.3, 0.9, 0.2]} enablePan={false} minDistance={6} maxDistance={18}
+      <Encuadre />
+      <OrbitControls target={OBJETIVO} enablePan={false} minDistance={6} maxDistance={22}
         minPolarAngle={0.15} maxPolarAngle={Math.PI / 2.15} />
     </Canvas>
   );
