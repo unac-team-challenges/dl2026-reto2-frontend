@@ -18,12 +18,17 @@ El reto predice **octubre de 2025**. Ese mes coincidieron dos hechos públicos y
 
 | Contraste | Qué dice el MVP | Resultado real | Cuándo se conoce |
 |---|---|---|---|
-| 1. **Error privado de Kaggle** | Predicción registrada **antes** de conocerlo: mediana 0.0096 (p05 0.0056 – p95 0.0166) | MAE privado de los finales 03, 04 y 05 | **Vie 4 dic, 7:00 pm** |
+| 1. **Error privado de Kaggle** | Predicción registrada **antes** de conocerlo (3 dic, 11:48, commit `efa0020`): mediana 0.0096 (p05 0.0056 – p95 0.0166) | **Ya conocido (4 dic, 7:00 pm): fuera de la banda, por debajo del p05.** La terna registrada 03 + 04 + 05 sacó 0.005212 y la terna marcada 03 + 05 + 11 sacó 0.005530. Detalle en [R16](../investigacion/experimentos/R16-privado-vs-prediccion.md) | Vie 4 dic, 7:00 pm |
 | 2. Backtest por cliente en agosto (M1) | "Si llamabas primero a estos clientes, captabas X %" | Los `TARGET` reales de agosto (el modelo no los vio) | Ya disponible; falta medir |
 | 3. Contexto del mes | Nivel de octubre ≈ 20.0 % (estimado) | Series de crédito de consumo de la SBS y del BCRP de oct–dic 2025 | Público; falta descargar y leer |
 | 4. Riesgo legal | Clientes no molestados y llamadas sin consentimiento evitadas | Multas de Indecopi ya impuestas | Ya público |
 
-El contraste 1 es el más fuerte: **la predicción quedó registrada en git antes de que saliera el resultado** (`envios/registro.md`). Si el privado cae dentro de la banda, el MVP demuestra que su incertidumbre es honesta. Si cae fuera, también se dice.
+El contraste 1 es el más fuerte porque **la predicción quedó registrada en git antes de que saliera el resultado** (`envios/registro.md`, commit `efa0020`). Y el resultado **no cayó dentro de la banda**:
+
+- Predicción registrada: p05 / mediana / p95 = 0.0056 / 0.0096 / 0.0166 para la terna 03 + 04 + 05.
+- Real: 03 + 04 + 05 sacó 0.005212 (la mejor de las tres, el 04) y la terna que sí marcamos, 03 + 05 + 11, sacó 0.005530 (12.º; el corte del 10.º fue 0.005250). Ambas quedan **por debajo** del p05 de 0.0056: el error fue menor que el más bajo que habíamos considerado razonable.
+- La regla escrita ese día dice: si el MAE privado queda fuera de 0.0056–0.0166, «el modelo generativo del ABC no describía bien octubre». La regla se cumplió. Lo honesto es contarlo así: **la incertidumbre del simulador no era honesta; sobreestimó el error** (para el 06, predicho 0.0115 frente a real 0.004181, unas 2.7 veces más). No se cuenta como un acierto de la banda ni se reinterpreta la banda después.
+- Por lo mismo, ninguna banda de la app debe salir de ese simulador. Ver [R16](../investigacion/experimentos/R16-privado-vs-prediccion.md).
 
 ## "Llamar primero a estos clientes" (D4)
 
@@ -36,7 +41,7 @@ El contraste 1 es el más fuerte: **la predicción quedó registrada en git ante
 - **Banco:** "Banco Andino" (nombre ficticio, igual que el banco ficticio del reto). **No se usa el nombre, el logo ni los colores de un banco real.**
 - **Escena:** octubre de 2025. El banco prepara su campaña de consumo el mismo mes en que empiezan las solicitudes del 8.º retiro de AFP y en que Indecopi sanciona las llamadas sin permiso.
 - **Pregunta del caso:** con capacidad para llamar al 25 % de su cartera, ¿a quién llama primero, cuántos créditos espera y a cuántos clientes deja de molestar?
-- **Final del caso:** el viernes a las 7:00 pm, Kaggle revela cómo le fue en realidad (contraste 1).
+- **Final del caso:** el viernes a las 7:00 pm Kaggle reveló cómo le fue en realidad (contraste 1): 12.º con 0.005530, y el 06, que no marcamos, habría sido 1.º con 0.004181 ([R16](../investigacion/experimentos/R16-privado-vs-prediccion.md)).
 
 ## Relación con el jurado y el evento
 

@@ -13,7 +13,7 @@
 | D5 | ¿Qué datos se publican? | **Se decide después** | Mientras tanto, solo local. Base del caso: octubre de 2025, con el 8.º retiro de AFP y las multas de Indecopi ([`12`](12-caso-real.md)) |
 | D6 | ¿IA? | **Tomada** | IA local ligera solo en la versión descargable (recomendado: Qwen3 0.6B con llama.cpp y candado de cifras). La web, sin IA |
 | D7 | ¿Capturas del MVP en el pitch? | **Tomada, ampliada** | Sí, más una apertura con una llamada simulada al celular. Plan en [`../pitch/README.md`](../pitch/README.md) |
-| D8 | ¿Qué tasas muestra el MVP? | **Tomada (4 dic, noche)** | Por defecto `envio-06`, el centro del modelo (forma 019, nivel 0.200, γ 1.00). Que el 06 es el centro consta desde el 3 dic, 21:15 (tag `envio-06`); la decisión de mostrarlo por defecto se tomó el 4 dic de noche, **después** de ver el privado. `envio-03`, `envio-05` y `envio-11` quedan como escenarios. Contrato en `mvp/exportar.py` (issue #46) |
+| D8 | ¿Qué tasas muestra el MVP? | **Tomada (4 dic, noche)** | Por defecto `envio-06`, el centro del modelo (forma 019, nivel 0.200, γ 1.00). **Lo probado en git:** el 06 existe como «el centro del modelo» desde el 3 dic, 21:15 (tag `envio-06`, commit `892ac37`, `envios/registro.md`). **Lo que no está probado:** que se haya elegido como valor por defecto antes del privado. Los commits que lo dejan por defecto (`8c35b23` y `f3b9d7e`) son del 4 dic, 23:58, **después** de las 19:00 en que se publicó el privado; no hay ningún registro anterior. Por eso no se dice «se fijó antes del privado»: se dice que el 06 es el centro desde el 3 dic y que la decisión de mostrarlo por defecto se documentó con el privado ya publicado. `envio-03`, `envio-05` y `envio-11` quedan como escenarios. Contrato en `mvp/exportar.py` (issue #46) |
 
 ## Decisiones nuevas (abiertas)
 
@@ -39,5 +39,5 @@
 
 ## Lo que ya está decidido (fuera de este documento)
 
-- El modelo está congelado y los finales son 03 + 04 + 05 (R03, R08, `registro.md`).
+- El modelo se congeló y los finales marcados fueron 03 + 05 + 11 (R15, `registro.md`). Quedaron 12.º con 0.005530 en el privado ([R16](../investigacion/experimentos/R16-privado-vs-prediccion.md)). (El 3 dic, la terna propuesta era 03 + 04 + 05; el 4 dic, 14:42, 04 salió y entró 11.)
 - No se suben datos de clientes a git (ficha 700, AGENTS.md).

@@ -1,5 +1,13 @@
 # 13 · Mejoras del MVP para la semifinal (sáb 5 dic)
 
+> **Nota del 5 dic (después del commit `e40528d`).** Las 3 mejoras ★ de este documento **ya están implementadas en el MVP**: el rango de créditos (★ 1), las molestias por crédito frente al azar (★ 2), la sección «Lo que predijimos y lo que pasó» (★ 3) y los niveles oficiales por mes 18.2 / 18.2 / 28.4 / 19.4 % (`mvp/escenarios.py`, `mvp/app/src/analisis.ts` y sus pruebas). Lo que **sigue pendiente** es solo esto:
+>
+> 1. Decir **«quedamos 12.º»** en la primera línea de la vista de evidencia (hoy no aparece en el código del MVP).
+> 2. El **consentimiento como límite** de la capacidad (mejora 6).
+> 3. La respuesta a **«¿por qué están en la semifinal siendo 12.º?»**: **la debe dar el humano**; no se inventa aquí.
+>
+> El resto del documento se conserva tal como se escribió el 5 dic, como diagnóstico de partida. Dos avisos sobre sus fuentes: (a) `docs/transferencia/` (post-mortem `06`, `07`, `03`) **no existe en este repo** (estaba sin commitear en otra máquina), así que las cifras que solo se apoyan en ella (el piso ≈ 0.0051, «210 y 164 de 220 ternas», `postmortem_privado.py`) **no están verificadas aquí**; lo que sí consta en el repo está en `envios/registro.md` y en [R16](../investigacion/experimentos/R16-privado-vs-prediccion.md). (b) Los puntos «D8» y «contraste 1» de la sección «Lo del plan que ya no tiene sentido» **ya se corrigieron** en `09-decisiones.md` y `12-caso-real.md`, y `01-reto-y-modelo.md` ya dice 03 + 05 + 11 y 12 equipos.
+
 > Investigador de producto, 5 dic. Lee el MVP de la rama `feat/48-mvp-web` (commit `9ed556a` y los cambios sin commitear de otros agentes) y el post-mortem del privado (`docs/transferencia/06`, `07`, `03`, aún sin commitear). **La rúbrica de la semifinal no está en el repo** (`evaluacion.md` y `entregables.md` todavía dicen «llega el vie 4 dic»): el diagnóstico usa lo publicado (jurados, taller de storytelling) y lo marca como inferencia. Si el humano tiene la rúbrica, se reordena con ella.
 
 ## En corto
@@ -140,5 +148,5 @@
 
 1. Pegar la rúbrica de la semifinal en `evaluacion.md` y reordenar este archivo con ella.
 2. Dar la respuesta oficial a «¿cómo pasaron siendo 12.º?».
-3. Corregir D8 en `09-decisiones.md` y el contraste 1 de `12-caso-real.md` (lo hace quien edite los docs; este archivo no los toca).
+3. ~~Corregir D8 en `09-decisiones.md` y el contraste 1 de `12-caso-real.md`~~ Hecho el 5 dic.
 4. Aprobar las 3 ★ y quién las construye; pedir al revisor que confirme la cifra de molestias por crédito.
