@@ -1,0 +1,52 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { captacion, molestias, molestiasAzar, rangoCreditos, robustez, tasasDe } from "./analisis";
+import type { Datos } from "./datos";
+import init from "./nucleo/nucleo_web";
+
+// datos.json es local (agregados del reto, fuera de git): `pnpm datos` lo genera
+const d: Datos = JSON.parse(readFileSync(new URL("../public/datos.json", import.meta.url), "utf8"));
+const total = d.clientes.reduce((a, b) => a + b, 0);
+
+// Antes de recolectar las pruebas: los `describe` llaman al núcleo al cargarse
+await init({ module_or_path: readFileSync(new URL("./nucleo/nucleo_web_bg.wasm", import.meta.url)) });
+
+describe("molestias por crédito (ficha 500 §363 y niveles de cierre-kaggle.md)", () => {
+  it("mayo al 25 %: el modelo pide 3.0 llamadas sin interés por crédito; el azar, 4.5", () => {
+    const m = d.evidencia.meses["2025-05"];
+    expect(molestias(0.25, m.modelo * m.nivel)).toBeCloseTo(3.03, 2);
+    expect(molestiasAzar(m.nivel)).toBeCloseTo(4.49, 2);
+  });
+});
+
+describe("robustez de la lista al 25 %", () => {
+  const t = tasasDe(d, d.escenarios[d.por_defecto]);
+  const pruebas = robustez(d, t, 0.25);
+
+  it("la lista solo cambia con 07 (el perfil que se llama en parte) y con 11 (otra forma)", () => {
+    const distintos = pruebas.filter((p) => !p.mismaLista).map((p) => p.escenario);
+    expect(distintos).toEqual(["envio-07", "envio-11"]);
+    expect(pruebas.find((x) => x.escenario === "envio-07")!.costo).toBeLessThan(0.0001);
+  });
+
+  it("donde la lista es la misma, equivocarse de escenario no cuesta nada", () => {
+    for (const p of pruebas.filter((x) => x.mismaLista)) expect(p.costo).toBeLessThan(1e-9);
+  });
+
+  it("si octubre fuera como el 11, se perderían menos de 0.5 puntos", () => {
+    const p = pruebas.find((x) => x.escenario === "envio-11")!;
+    expect(p.costo).toBeGreaterThan(0);
+    expect(p.costo).toBeLessThan(0.005);
+  });
+
+  it("captar con la lista óptima al 100 % es todo; al 25 %, el 33.7 % del 06", () => {
+    expect(captacion(t, t, d.clientes, 1)).toBeCloseTo(1, 12);
+    expect(captacion(t, t, d.clientes, 0.25)).toBeCloseTo(0.337, 3);
+  });
+});
+
+it("rango de créditos: niveles oficiales de mayo (18.2 %) a julio (28.4 %)", () => {
+  const [lo, hi] = rangoCreditos(d, total);
+  expect(lo / total).toBeCloseTo(0.182, 6);
+  expect(hi / total).toBeCloseTo(0.284, 6);
+});

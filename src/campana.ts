@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { molestias, molestiasAzar, rangoCreditos, robustez } from "./analisis";
 import type { Datos, Escenario } from "./datos";
 import { plan, tasas } from "./nucleo/nucleo_web";
 
@@ -31,10 +32,14 @@ export function useCampana(d: Datos) {
   const elegir = (e: Escenario) => { setForma(e.forma); setNivel(e.nivel); setGamma(e.gamma); };
   const porPerfil = new Map(resultado.pasos.map((s) => [s.perfil, s]));
   const total = d.clientes.reduce((a, b) => a + b, 0);
+  const pruebas = useMemo(() => robustez(d, t, capacidad), [d, t, capacidad]);
+  const rango = useMemo(() => rangoCreditos(d, total), [d, total]);
+  const creditos = resultado.captado * resultado.demanda;
 
   return {
     capacidad, setCapacidad, forma, nivel, setNivel, gamma, setGamma, elegir,
-    t, porPerfil, total, ...resultado,
+    t, porPerfil, total, ...resultado, pruebas, rango, creditos,
+    molestias: molestias(resultado.llamados * total, creditos), molestiasAzar: molestiasAzar(nivel),
   };
 }
 

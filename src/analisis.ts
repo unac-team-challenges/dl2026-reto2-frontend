@@ -1,0 +1,52 @@
+import type { Datos, Escenario } from "./datos";
+import { plan, tasas } from "./nucleo/nucleo_web";
+
+/** Tasas de un escenario con el núcleo (las mismas que reproducen el envío a Kaggle). */
+export function tasasDe(d: Datos, e: Escenario): number[] {
+  return Array.from(tasas(new Float64Array(d.formas[e.forma]), new Uint32Array(d.clientes), e.nivel, e.gamma));
+}
+
+/** Fracción de la demanda real (`real`) que capta la lista armada con `lista` a la capacidad dada. */
+export function captacion(lista: number[], real: number[], clientes: number[], capacidad: number): number {
+  const p = plan(new Float64Array(lista), new Uint32Array(clientes), capacidad);
+  const perfiles = Array.from(p.perfiles), partes = Array.from(p.partes);
+  p.free();
+  const demanda = real.reduce((a, t, i) => a + t * clientes[i], 0);
+  return perfiles.reduce((a, i, k) => a + partes[k] * clientes[i] * real[i], 0) / demanda;
+}
+
+/** Perfiles que se llaman (con parte > 0), como conjunto ordenado para comparar listas. */
+function llamados(t: number[], clientes: number[], capacidad: number): string {
+  const p = plan(new Float64Array(t), new Uint32Array(clientes), capacidad);
+  const s = Array.from(p.perfiles).filter((_, k) => p.partes[k] > 0).sort((a, b) => a - b).join();
+  p.free();
+  return s;
+}
+
+export type Prueba = { escenario: string; mismaLista: boolean; costo: number };
+
+/**
+ * ¿Cambia la lista si octubre sale como otro escenario? `costo` = puntos de captación que se pierden por llamar
+ * con nuestra lista en vez de la mejor lista de ese escenario (0 si la lista es la misma).
+ */
+export function robustez(d: Datos, nuestra: number[], capacidad: number): Prueba[] {
+  const base = llamados(nuestra, d.clientes, capacidad);
+  return Object.entries(d.escenarios).map(([k, e]) => {
+    const real = tasasDe(d, e);
+    const mejor = captacion(real, real, d.clientes, capacidad);
+    const costo = Math.max(0, mejor - captacion(nuestra, real, d.clientes, capacidad));
+    return { escenario: k, mismaLista: llamados(real, d.clientes, capacidad) === base, costo };
+  });
+}
+
+/** Llamadas a quien no quería el crédito por cada crédito colocado. */
+export const molestias = (llamadas: number, creditos: number) => (llamadas - creditos) / creditos;
+
+/** Lo mismo llamando al azar: de cada llamada, solo `nivel` termina en crédito. */
+export const molestiasAzar = (nivel: number) => (1 - nivel) / nivel;
+
+/** Créditos esperados si octubre tuviera el nivel de alguno de los meses de entrenamiento. */
+export function rangoCreditos(d: Datos, total: number): [number, number] {
+  const niveles = Object.values(d.evidencia.meses).map((m) => m.nivel);
+  return [Math.min(...niveles) * total, Math.max(...niveles) * total];
+}
