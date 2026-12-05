@@ -72,7 +72,7 @@ docs/pitch/     guion de 7 minutos, jurado y diapositivas de la semifinal
 
 ## CI
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) compila WASM, ejecuta el lint y el build. Clona `backend` con el secreto `BACKEND_READ_TOKEN` (token con lectura sobre ese repo). No corre Vitest porque necesita `datos.json`.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) compila WASM, ejecuta el lint y el build. Clona `backend` (repo público) para compilar el núcleo. No corre Vitest porque necesita `datos.json`.
 
 ## Más información
 
