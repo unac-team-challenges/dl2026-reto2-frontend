@@ -181,3 +181,20 @@ test("móvil: la matriz, el panel y el centro de llamadas caben sin scroll horiz
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+test("ruta: cada pantalla tiene su URL, sobrevive a recargar y corrige las que no existen", async ({ page }) => {
+  const e = errores(page);
+  await page.goto("/#/campanas/decision");
+  await page.reload();
+  await expect(page.getByRole("tab", { name: "Decidir" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("button", { name: "Campañas" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Riesgos" }).click();
+  await expect(page).toHaveURL(/#\/riesgos\/evidencia$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/campanas\/decision$/);
+  await page.goto("/#/campanas/evidencia"); // «evidencia» no es de Campañas
+  await expect(page).toHaveURL(/#\/campanas\/decision$/);
+  await page.goto("/#/nada/xyz");
+  await expect(page).toHaveURL(/#\/gerencia\/resumen$/);
+  expect(e).toEqual([]);
+});

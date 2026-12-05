@@ -1,8 +1,8 @@
-import { lazy, Suspense, useLayoutEffect, useState } from "react";
-import { flushSync } from "react-dom";
+import { useNavigate, useParams } from "@tanstack/react-router";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Cabecera, Titular } from "@/components/layout/Cabecera";
 import { Pestanas } from "@/components/layout/Pestanas";
-import { VISTAS, type Vista } from "@/config/navegacion";
+import { AREAS, VISTAS, type Vista } from "@/config/navegacion";
 import { Asistente } from "@/features/asistente/Asistente";
 import { Banco } from "@/features/banco/Banco";
 import { Decision } from "@/features/decision/Decision";
@@ -30,46 +30,33 @@ const TITULOS: Record<Vista, string> = {
   banco: "Cómo lo usaría el banco mañana",
 };
 
-/** Cada área del banco ve solo sus pantallas; la primera es la que se abre al elegirla. */
-const AREAS: { nombre: string; vistas: Vista[] }[] = [
-  // Dentro de un área nada se repite: Resumen ya trae el 3D y las cifras; el centro de llamadas ya trae la lista
-  { nombre: "Gerencia", vistas: ["resumen", "evidencia"] },
-  { nombre: "Campañas", vistas: ["decision", "relieve"] },
-  { nombre: "Centro de llamadas", vistas: ["llamadas"] },
-  { nombre: "Riesgos", vistas: ["evidencia", "decision"] },
-  { nombre: "Legal y tecnología", vistas: ["banco", "evidencia"] },
-];
-
-/** Cambio de pestaña con View Transitions (entrada y salida); sin soporte, cambia directo. */
-function transicion(cambio: () => void) {
-  if (!document.startViewTransition) return cambio();
-  // Se salta si la ventana cambia de tamaño a mitad (girar el móvil): no es un error
-  document.startViewTransition(() => flushSync(cambio)).ready.catch(() => {});
-}
-
 export default function App({ d }: { d: Datos }) {
   const c = useCampana(d);
-  const [area, setArea] = useState(AREAS[0]);
-  const [vista, setVista] = useState<Vista>("resumen");
+  // Área y vista salen de la ruta (`#/campanas/decision`); el router ya corrigió las que no existen
+  const { area: slug, vista } = useParams({ strict: false }) as { area: string; vista: Vista };
+  const area = AREAS.find((a) => a.slug === slug) ?? AREAS[0];
+  const navegar = useNavigate();
   // El 3D queda montado tras la primera visita: desmontar el Canvas rompe las etiquetas Html de drei
-  const con3D = useEstado((e) => e.con3D);
+  const visitado3D = useEstado((e) => e.con3D);
+  const con3D = visitado3D || vista === "relieve";
   const { marcar3D, abrirGuia, cerrarGuia } = useEstado.getState();
   // Primera visita: la guía se abre una vez y queda marcada al abrirse (aunque se cierre la pestaña)
   const guia = useEstado((e) => e.guiaAbierta);
+  useEffect(() => { if (vista === "relieve") marcar3D(); }, [vista, marcar3D]);
   useLayoutEffect(() => { if (!yaVista()) { marcarVista(); abrirGuia(); } }, [abrirGuia]);
   const pestanas = area.vistas.map((v) => [v, VISTAS[v]] as const);
   const k = area.vistas.indexOf(vista);
-  const ir = (v: Vista) => transicion(() => { setVista(v); if (v === "relieve") marcar3D(); });
-  const elegirArea = (a: (typeof AREAS)[number]) => transicion(() => {
-    setArea(a); setVista(a.vistas[0]); if (a.vistas[0] === "relieve") marcar3D();
-  });
+  // viewTransition: el router usa View Transitions (entrada y salida); sin soporte, cambia directo
+  const ir = (v: Vista) => navegar({ to: "/$area/$vista", params: { area: area.slug, vista: v }, viewTransition: true });
+  const elegirArea = (a: (typeof AREAS)[number]) =>
+    navegar({ to: "/$area/$vista", params: { area: a.slug, vista: a.vistas[0] }, viewTransition: true });
 
   return (
     <div className="app">
       <Cabecera d={d} ayuda={abrirGuia} />
       <nav className="areas" aria-label="Áreas del banco" data-guia="areas">
         {AREAS.map((a) => (
-          <button key={a.nombre} type="button" aria-pressed={a === area} onClick={() => elegirArea(a)}>{a.nombre}</button>
+          <button key={a.slug} type="button" aria-pressed={a.slug === area.slug} onClick={() => elegirArea(a)}>{a.nombre}</button>
         ))}
       </nav>
       <div className="cuerpo">
@@ -110,7 +97,7 @@ export default function App({ d }: { d: Datos }) {
       </main>
       </div>
       <Asistente d={d} c={c} vista={vista} />
-      {guia && <Guia pasos={pasosDe(vista)} cerrar={cerrarGuia} />}
+      {guia && <Guia key={vista} pasos={pasosDe(vista)} cerrar={cerrarGuia} />}
     </div>
   );
 }

@@ -1,8 +1,9 @@
+import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { cargarDatos } from "@/lib/datos";
 import { useEstado } from "@/stores/estado";
-import App from "./App";
+import { crearRouter } from "./router";
 import "@fontsource-variable/ibm-plex-sans";
 import "@fontsource-variable/source-serif-4";
 import "./estilos/tokens.css";
@@ -20,7 +21,7 @@ const raiz = createRoot(document.getElementById("raiz")!);
 cargarDatos()
   .then((datos) => {
     useEstado.getState().iniciar(datos.escenarios[datos.por_defecto]);
-    raiz.render(<StrictMode><App d={datos} /></StrictMode>);
+    raiz.render(<StrictMode><RouterProvider router={crearRouter(datos)} /></StrictMode>);
   })
   .catch((e) =>
     raiz.render(
