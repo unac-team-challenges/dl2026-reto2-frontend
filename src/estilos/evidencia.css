@@ -1,0 +1,5 @@
+.evidencia { display: grid; gap: 44px; max-width: 900px; }
+.evidencia h2 { font-size: 22px; font-weight: 600; margin: 0 0 8px; }
+.evidencia p { margin: 0 0 12px; max-width: 72ch; }
+.evidencia tr.llamada td { background: var(--llamar-suave); }
+.regla { border-left: 3px solid var(--hondo); padding: 8px 14px; background: var(--blanco); border-radius: 0 8px 8px 0; }

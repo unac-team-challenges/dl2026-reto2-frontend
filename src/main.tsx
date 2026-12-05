@@ -3,7 +3,11 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import { cargarDatos } from "./datos";
 import init from "./nucleo/nucleo_web";
-import "./estilos.css";
+import "@fontsource-variable/ibm-plex-sans";
+import "./estilos/base.css";
+import "./estilos/decision.css";
+import "./estilos/evidencia.css";
+import "./estilos/relieve.css";
 
 const raiz = createRoot(document.getElementById("raiz")!);
 Promise.all([init(), cargarDatos()])

@@ -1,0 +1,68 @@
+/* Tokens de la ficha 700: gris frío, tinta, verde azulado para la tasa y ámbar solo para «llamar». */
+:root {
+  --papel: #EEF1F4; --blanco: #FFFFFF; --tinta: #1C2733; --suave: #5B6B7A; --tenue: #8A97A3;
+  --linea: #C9D3DC; --linea-2: #DDE4EA; --frio: #E3ECEF; --hondo: #0F4C5C; --llamar: #E0A100;
+  --llamar-suave: #FBEFC9; --alerta: #9A3B1E;
+  --curva: cubic-bezier(.2, .7, .2, 1); --cab-alto: 52px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--cab-alto) + 16px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font: 16px/1.55 "IBM Plex Sans Variable", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 72px; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+.marca { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--hondo); font-weight: 650; }
+.marca svg { width: 30px; height: 24px; }
+h1 { font-size: clamp(26px, 3.1vw, 38px); line-height: 1.12; font-weight: 600; letter-spacing: -0.018em;
+     margin: 0 0 10px; max-width: 32ch; }
+.bajada { color: var(--suave); margin: 0 0 24px; max-width: 66ch; }
+
+.vistas { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; height: var(--cab-alto); align-items: end;
+          margin: 0 -24px 28px; padding: 0 24px; background: color-mix(in srgb, var(--papel) 88%, transparent);
+          backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+.vistas button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none;
+                 padding: 10px 14px; color: var(--suave); transition: color .2s, border-color .25s var(--curva); }
+.vistas button:hover { color: var(--tinta); }
+.vistas button[aria-selected=true] { color: var(--tinta); border-bottom-color: var(--hondo); font-weight: 600; }
+
+button { font: inherit; font-size: 14px; color: var(--tinta); cursor: pointer; border: 1px solid var(--linea);
+         background: var(--blanco); border-radius: 6px; padding: 7px 12px; }
+button:active { transform: translateY(1px); }
+button[aria-pressed=true] { background: var(--hondo); border-color: var(--hondo); color: var(--blanco); }
+:focus-visible { outline: 3px solid var(--llamar); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cargando, .nota { color: var(--suave); font-size: 13px; }
+.aviso { border-left: 3px solid var(--alerta); padding: 8px 12px; background: #F8EDE8; border-radius: 0 6px 6px 0;
+         font-size: 14px; margin: 12px 0 0; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+th { text-align: left; font-weight: 600; color: var(--suave); padding: 8px; border-bottom: 1px solid var(--linea);
+     position: sticky; top: var(--cab-alto); background: var(--papel); z-index: 1; }
+td { padding: 8px; border-bottom: 1px solid var(--linea-2); }
+.num { text-align: right; }
+.barra { height: 8px; background: var(--frio); border-radius: 4px; overflow: hidden; min-width: 80px; }
+.barra i { display: block; height: 100%; background: var(--hondo); transform-origin: left;
+           transition: transform .45s var(--curva); }
+.notas { font-size: 13px; color: var(--suave); max-width: 80ch; }
+.notas p { margin: 0 0 8px; }
+@media (max-width: 760px) { .tabla { overflow-x: auto; } th { position: static; } }
+
+/* Cambio de pestaña: solo la vista se mueve; la cabecera queda quieta. */
+.vista:not([hidden]) { view-transition-name: vista; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(vista) { animation: salir .14s ease-in both; }
+::view-transition-new(vista) { animation: entrar .3s var(--curva) both; }
+@keyframes salir { to { opacity: 0; } }
+@keyframes entrar { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: 1ms !important; transition-duration: 1ms !important;
+  }
+}
