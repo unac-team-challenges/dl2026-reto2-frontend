@@ -3,7 +3,7 @@ import type { Campana } from "@/hooks/campana";
 import type { Datos } from "@/lib/datos";
 import { pct } from "@/lib/formato";
 import Escena from "./Escena";
-import { Leyenda } from "./Leyenda";
+import { ClaveColores, Leyenda, TitulosEjes } from "./Leyenda";
 import { usePaleta } from "./paleta";
 import { ESTIMADO, etiquetaMes, SelectorMes } from "./SelectorMes";
 import { corteDelPlan } from "./terreno";
@@ -35,7 +35,7 @@ export default function Relieve3D({ d, c, activo }: { d: Datos; c: Campana; acti
   return (
     <section className="relieve" aria-labelledby="t-relieve">
       <h2 id="t-relieve" className="sr">Relieve 3D de la matriz de perfiles</h2>
-      <div className="rel-fig" data-guia="relieve">
+      <div className="rel-fig">
         <SelectorMes meses={meses} a={a} />
         <p className="sr" aria-live="polite">
           {`${etiquetaMes(mes)}: el perfil más alto es ${d.perfiles[top]} (avance de cuotas ${filas[Math.floor(top / 5)]}, `
@@ -48,16 +48,20 @@ export default function Relieve3D({ d, c, activo }: { d: Datos; c: Campana; acti
             La misma información está en la pestaña «Decidir».
           </p>
         ) : (
-          <div className="relieve-lienzo" aria-hidden="true">
-            <Escena t={t} lo={lo} max={max} pasos={pasos} corte={corte} reducir={a.reducir} activo={activo} paleta={paleta}
-              filas={filas} columnas={columnas} onLento={() => setLento(true)} />
+          <div className="relieve-marco">
+            <div className="relieve-lienzo" aria-hidden="true">
+              <Escena t={t} lo={lo} max={max} pasos={pasos} corte={corte} reducir={a.reducir} activo={activo} paleta={paleta}
+                filas={filas} columnas={columnas} nombres={d.perfiles} clientes={d.clientes} onLento={() => setLento(true)} />
+              <TitulosEjes />
+            </div>
+            <ClaveColores hayPlan={corte !== undefined} />
           </div>
         )}
       </div>
       <div className="rel-texto">
         <Leyenda lo={lo} max={max} />
         <p className="relieve-nota">
-          Altura = tasa del mes, en la misma escala para todos. Arrastra para girar.
+          Altura = tasa del mes, en la misma escala para todos. Arrastra para girar (la cámara se queda quieta en cuanto la tocas); pasa el mouse o toca una torre para ver su perfil.
         </p>
       </div>
     </section>

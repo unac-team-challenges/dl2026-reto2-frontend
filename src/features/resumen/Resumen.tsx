@@ -77,12 +77,12 @@ export function Resumen({ d, c, figura }: { d: Datos; c: Campana; figura: ReactN
       </section>
       <section className="fig-relieve" aria-labelledby="t-fig-relieve">
         <p className="etiqueta">Fig. 2</p>
-        <h2 id="t-fig-relieve">Lo que asoma sobre el plano es a quién llamar</h2>
+        <h2 id="t-fig-relieve">Lo que pasa el corte es a quién llamar</h2>
         <Suspense fallback={<p className="cargando">Cargando la figura 3D…</p>}>
           {figura}
         </Suspense>
         <p className="pie-figura">
-          Altura = probabilidad en octubre. Arrastra para girar.
+          Altura = probabilidad en octubre. Arrastra para girar; pasa el mouse o toca una torre para ver su perfil.
         </p>
       </section>
     </div>
