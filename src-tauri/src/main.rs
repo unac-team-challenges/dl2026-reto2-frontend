@@ -31,7 +31,7 @@ fn exportar_lista(
         .map_err(|e| format!("No encuentro la carpeta de Descargas: {e}"))?;
     let ruta = carpeta.join(format!(
         "campana-{}.csv",
-        chrono::Local::now().format("%Y-%m-%d-%H%M%S")
+        chrono::Local::now().format("%Y-%m-%d-%H%M%S%3f")
     ));
     // create_new: nunca pisa una exportación anterior
     std::fs::File::create_new(&ruta)
