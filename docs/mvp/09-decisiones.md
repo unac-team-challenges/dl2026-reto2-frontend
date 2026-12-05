@@ -23,6 +23,8 @@
 | N2 | Modelo de IA local | Qwen3 0.6B · Qwen3 1.7B · FunctionGemma 270M | **Qwen3 0.6B**, medido en la laptop de la demo antes de fijarlo |
 | N3 | Alcance si falta tiempo | Recortar en el orden de [`11`](11-tres-versiones.md) | Web y núcleo primero, luego CLI y MCP, luego Tauri, luego IA |
 | N4 | ¿El caso usa el retiro de AFP? | Sí · Solo Indecopi | **Solo si el recuadro 8 del BCRP lo respalda.** Si no, el caso se queda con Indecopi y el resultado de Kaggle |
+| N5 | ¿Cómo llega la web a Vercel? (anotada el 5 dic, para después) | Build en GitHub Actions que sube `dist/` ya armado · Rust y `wasm-pack` instalados en el build de Vercel · Seguir solo en local | **Depende de D5.** Hoy Vercel falla por tres motivos: `vite.config.ts` corta el build sin `D5_PUBLICAR=si`, `datos.json` no está en el repo (sale de `mvp/exportar.py` con los datos locales) y la imagen de Vercel no trae Rust para `wasm-pack`. Si D5 sale que sí, lo más simple es construir en Actions y subir el resultado ya armado |
+| N6 | Descargables en GitHub Releases (anotada el 5 dic, para después) | `tauri-action` para escritorio y `cargo-dist` para la CLI y el MCP ([`08`](08-despliegue.md)) | Sin configurar. Va después de D5, porque los descargables también leen `datos.json` |
 
 ## Mediciones que faltan (antes de prometerlas)
 
