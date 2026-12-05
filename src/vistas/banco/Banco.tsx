@@ -17,11 +17,11 @@ export function Banco({ d, c }: { d: Datos; c: Campana }) {
         </div>
         <div>
           <dt>Con los sistemas del banco</dt>
-          <dd>La lista sale en CSV para el marcador o el CRM.</dd>
+          <dd>La lista sale en CSV para el marcador o el CRM; la app de escritorio la guarda con su huella SHA-256.</dd>
         </div>
         <div>
           <dt>Uso responsable</dt>
-          <dd>Solo totales por perfil, ningún dato de un cliente. Mide probabilidad, no causa.</dd>
+          <dd>Solo totales por perfil, ningún dato de un cliente. El banco filtra a quien no dio su consentimiento antes de llamar. Mide probabilidad, no causa.</dd>
         </div>
         <div>
           <dt>Antes de escalar</dt>

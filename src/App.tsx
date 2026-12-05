@@ -27,7 +27,6 @@ const VISTAS = {
 } as const;
 type Vista = keyof typeof VISTAS;
 
-/** Cada área del banco ve solo sus pantallas; la primera es la que se abre al elegirla. */
 /** Título corto de cada pantalla; el titular largo con la idea central solo va en Resumen. */
 const TITULOS: Record<Vista, string> = {
   resumen: "Llama primero a quien ya avanzó sus cuotas y tiene su deuda en otros bancos",
@@ -38,6 +37,7 @@ const TITULOS: Record<Vista, string> = {
   banco: "Cómo lo usaría el banco mañana",
 };
 
+/** Cada área del banco ve solo sus pantallas; la primera es la que se abre al elegirla. */
 const AREAS: { nombre: string; vistas: Vista[] }[] = [
   // Dentro de un área nada se repite: Resumen ya trae el 3D y las cifras; el centro de llamadas ya trae la lista
   { nombre: "Gerencia", vistas: ["resumen", "evidencia"] },
