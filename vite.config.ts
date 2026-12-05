@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
@@ -6,4 +7,4 @@ import { defineConfig } from "vite";
 if (process.env.VERCEL && process.env.D5_PUBLICAR !== "si") {
   throw new Error("D5 sin decidir: no se publica datos.json (docs/mvp/09-decisiones.md). Define D5_PUBLICAR=si.");
 }
-export default defineConfig({ plugins: [react()], base: "./" });
+export default defineConfig({ plugins: [react()], base: "./", resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } } });

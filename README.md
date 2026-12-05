@@ -17,14 +17,14 @@ Los tres se clonan **lado a lado** (`backend/`, `frontend/`, `infra/`): `pnpm da
 ```text
 backend/mvp/exportar.py  →  public/datos.json  (contrato único, versionado)
                                    ↓
-              Vite + React 19 + TypeScript (núcleo en src/nucleo.ts)  →  dist/  (estático)
+              Vite + React 19 + TypeScript (núcleo en src/lib/nucleo.ts)  →  dist/  (estático)
                                    ├─ web (Vercel, pendiente de D5)
                                    └─ Tauri 2 → .deb / AppImage
 ```
 
 - La vista por defecto es 2D: matriz, KPI y lista de llamadas. El 3D (`vistas/relieve`) es una pestaña de exploración.
 - Sin red en tiempo de ejecución: sin CDN, fuentes web ni analítica.
-- Las cifras salen del núcleo en TypeScript (`src/nucleo.ts`); una prueba las compara con los envíos de Kaggle.
+- Las cifras salen del núcleo en TypeScript (`src/lib/nucleo.ts`); una prueba las compara con los envíos de Kaggle.
 
 ## Requisitos
 
@@ -58,8 +58,11 @@ pnpm dev                                # http://127.0.0.1:5173
 ## Estructura
 
 ```text
-src/            App.tsx, vistas/ (decision, evidencia, relieve), estado y análisis
-src/nucleo.ts   núcleo de cálculo (tasas y plan) en TypeScript
+src/            App.tsx, vistas/ (decision, evidencia, relieve), guia/, asistente/
+src/lib/        lógica pura (nucleo, analisis, datos, csv, formato) con sus pruebas
+src/stores/     estado global (zustand)
+src/hooks/      useCampana
+architecture.md orden de carpetas y migración por partes
 src-tauri/      app de escritorio (Tauri 2); solo escribe el CSV que arma la web
 e2e/            prueba de humo
 public/         datos.json (local)

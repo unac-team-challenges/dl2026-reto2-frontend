@@ -1,0 +1,89 @@
+import { type ReactNode, Suspense } from "react";
+import { Control } from "@/components/campana/Control";
+import type { Campana } from "@/hooks/campana";
+import type { Datos } from "@/lib/datos";
+import { fmt, pct } from "@/lib/formato";
+import { useTween } from "@/lib/movimiento";
+import { Curva } from "./Curva";
+
+// three.js pesa: las cifras se pintan primero y la figura 3D entra detrás
+
+/** Resumen: las tres cifras, la curva frente al azar, qué hacer el lunes y el relieve. El titular va en la cabecera. */
+export function Resumen({ d, c, figura }: { d: Datos; c: Campana; figura: ReactNode }) {
+  const azar = c.capacidad * c.demanda; // al azar, cada llamada acierta con la tasa media
+  const creditos = useTween(c.creditos, 1100, 0), extra = useTween(c.creditos - azar, 1100, 0);
+  const llamados = c.pasos.filter((s) => s.parte > 0);
+  const clientes = (s: (typeof llamados)[number]) => s.parte * d.clientes[s.perfil];
+  // Columnas 0–25 % y 25–50 %: menos de la mitad de su deuda está en este banco
+  const afuera = llamados.filter((s) => s.perfil % d.matriz.columnas.length < 2).reduce((a, s) => a + clientes(s), 0)
+    / llamados.reduce((a, s) => a + clientes(s), 0);
+  const lb = d.evidencia.linea_base;
+
+  return (
+    <div className="resumen">
+      <div className="cifras" aria-live="polite">
+        <div className="dato principal">
+          <p className="cifra">{fmt(creditos)}</p>
+          <p>clientes de tu lista tomarían un crédito</p>
+        </div>
+        <div className="dato">
+          <p className="cifra">+{fmt(extra)}</p>
+          <p>más que llamando al azar, con las mismas llamadas</p>
+        </div>
+        <div className="dato">
+          <p className="cifra">{(lb.historica / lb.modelo).toFixed(1)}×</p>
+          <p>menos error que repetir la tasa de meses pasados</p>
+        </div>
+      </div>
+
+      <section className="ganancia" aria-labelledby="t-ganancia" data-guia="duelo">
+        <p className="etiqueta">Fig. 1</p>
+        <h2 id="t-ganancia">Mismas llamadas, más créditos</h2>
+        <div data-guia="capacidad">
+          <Control id="capacidad-resumen" etiqueta="Clientes que puede llamar tu equipo" valor={c.capacidad}
+            mostrar={`${fmt(c.capacidad * c.total)} (${pct(c.capacidad)})`}
+            min={0.05} max={1} paso={0.05} cambiar={c.setCapacidad} />
+        </div>
+        <Curva d={d} c={c} />
+        <p className="pie-figura">
+          El área sombreada es lo que aporta el modelo.
+        </p>
+      </section>
+
+      <section className="lunes" aria-labelledby="t-lunes" data-guia="lunes">
+        <p className="etiqueta">Plan</p>
+        <h2 id="t-lunes">Qué hacer el lunes</h2>
+        <ol>
+          <li>
+            <h3>Llama a estos {llamados.length} perfiles, en este orden</h3>
+            <p className="fichas">
+              {llamados.map((s) => (
+                <span key={s.perfil} className="ficha" style={{ ["--i" as string]: s.paso }}>
+                  {d.perfiles[s.perfil]}{s.parte < 1 && <small> {pct(s.parte)}</small>}
+                </span>
+              ))}
+            </p>
+          </li>
+          <li>
+            <h3>Ofréceles traer su deuda</h3>
+            <p>El {pct(afuera)} tiene más de la mitad de su deuda en otros bancos.</p>
+          </li>
+          <li>
+            <h3>Pruébalo con la mitad antes de escalar</h3>
+            <p>Llama a la mitad de la lista; si en un mes toman más créditos, amplía.</p>
+          </li>
+        </ol>
+      </section>
+      <section className="fig-relieve" aria-labelledby="t-fig-relieve">
+        <p className="etiqueta">Fig. 2</p>
+        <h2 id="t-fig-relieve">Lo que asoma sobre el plano es a quién llamar</h2>
+        <Suspense fallback={<p className="cargando">Cargando la figura 3D…</p>}>
+          {figura}
+        </Suspense>
+        <p className="pie-figura">
+          Altura = probabilidad en octubre. Arrastra para girar.
+        </p>
+      </section>
+    </div>
+  );
+}
