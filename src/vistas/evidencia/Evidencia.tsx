@@ -12,8 +12,8 @@ export function Evidencia({ d }: { d: Datos; c: Campana }) {
       <Prediccion d={d} />
       <Kaggle d={d} />
       <section className="notas">
-        <p><strong>Datos:</strong> solo tasas y número de clientes por perfil. Ningún dato de clientes sale de la
-          máquina.</p>
+        <p><strong>Datos:</strong> solo agregados por perfil: tasas, número de clientes y tasa real de cada mes.
+          Ningún dato de un cliente individual; el plan se calcula aquí mismo, sin servidor.</p>
         <p><strong>Lo que no sabemos:</strong> si llamar causa el crédito (esto es propensión, no efecto) y el orden
           por cliente dentro de cada perfil: aún no lo medimos y no lo prometemos.</p>
       </section>

@@ -1,16 +1,17 @@
 import type { Campana } from "../../campana";
 import type { Datos } from "../../datos";
-import { pct } from "../../formato";
+import { cerca, pct } from "../../formato";
 import { Control } from "./Control";
 import { Escenarios } from "./Escenarios";
 
-const f4 = (x: number) => x.toFixed(4);
+const f4 = (x: number) => x.toFixed(4), f6 = (x: number) => x.toFixed(6);
 
 /** Escenario y supuestos, plegados: el centro ya está elegido; cada desvío muestra lo que costó en Kaggle. */
 export function Ajustes({ d, c }: { d: Datos; c: Campana }) {
   const centro = d.escenarios[d.por_defecto];
-  const nivel = d.escenarios["envio-05"], gamma = d.escenarios["envio-03"];
-  const fueraDelCentro = c.forma !== centro.forma || c.nivel !== centro.nivel || c.gamma !== centro.gamma;
+  const elegido = Object.values(d.escenarios)
+    .find((e) => e.forma === c.forma && cerca(e.nivel, c.nivel) && cerca(e.gamma, c.gamma));
+  const aMano = !elegido;
   return (
     <details className="ajustes">
       <summary>Cambiar el escenario o los supuestos</summary>
@@ -21,11 +22,21 @@ export function Ajustes({ d, c }: { d: Datos; c: Campana }) {
         min={0.8} max={1.2} paso={0.05} cambiar={c.setGamma} />
       <p className="nota">La tasa media cambia cuántos créditos se esperan; γ, cuánto se separan los perfiles.
         Ninguno cambia el orden de llamada.</p>
-      {fueraDelCentro && nivel && gamma && (
-        <p className="aviso" role="status">
-          Te alejas del centro. En Kaggle, subir la tasa media a {pct(nivel.nivel, 1)} costó
-          +{f4(nivel.mae_privado - centro.mae_privado)} de error, y bajar γ a {gamma.gamma.toFixed(2)},
-          +{f4(gamma.mae_privado - centro.mae_privado)}. Cubrirnos así nos sacó de la clasificación.
+      {elegido && elegido !== centro && (
+        <p className="aviso" role="note">
+          En Kaggle este escenario tuvo un error de {f6(elegido.mae_privado)} (el centro, {f6(centro.mae_privado)}):{" "}
+          {elegido.mae_privado < d.kaggle.privado_primero
+            ? "también habría quedado 1.º."
+            : elegido.mae_privado <= d.kaggle.privado_decimo
+              ? "dentro del top 10, pero peor que el centro."
+              : "fuera del top 10: cubrirnos así nos costó la clasificación directa."}
+        </p>
+      )}
+      {aMano && (
+        <p className="aviso" role="note">
+          Supuestos a mano, fuera de lo que probamos. En Kaggle, mover el nivel o γ fuera del centro siempre empeoró
+          el error: de {f4(centro.mae_privado)} a entre {f4(d.escenarios["envio-03"]?.mae_privado ?? 0)} y{" "}
+          {f4(d.escenarios["envio-05"]?.mae_privado ?? 0)}.
         </p>
       )}
     </details>

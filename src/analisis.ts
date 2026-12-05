@@ -15,10 +15,16 @@ export function captacion(lista: number[], real: number[], clientes: number[], c
   return perfiles.reduce((a, i, k) => a + partes[k] * clientes[i] * real[i], 0) / demanda;
 }
 
-/** Perfiles que se llaman (con parte > 0), como conjunto ordenado para comparar listas. */
+/** Huella de la lista: qué perfiles se llaman y en qué parte (el último puede ir en parte). */
 function llamados(t: number[], clientes: number[], capacidad: number): string {
   const p = plan(new Float64Array(t), new Uint32Array(clientes), capacidad);
-  const s = Array.from(p.perfiles).filter((_, k) => p.partes[k] > 0).sort((a, b) => a - b).join();
+  const partes = Array.from(p.partes);
+  const s = Array.from(p.perfiles)
+    .map((i, k) => [i, partes[k]] as const)
+    .filter(([, parte]) => parte > 0)
+    .sort(([a], [b]) => a - b)
+    .map(([i, parte]) => `${i}:${parte.toFixed(3)}`)
+    .join();
   p.free();
   return s;
 }
