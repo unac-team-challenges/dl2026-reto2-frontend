@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import { cargarDatos } from "./datos";
+import { useEstado } from "./estado";
 import "@fontsource-variable/ibm-plex-sans";
 import "@fontsource-variable/source-serif-4";
 import "./estilos/tokens.css";
@@ -17,7 +18,10 @@ import "./estilos/movil.css";
 
 const raiz = createRoot(document.getElementById("raiz")!);
 cargarDatos()
-  .then((datos) => raiz.render(<StrictMode><App d={datos} /></StrictMode>))
+  .then((datos) => {
+    useEstado.getState().iniciar(datos.escenarios[datos.por_defecto]);
+    raiz.render(<StrictMode><App d={datos} /></StrictMode>);
+  })
   .catch((e) =>
     raiz.render(
       <main><p role="alert">No se pudo cargar el MVP: {String(e)}. ¿Corriste <code>pnpm datos</code>?</p></main>,
