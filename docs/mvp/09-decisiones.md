@@ -28,6 +28,7 @@
 | N7 | ¿Se mantiene el núcleo en Rust? (5 dic) | Núcleo en Rust compartido (D2) · Núcleo en TypeScript en el frontend y servicio en Python (FastAPI) | **Aprobado el 5 dic: núcleo en TypeScript y servicio en Python.** Reemplaza a D2. Sin implementar. N5 y N6 se ajustan al implementar. Diseño: [backend#4](https://github.com/unac-team-challenges/dl2026-reto2-backend/pull/4), archivo `docs/superpowers/specs/2026-12-05-python-llm-local-design.md` |
 | N8 | ¿Cómo es el chatbot de IA local? (5 dic) | Agente libre · Intenciones cerradas con orquestador · Híbrido | **Aprobado: intenciones cerradas con orquestador**, solo con los datos de `datos.json`; extiende el asistente de respuestas fijas del PR #4. CLI y MCP pasan a Python (FastMCP) como objetivos secundarios. Sin implementar. Diseño: [backend#4](https://github.com/unac-team-challenges/dl2026-reto2-backend/pull/4) |
 | N9 | ¿Cómo llega la IA local al usuario? (5 dic) | Instalador todo en uno · App y servicio por separado · Intermedio | **MVP: app y servicio por separado** (`servicio/arrancar.sh`). **Después del MVP: instalador todo en uno.** Sin implementar |
+| N10 | ¿Qué alcance se entrega? (5 dic) | Web, escritorio y terminal · Solo web | **Decidido por el humano el 5 dic: solo web.** Tauri queda en segundo plano y la CLI/MCP fuera por ahora. Anula D3 y D6 mientras tanto, y pone N3 en su primer escalón. Detalle: [`17`](17-comunicacion-con-el-servicio.md) |
 
 ## Mediciones que faltan (antes de prometerlas)
 
