@@ -32,7 +32,7 @@ const POR_PANTALLA: Record<Vista, Paso[]> = {
   llamadas: [
     { ancla: "centro-llamadas", titulo: "Tu centro de llamadas",
       texto: "Pon cuántos clientes puede llamar tu equipo y cuántas llamadas hace un agente al día: te dice cuántos "
-        + "agentes necesitas. Desde aquí exportas la lista en CSV." },
+        + "agentes necesitas. En la app de escritorio, desde aquí exportas la lista en CSV." },
     LISTA,
   ],
   relieve: [
