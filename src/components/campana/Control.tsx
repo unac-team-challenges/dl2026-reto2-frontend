@@ -1,3 +1,5 @@
+import "./panel.css";
+
 type Props = {
   id: string; etiqueta: string; valor: number; mostrar: string;
   min: number; max: number; paso: number; cambiar: (v: number) => void;

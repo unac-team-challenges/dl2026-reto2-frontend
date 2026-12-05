@@ -7,6 +7,7 @@ import type { Datos } from "@/lib/datos";
 import { reducirMovimiento } from "@/lib/movimiento";
 import { Matriz } from "./Matriz";
 import { Panel } from "./Panel";
+import "./decision.css";
 
 /** Vista por defecto (2D): decidir a quién llamar. Es la que va a las diapositivas. */
 export function Decision({ d, c }: { d: Datos; c: Campana }) {

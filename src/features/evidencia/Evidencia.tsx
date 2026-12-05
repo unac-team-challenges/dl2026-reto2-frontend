@@ -3,6 +3,7 @@ import type { Datos } from "@/lib/datos";
 import { Kaggle } from "./Kaggle";
 import { Meses } from "./Meses";
 import { Prediccion } from "./Prediccion";
+import "./evidencia.css";
 
 /** «Cómo lo sabemos»: lo comprobado fuera de muestra, lo predicho frente a lo real y la procedencia. */
 export function Evidencia({ d }: { d: Datos; c: Campana }) {

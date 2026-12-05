@@ -6,6 +6,7 @@ import { fmt, pct } from "@/lib/formato";
 import { Ajustes } from "./Ajustes";
 import { Kpis } from "./Kpis";
 import { Robustez } from "./Robustez";
+import "./panel.css";
 
 /** Panel de la decisión: cuánto se puede llamar, qué se logra, qué tan segura es la lista y los supuestos. */
 export function Panel({ d, c }: { d: Datos; c: Campana }) {

@@ -1,0 +1,26 @@
+/* Asistente: botón fijo abajo a la derecha; el panel se abre encima. */
+.asistente { position: fixed; right: 24px; bottom: 24px; z-index: 20; display: grid; justify-items: end; gap: 10px; }
+.asistente-boton { display: flex; align-items: center; gap: 8px; padding: 10px 16px; font-weight: 600;
+                   background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.asistente-boton:hover { background: var(--suave); }
+.asistente-boton svg { width: 16px; height: 16px; fill: currentColor; }
+.asistente-panel { width: min(380px, calc(100vw - 40px)); max-height: min(70vh, 560px); overflow: auto;
+                   background: var(--papel); border: 1px solid var(--tinta); border-radius: var(--radio);
+                   padding: 14px 16px; animation: entrar .22s var(--curva) both; }
+.asistente-cab { display: flex; justify-content: space-between; align-items: center; margin: 0 0 12px; }
+.asistente-cab h2 { font-size: 18px; margin: 0; }
+.asistente .cerrar { border: 0; font-size: 22px; line-height: 1; padding: 2px 8px; }
+.asistente-preguntas { display: flex; flex-wrap: wrap; gap: 6px; }
+.asistente-preguntas button { text-align: left; }
+.asistente-respuesta { margin: 14px 0 0; padding: 10px 0 0; border-top: 1px solid var(--linea); font-size: 15px; }
+
+@media (max-width: 960px) {
+  /* Una columna: con 12 columnas, los 11 huecos solos ya miden más que un móvil. */
+  .resumen { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .cifras { grid-template-columns: 1fr; }
+  .dato + .dato { padding-left: 0; border-left: 0; border-top: 1px solid var(--linea); }
+  .puntos > div { grid-template-columns: 1fr; gap: 6px; }
+  .asistente { right: 12px; bottom: 12px; }
+}

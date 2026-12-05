@@ -5,6 +5,7 @@ import type { Datos } from "@/lib/datos";
 import { fmt, pct } from "@/lib/formato";
 import { useTween } from "@/lib/movimiento";
 import { Curva } from "./Curva";
+import "./resumen.css";
 
 // three.js pesa: las cifras se pintan primero y la figura 3D entra detrás
 
