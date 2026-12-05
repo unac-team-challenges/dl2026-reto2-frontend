@@ -111,6 +111,7 @@ test("guía: aparece en la primera visita, se salta con Esc y no vuelve", async 
 test("móvil: la matriz y el panel caben sin scroll horizontal", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/");
+  await expect(page.locator(".dato.principal .cifra")).toHaveText("4,598");
   const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(ancho).toBeLessThanOrEqual(360);
   await page.getByRole("tab", { name: "Decidir" }).click();
