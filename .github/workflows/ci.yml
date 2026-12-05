@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  web:
+  lint-tipos-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -30,3 +30,36 @@ jobs:
           pnpm lint
           # Sin `pnpm test` en CI: analisis.test.ts lee public/datos.json, que es local y no se versiona (D5).
           pnpm build
+
+  # Prueba de construcción: sirve el build y comprueba que arranca, sin datos (D5).
+  # Las pruebas con cifras reales (e2e/humo.spec.ts) solo corren en local.
+  playwright-sobre-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: frontend
+      - uses: pnpm/action-setup@v5
+        with:
+          version: 12.26.0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Instalar y compilar
+        working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Instalar Chromium
+        working-directory: frontend
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Probar la construcción
+        working-directory: frontend
+        run: pnpm exec playwright test construccion --reporter=line,html
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
