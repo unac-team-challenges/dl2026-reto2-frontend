@@ -74,7 +74,8 @@ Los tests (`*.test.ts`) se quedan al lado del archivo que prueban.
 
 | Hoy | Destino |
 |---|---|
-\1| `estilos/tokens.css`, `base.css`, `movil.css` | `app/estilos/` (globales; `movil.css` es transversal y carga al final) |
+| `main.tsx`, `App.tsx` | `app/` (`router.tsx` entra cuando se fusione #43) |
+| `estilos/tokens.css`, `base.css`, `movil.css` | `app/estilos/` (globales; `movil.css` es transversal y carga al final) |
 | `estilos/cabecera.css` | `components/layout/` |
 | `estilos/decision.css` (matriz) y la parte de `panel.css` de resultado, robustez y escenarios | `features/decision/` |
 | `estilos/decision.css` (lista, «por qué») y la parte de `panel.css` de panel, KPIs y controles | `components/campana/` (los usan decision y llamadas) |
@@ -82,10 +83,6 @@ Los tests (`*.test.ts`) se quedan al lado del archivo que prueban.
 | `estilos/resumen.css` | `features/resumen/`, `features/banco/` y `features/asistente/` |
 | `estilos/evidencia.css`, `graficos.css`, `relieve.css`, `guia.css` | su feature |
 | `.ajustes` (desplegable que usan decision y evidencia) | `app/estilos/base.css` |
-| `estilos/decision.css`, `panel.css` | `features/decision/` |
-| `estilos/evidencia.css`, `vistas/evidencia/graficos.css` | `features/evidencia/` |
-| `estilos/resumen.css`, `relieve.css`, `guia.css` | su feature |
-| `estilos/cabecera.css` | `components/layout/` |
 | `vistas/<x>/` | `features/<x>/` |
 | `vistas/decision/{Control,Lista,PorQue,ExportarCsv}.tsx` y el tipo `Foco` | `components/campana/` |
 | `guia/`, `asistente/` | `features/guia/`, `features/asistente/` |
@@ -133,7 +130,7 @@ Cada parte es un PR contra `develop`, que pasa `pnpm lint`, `pnpm exec tsc --noE
 2. **Componentes compartidos:** `components/layout/` y `components/campana/`, incluyendo sacar `Control`, `Lista` y `ExportarCsv` de `decision`.
 3. **Features:** `vistas/*`, `guia/`, `asistente/` pasan a `features/*`; resolver `FiguraRelieve`.
 4. **App:** `main`, `App`, `router` pasan a `app/`.
-5. **CSS:** repartir los CSS por feature, dejar los globales en `app/estilos/`.
+5. **CSS:** cada CSS junto a su feature o componente; en `app/estilos/` quedan `tokens`, `base` y `movil`.
 6. **Candado:** reglas de lint de dirección de imports.
 
 Mover primero lo que no depende de nada (parte 1) hace que las partes siguientes sean cambios de ruta, no de lógica.
