@@ -109,12 +109,18 @@ Hoy hay imports como `../../campana`. Con carpetas más profundas empeoran. Se p
 
 ## Cómo se hace cumplir
 
-Una convención que nadie comprueba se rompe en el segundo PR. Opciones, en orden de preferencia:
+`biome.json` tiene `style/noRestrictedImports` con un override por capa. Corre dentro de `pnpm lint`, que ya está en el check `lint-tipos-build` del CI.
 
-1. **Biome**, que ya está instalado: la regla `noRestrictedImports` con overrides por carpeta (en `lib/**` prohibir `@/features`, `@/components` y `@/app`; en `features/**` prohibir otras features; etc.). Falta verificar que la versión instalada (2.6.10) soporte patrones por carpeta; no lo comprobé.
-2. **dependency-cruiser**, si Biome no alcanza. Es una dependencia nueva, así que solo si hace falta.
+| Carpeta | No puede importar de |
+|---|---|
+| `lib`, `stores`, `config` | `hooks`, `components`, `features`, `app` |
+| `hooks` | `components`, `features`, `app` |
+| `components` | `features`, `app` y rutas `../` |
+| `features/<x>` | `app`, otras `features/<y>` y rutas `../` |
 
-Cualquiera de las dos corre dentro de `pnpm lint`, que ya está en el check `lint-tipos-build` del CI.
+- Dentro de una feature se usan imports relativos de su misma carpeta (`./Matriz`); para cruzar carpetas, el alias `@/`.
+- Al agregar una feature nueva hay que agregar su override en `biome.json` y añadirla a los grupos de las demás (esta versión de Biome no acepta patrones con `!`, así que cada feature lista a las otras).
+- Verificado inyectando una violación en cada capa: Biome las rechaza todas.
 
 ## Riesgos al migrar
 
@@ -131,7 +137,7 @@ Cada parte es un PR contra `develop`, que pasa `pnpm lint`, `pnpm exec tsc --noE
 3. **Features:** `vistas/*`, `guia/`, `asistente/` pasan a `features/*`; resolver `FiguraRelieve`.
 4. **App:** `main`, `App`, `router` pasan a `app/`.
 5. **CSS:** cada CSS junto a su feature o componente; en `app/estilos/` quedan `tokens`, `base` y `movil`.
-6. **Candado:** reglas de lint de dirección de imports.
+6. **Candado:** reglas de lint de dirección de imports (`biome.json`).
 
 Mover primero lo que no depende de nada (parte 1) hace que las partes siguientes sean cambios de ruta, no de lógica.
 
