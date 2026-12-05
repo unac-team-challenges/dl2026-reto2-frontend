@@ -7,6 +7,7 @@ import { centroLlamadas } from "@/lib/analisis";
 import type { Datos } from "@/lib/datos";
 import { fmt, pct } from "@/lib/formato";
 import { useTween } from "@/lib/movimiento";
+import "./llamadas.css";
 
 const DIAS = 20; // días hábiles de un mes de campaña
 

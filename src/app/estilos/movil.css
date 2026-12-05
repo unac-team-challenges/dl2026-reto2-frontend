@@ -34,8 +34,6 @@
   .lista td, .lista th { padding: 8px 6px; }
   .barra { min-width: 48px; }
   .opc { display: none; }
-  .relieve-meses button { flex: 1 1 auto; }
-  .relieve-lienzo { height: 340px; }
 }
 @media (pointer: coarse) {
   button, .opcion, summary { min-height: 44px; }
@@ -45,5 +43,3 @@
   input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; margin-top: -12px; }
   input[type=range]::-moz-range-thumb { width: 26px; height: 26px; }
 }
-/* Arrastrar en horizontal gira el 3D; en vertical, la página sigue haciendo scroll. */
-.relieve-lienzo { touch-action: pan-y; }

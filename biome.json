@@ -1,14 +1,368 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "files": { "includes": ["src/**", "e2e/**", "*.ts"] },
-  "formatter": { "enabled": false },
+  "files": {
+    "includes": [
+      "src/**",
+      "e2e/**",
+      "*.ts"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
   "linter": {
     "enabled": true,
     "rules": {
       "recommended": true,
-      "style": { "noNonNullAssertion": "off", "noDescendingSpecificity": "off" },
-      "complexity": { "noImportantStyles": "off" }
+      "style": {
+        "noNonNullAssertion": "off",
+        "noDescendingSpecificity": "off"
+      },
+      "complexity": {
+        "noImportantStyles": "off"
+      }
     }
   },
-  "assist": { "enabled": true }
+  "assist": {
+    "enabled": true
+  },
+  "overrides": [
+    {
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/hooks/**",
+                      "@/components/**",
+                      "@/features/**",
+                      "@/app/**"
+                    ],
+                    "message": "Dirección de imports: ver architecture.md (lib, stores y config no importan de capas superiores)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "includes": [
+        "src/lib/**",
+        "src/stores/**",
+        "src/config/**"
+      ]
+    },
+    {
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/components/**",
+                      "@/features/**",
+                      "@/app/**"
+                    ],
+                    "message": "Dirección de imports: ver architecture.md (hooks no importa de components, features ni app)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "includes": [
+        "src/hooks/**"
+      ]
+    },
+    {
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/features/**",
+                      "@/app/**",
+                      "../**"
+                    ],
+                    "message": "Dirección de imports: ver architecture.md (components no importa de features ni app)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "includes": [
+        "src/components/**"
+      ]
+    },
+    {
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "../**",
+                      "@/features/banco/**",
+                      "@/features/decision/**",
+                      "@/features/evidencia/**",
+                      "@/features/guia/**",
+                      "@/features/llamadas/**",
+                      "@/features/relieve/**",
+                      "@/features/resumen/**"
+                    ],
+                    "message": "Dirección de imports: ver architecture.md (una feature no importa de otra feature ni de app)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "includes": [
+        "src/features/asistente/**"
+      ]
+    },
+    {
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "../**",
+                      "@/features/asistente/**",
+                      "@/features/decision/**",
+                      "@/features/evidencia/**",
+                      "@/features/guia/**",
+                      "@/features/llamadas/**",
+                      "@/features/relieve/**",
+                      "@/features/resumen/**"
+                    ],
+                    "message": "Dirección de imports: ver architecture.md (una feature no importa de otra feature ni de app)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "includes": [
+        "src/features/banco/**"
+      ]
+    },
+    {
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "../**",
+                      "@/features/asistente/**",
+                      "@/features/banco/**",
+                      "@/features/evidencia/**",
+                      "@/features/guia/**",
+                      "@/features/llamadas/**",
+                      "@/features/relieve/**",
+                      "@/features/resumen/**"
+                    ],
+                    "message": "Dirección de imports: ver architecture.md (una feature no importa de otra feature ni de app)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "includes": [
+        "src/features/decision/**"
+      ]
+    },
+    {
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "../**",
+                      "@/features/asistente/**",
+                      "@/features/banco/**",
+                      "@/features/decision/**",
+                      "@/features/guia/**",
+                      "@/features/llamadas/**",
+                      "@/features/relieve/**",
+                      "@/features/resumen/**"
+                    ],
+                    "message": "Dirección de imports: ver architecture.md (una feature no importa de otra feature ni de app)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "includes": [
+        "src/features/evidencia/**"
+      ]
+    },
+    {
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "../**",
+                      "@/features/asistente/**",
+                      "@/features/banco/**",
+                      "@/features/decision/**",
+                      "@/features/evidencia/**",
+                      "@/features/llamadas/**",
+                      "@/features/relieve/**",
+                      "@/features/resumen/**"
+                    ],
+                    "message": "Dirección de imports: ver architecture.md (una feature no importa de otra feature ni de app)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "includes": [
+        "src/features/guia/**"
+      ]
+    },
+    {
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "../**",
+                      "@/features/asistente/**",
+                      "@/features/banco/**",
+                      "@/features/decision/**",
+                      "@/features/evidencia/**",
+                      "@/features/guia/**",
+                      "@/features/relieve/**",
+                      "@/features/resumen/**"
+                    ],
+                    "message": "Dirección de imports: ver architecture.md (una feature no importa de otra feature ni de app)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "includes": [
+        "src/features/llamadas/**"
+      ]
+    },
+    {
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "../**",
+                      "@/features/asistente/**",
+                      "@/features/banco/**",
+                      "@/features/decision/**",
+                      "@/features/evidencia/**",
+                      "@/features/guia/**",
+                      "@/features/llamadas/**",
+                      "@/features/resumen/**"
+                    ],
+                    "message": "Dirección de imports: ver architecture.md (una feature no importa de otra feature ni de app)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "includes": [
+        "src/features/relieve/**"
+      ]
+    },
+    {
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/app/**",
+                      "../**",
+                      "@/features/asistente/**",
+                      "@/features/banco/**",
+                      "@/features/decision/**",
+                      "@/features/evidencia/**",
+                      "@/features/guia/**",
+                      "@/features/llamadas/**",
+                      "@/features/relieve/**"
+                    ],
+                    "message": "Dirección de imports: ver architecture.md (una feature no importa de otra feature ni de app)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "includes": [
+        "src/features/resumen/**"
+      ]
+    }
+  ]
 }

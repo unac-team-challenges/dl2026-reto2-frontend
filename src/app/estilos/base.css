@@ -64,3 +64,10 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--linea-2); }
     animation-duration: 1ms !important; transition-duration: 1ms !important;
   }
 }
+
+.ajustes { margin: 16px 0 0; border-top: 1px solid var(--linea); padding-top: 12px; }
+.ajustes summary { cursor: pointer; font-size: 14px; color: var(--suave); list-style: none; display: flex; gap: 8px; }
+.ajustes summary:hover { color: var(--tinta); }
+.ajustes summary::before { content: "›"; transition: transform .2s var(--curva); display: inline-block; }
+.ajustes[open] summary::before { transform: rotate(90deg); }
+.ajustes[open] > :not(summary) { animation: entrar .28s var(--curva) both; }

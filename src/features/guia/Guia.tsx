@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { reducirMovimiento } from "@/lib/movimiento";
 import type { Paso } from "./pasos";
+import "./guia.css";
 
 type Caja = { top: number; left: number; width: number; height: number };
 const MARGEN = 8;

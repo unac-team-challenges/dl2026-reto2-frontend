@@ -49,3 +49,10 @@
 .rel-sw-llamar { width: 14px; height: 6px; background: var(--llamar); flex: none; }
 .relieve-nota { font-size: 13px; color: var(--suave); margin: 0; max-width: var(--medida, 62ch); }
 .relieve-aviso { border-top: 1px solid var(--linea); border-left: 2px solid var(--llamar); padding: 12px 16px; margin: 0; }
+/* Tablet y móvil (antes en movil.css: este CSS carga aparte con el 3D y debe ir después de sus reglas base). */
+@media (max-width: 560px) {
+  .relieve-meses button { flex: 1 1 auto; }
+  .relieve-lienzo { height: 340px; }
+}
+/* Arrastrar en horizontal gira el 3D; en vertical, la página sigue haciendo scroll. */
+.relieve-lienzo { touch-action: pan-y; }
