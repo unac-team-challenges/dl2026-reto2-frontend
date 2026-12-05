@@ -3,19 +3,12 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { cargarDatos } from "@/lib/datos";
 import { useEstado } from "@/stores/estado";
-import { crearRouter } from "./router";
-import "@fontsource-variable/ibm-plex-sans";
-import "@fontsource-variable/source-serif-4";
 import "./estilos/tokens.css";
 import "./estilos/base.css";
-import "./estilos/cabecera.css";
-import "./estilos/decision.css";
-import "./estilos/panel.css";
-import "./estilos/evidencia.css";
-import "./estilos/resumen.css";
-import "./estilos/relieve.css";
-import "./estilos/guia.css";
+import { crearRouter } from "./router";
 import "./estilos/movil.css";
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource-variable/source-serif-4";
 
 const raiz = createRoot(document.getElementById("raiz")!);
 cargarDatos()

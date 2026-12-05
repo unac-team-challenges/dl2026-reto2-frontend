@@ -1,6 +1,7 @@
 import type { Datos } from "@/lib/datos";
 import { Logo } from "./Logo";
 import { BotonTema } from "./Tema";
+import "./cabecera.css";
 
 type Props = { d: Datos; ayuda: () => void };
 

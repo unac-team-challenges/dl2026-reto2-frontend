@@ -6,6 +6,7 @@ import { Vector3 } from "three";
 import { Ejes } from "./Ejes";
 import type { Paleta } from "./paleta";
 import { Relieve } from "./Relieve";
+import "./relieve.css";
 
 const OBJETIVO = new Vector3(0.3, 0.9, 0.2), CAMARA = new Vector3(5.5, 5.2, 7.6);
 

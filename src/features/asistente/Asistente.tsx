@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Campana } from "@/hooks/campana";
 import type { Datos } from "@/lib/datos";
 import { PREGUNTAS } from "./respuestas";
+import "./asistente.css";
 
 /** Botón fijo con preguntas sobre la pantalla actual. Las respuestas se recalculan si cambias la capacidad. */
 export function Asistente({ d, c, vista }: { d: Datos; c: Campana; vista: string }) {

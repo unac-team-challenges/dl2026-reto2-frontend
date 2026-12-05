@@ -74,8 +74,14 @@ Los tests (`*.test.ts`) se quedan al lado del archivo que prueban.
 
 | Hoy | Destino |
 |---|---|
-| `main.tsx`, `App.tsx` | `app/` (`router.tsx` entra cuando se fusione #43) |
-| `estilos/` (todos, por ahora) | `app/estilos/`; en la parte 5 los de feature salen a su feature |
+\1| `estilos/tokens.css`, `base.css`, `movil.css` | `app/estilos/` (globales; `movil.css` es transversal y carga al final) |
+| `estilos/cabecera.css` | `components/layout/` |
+| `estilos/decision.css` (matriz) y la parte de `panel.css` de resultado, robustez y escenarios | `features/decision/` |
+| `estilos/decision.css` (lista, «por qué») y la parte de `panel.css` de panel, KPIs y controles | `components/campana/` (los usan decision y llamadas) |
+| `estilos/panel.css` (centro de llamadas) | `features/llamadas/` |
+| `estilos/resumen.css` | `features/resumen/`, `features/banco/` y `features/asistente/` |
+| `estilos/evidencia.css`, `graficos.css`, `relieve.css`, `guia.css` | su feature |
+| `.ajustes` (desplegable que usan decision y evidencia) | `app/estilos/base.css` |
 | `estilos/decision.css`, `panel.css` | `features/decision/` |
 | `estilos/evidencia.css`, `vistas/evidencia/graficos.css` | `features/evidencia/` |
 | `estilos/resumen.css`, `relieve.css`, `guia.css` | su feature |
@@ -115,7 +121,7 @@ Cualquiera de las dos corre dentro de `pnpm lint`, que ya está en el check `lin
 
 ## Riesgos al migrar
 
-- **Orden del CSS.** Hoy `main.tsx` importa los CSS en un orden fijo y `movil.css` va al final porque sobrescribe. Si cada feature importa su CSS, el orden cambia. Por eso `movil.css` se queda en `app/estilos/` y se importa al final de `main.tsx`, y los CSS de feature se mueven en la última parte, comprobando con `pnpm build` y capturas.
+- **Orden del CSS.** Hoy `main.tsx` importa los CSS en un orden fijo y `movil.css` va al final porque sobrescribe. Si cada feature importa su CSS, el orden cambia. Por eso `main.tsx` importa `tokens` y `base` antes de `App` (así van primero) y `movil.css` después (así va último). Las reglas responsive del 3D viven al final de `relieve.css`, porque ese CSS carga aparte con el chunk del 3D y llegaría después de `movil.css`. Se verificó comparando el CSS compilado antes y después: las mismas 413 reglas, sin conflictos de cascada.
 - **Chunks de `lazy`.** `Relieve3D` y `FiguraRelieve` se cargan aparte. Hay que confirmar con `pnpm build` que three.js sigue fuera del chunk inicial.
 - **Tauri.** `src-tauri` no lee `src/`, solo el `dist/`. No se ve afectado. Alcance actual: solo web.
 

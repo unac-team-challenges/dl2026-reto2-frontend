@@ -1,0 +1,7 @@
+/* Centro de llamadas: los controles a la izquierda, la lista al lado. */
+.centro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 32px; align-items: start; }
+.centro > * { min-width: 0; }
+.centro > .panel { grid-column: 1 / span 4; }
+.centro > .lista { grid-column: 5 / -1; margin-top: 0; }
+/* Una columna: con 12 columnas, los 11 huecos solos ya miden más que un móvil. */
+@media (max-width: 1100px) { .centro { grid-template-columns: minmax(0, 1fr); } .centro > .panel, .centro > .lista { grid-column: 1; } }

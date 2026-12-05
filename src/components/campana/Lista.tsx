@@ -6,6 +6,7 @@ import { fmt, pct } from "@/lib/formato";
 import { useFlip } from "@/lib/movimiento";
 import type { Foco } from "./foco";
 import { PorQue } from "./PorQue";
+import "./lista.css";
 
 /** Orden de llamada. Por defecto solo los perfiles que se llaman: la lista corta es la decisión. */
 /** `sufijo` separa los id cuando la lista se monta en dos pantallas a la vez. */
