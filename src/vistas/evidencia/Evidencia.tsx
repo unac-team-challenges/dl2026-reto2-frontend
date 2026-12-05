@@ -1,6 +1,7 @@
 import type { Campana } from "../../campana";
 import type { Datos } from "../../datos";
 import { pct } from "../../formato";
+import { Kaggle } from "./Kaggle";
 
 /** Media de la tasa real del mes, ponderada por los clientes de prueba de cada perfil. */
 const media = (t: number[], n: number[]) => t.reduce((a, v, i) => a + v * n[i], 0) / n.reduce((a, b) => a + b, 0);
@@ -50,22 +51,7 @@ export function Evidencia({ d, c }: { d: Datos; c: Campana }) {
         </table>
       </section>
 
-      <section>
-        <h2>De dónde sale cada cifra</h2>
-        <p>Cada escenario es un envío a Kaggle, atado a un commit. La app lo reproduce con error ≤ 0.000001.</p>
-        <table>
-          <thead><tr><th>Escenario</th><th>Qué supone</th><th>md5 del CSV</th><th>Commit</th></tr></thead>
-          <tbody>
-            {Object.entries(d.escenarios).map(([k, e]) => (
-              <tr key={k}>
-                <td>{k}</td><td>{e.nombre}</td>
-                <td><code>{d.procedencia[k]?.md5.slice(0, 12)}</code></td>
-                <td><code>{d.procedencia[k]?.commit.slice(0, 7)}</code></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+      <Kaggle d={d} />
 
       <section className="notas">
         <p><strong>Datos:</strong> solo tasas y número de clientes por perfil. Ningún dato de clientes sale de la

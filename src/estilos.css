@@ -82,3 +82,4 @@
   .comparar { display: grid; grid-template-columns: 72px 1fr 64px; gap: 8px 12px; align-items: center; max-width: 520px; }
   .comparar .barra { height: 14px; }
   .barra i.azar { background: var(--suave); }
+  .nota { font-size: 13px; color: var(--suave); }
