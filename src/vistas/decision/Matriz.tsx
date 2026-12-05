@@ -26,8 +26,7 @@ export function Matriz({ d, c, foco }: { d: Datos; c: Campana; foco: Foco }) {
       </div>
       <div className="ejes"><span>← Casi toda su deuda en otros bancos</span><span>Toda su deuda en este banco →</span></div>
       <p className="pie-figura">
-        Fuente: Data League 2026 · Reto 2; probabilidad que estima el modelo para octubre. El número en círculo es el
-        orden de llamada. Toca un perfil para ver por qué.
+        Número en círculo = turno de llamada. Toca un perfil para ver por qué.
         <span className="escala"><span>{pct(lo, 1)}</span><i /><span>{pct(hi, 1)}</span></span>
       </p>
     </section>

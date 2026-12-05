@@ -22,7 +22,6 @@ export function Lista({ d, c, foco, sufijo = "" }: { d: Datos; c: Campana; foco:
   return (
     <section className="lista" aria-labelledby={`t-lista${sufijo}`}>
       <h2 id={`t-lista${sufijo}`}>Orden de llamada</h2>
-      <p>De mayor a menor probabilidad. Cambiar la tasa media o γ cambia cuántos créditos se esperan, no el orden.</p>
       <div className="tabla"><table>
         <thead><tr>
           <th>Paso</th><th>Perfil</th><th className="opc">Avance de cuotas</th><th className="opc">Deuda en el banco</th>

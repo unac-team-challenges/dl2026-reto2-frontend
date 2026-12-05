@@ -28,10 +28,21 @@ const VISTAS = {
 type Vista = keyof typeof VISTAS;
 
 /** Cada área del banco ve solo sus pantallas; la primera es la que se abre al elegirla. */
+/** Título corto de cada pantalla; el titular largo con la idea central solo va en Resumen. */
+const TITULOS: Record<Vista, string> = {
+  resumen: "Llama primero a quien ya avanzó sus cuotas y tiene su deuda en otros bancos",
+  decision: "A quién llamar y en qué orden",
+  llamadas: "Cuántos agentes necesitas",
+  relieve: "La cartera en 3D, de mayo a octubre",
+  evidencia: "Cómo sabemos que funciona",
+  banco: "Cómo lo usaría el banco mañana",
+};
+
 const AREAS: { nombre: string; vistas: Vista[] }[] = [
-  { nombre: "Gerencia", vistas: ["resumen", "relieve", "evidencia"] },
-  { nombre: "Campañas", vistas: ["decision", "relieve", "resumen"] },
-  { nombre: "Centro de llamadas", vistas: ["llamadas", "decision"] },
+  // Dentro de un área nada se repite: Resumen ya trae el 3D y las cifras; el centro de llamadas ya trae la lista
+  { nombre: "Gerencia", vistas: ["resumen", "evidencia"] },
+  { nombre: "Campañas", vistas: ["decision", "relieve"] },
+  { nombre: "Centro de llamadas", vistas: ["llamadas"] },
   { nombre: "Riesgos", vistas: ["evidencia", "decision"] },
   { nombre: "Legal y tecnología", vistas: ["banco", "evidencia"] },
 ];
@@ -70,7 +81,7 @@ export default function App({ d }: { d: Datos }) {
       <div className="cuerpo">
       <Pestanas vistas={pestanas} activa={vista} ir={ir} precargar={cargar3D} />
       <main>
-      <Titular kicker={`${area.nombre} · 0${k + 1} ${VISTAS[vista]}`} />
+      <Titular kicker={`${area.nombre} · 0${k + 1} ${VISTAS[vista]}`} titulo={TITULOS[vista]} portada={vista === "resumen"} />
       <div className="vista" id="vista-resumen" role="tabpanel" aria-labelledby="tab-resumen"
         hidden={vista !== "resumen"}>
         <Resumen d={d} c={c} activo={vista === "resumen"} />

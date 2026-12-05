@@ -47,10 +47,10 @@ test("áreas: cada una muestra sus pantallas y el centro de llamadas calcula age
   const e = errores(page);
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Gerencia" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("tab")).toHaveText(["01Resumen", "02Explorar en 3D", "03Cómo lo sabemos"]);
+  await expect(page.getByRole("tab")).toHaveText(["01Resumen", "02Cómo lo sabemos"]);
   await page.getByRole("button", { name: "Centro de llamadas" }).click();
   await expect(page.getByRole("tab", { name: "Centro de llamadas" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tab")).toHaveCount(2);
+  await expect(page.getByRole("tab")).toHaveCount(1);
   const agentes = page.locator(".centro .kpis .nuestro");
   const antes = await agentes.textContent();
   await page.getByLabel("Llamadas por agente al día").fill("25");
@@ -106,16 +106,23 @@ test("ajustes: alejarse del centro avisa lo que costó en Kaggle", async ({ page
 test("3D y evidencia: cargan, se puede ir y volver sin errores", async ({ page }) => {
   const e = errores(page);
   await page.goto("/");
+  await page.getByRole("button", { name: "Campañas" }).click();
   await page.getByRole("tab", { name: "Explorar en 3D" }).click();
   await expect(page.locator(".relieve canvas")).toBeVisible({ timeout: 15_000 });
   // Un turno por perfil llamado, sobre su cima (drei Html a veces perdía el primero)
   const pasos = page.locator(".relieve .relieve-paso");
   await expect(pasos).toHaveCount(6);
   expect((await pasos.allTextContents()).sort()).toEqual(["1", "2", "3", "4", "5", "6"]);
-  await page.getByRole("tab", { name: "Cómo lo sabemos" }).click();
+  await page.getByRole("button", { name: "Riesgos" }).click();
   await expect(page.getByRole("heading", { name: "Lo que predijimos y lo que pasó" })).toBeVisible();
-  await page.getByRole("tab", { name: "Explorar en 3D" }).click();
+  // El respaldo largo va plegado: la tabla de envíos aparece al abrir «Ver detalle»
+  await expect(page.getByText("Los envíos reales")).toBeHidden();
+  await page.getByText("Ver detalle").last().click();
+  await expect(page.getByText("Los envíos reales")).toBeVisible();
   await page.getByRole("button", { name: "Campañas" }).click();
+  await page.getByRole("tab", { name: "Explorar en 3D" }).click();
+  await expect(page.locator(".relieve canvas")).toBeVisible();
+  await page.getByRole("tab", { name: "Decidir" }).click();
   await expect(page.locator(".resultado .grande")).toBeVisible();
   await page.getByRole("button", { name: "Legal y tecnología" }).click();
   await expect(page.getByRole("heading", { name: "Cómo lo usaría el banco mañana" })).toBeVisible();

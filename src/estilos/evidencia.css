@@ -60,3 +60,8 @@
 @media (min-width: 760px) { .ev-notas { grid-template-columns: 1fr 1fr; } }
 .evidencia .ev-notas p { font-size: 14px; color: var(--suave); margin: 0; }
 .ev-notas strong { color: var(--tinta); }
+
+/* «Ver detalle»: el respaldo largo de cada sección, plegado */
+.ev-detalle { margin-top: 8px; }
+.ev-detalle[open] { padding-bottom: 8px; }
+.ev-mas { max-width: var(--medida); color: var(--suave); }
